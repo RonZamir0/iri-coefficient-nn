@@ -1,0 +1,29 @@
+# Pinned: basis.py is verified against this exact PyIRI version, and its
+# self-check is the guard if you upgrade.
+PyIRI==0.1.7
+
+numpy>=2.0
+pandas>=2.0
+pyarrow>=15.0          # parquet
+netCDF4>=1.7           # PyIRI coefficient files
+opt_einsum>=3.3        # PyIRI's contraction
+scipy>=1.11
+torch>=2.4
+
+# Station forward operator, robust outlier filter, Jason TEC validation.
+PyVALION>=0.2.0
+scikit-learn>=1.4
+
+# Only for the SAO route (B0/B1 and electron density profiles). pynasonde 1.3.0
+# under-declares these, so they are listed explicitly.
+# pynasonde>=1.3.0
+# loguru
+# lxml
+# pytz
+# timezonefinder
+# xarray
+# joblib
+# pysolar
+# pytesseract
+# beautifulsoup4
+# opencv-python-headless

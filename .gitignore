@@ -1,0 +1,46 @@
+# --- Downloaded and derived data -------------------------------------------
+# Regenerate with the commands in README.md rather than committing: the label
+# set is ~30 GB of transfer and the GAMBIT pull is rate-limited to 15 s per
+# request, so a stale copy in git is worse than none.
+# The leading slash matters: a bare "data/" would also match src/data/.
+/data/
+*.parquet
+*.npz
+*.nc
+
+# Raw source files if you cache instead of streaming.
+*.dat
+*.SAO
+*.EDP
+
+# --- Model artifacts -------------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+/checkpoints/
+/runs/
+/lightning_logs/
+/wandb/
+/mlruns/
+/outputs/
+/figures/
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Editors and OS --------------------------------------------------------
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
