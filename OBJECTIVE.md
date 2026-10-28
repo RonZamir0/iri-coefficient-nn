@@ -48,19 +48,21 @@ pred = einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
 ```
 
 The full basis resolves nothing finer than about 700 km. That ceiling is what
-week 1 tests against.
+the gate measures against.
 
 ## Experiments
 
-### Week 1: the gate
+### The gate: can the basis represent the error at all?
+
+Runs before anything is trained, and decides whether the rest proceeds.
 
 Measure the spatial decorrelation length of PyIRI's error with no network, on
-about 20 geographically spread stations over one year. Also decompose the
-residual variance into coherent and per-station parts, which bounds achievable
-skill, and fit dC(t) by least squares to see whether it depends visibly on the
-drivers.
-
-Outcome decides whether the rest proceeds:
+about 20 geographically spread stations over one year: correlate the error at
+one station against the error at another as a function of the distance between
+them, and find where that correlation dies. Alongside it, split the residual
+variance into a spatially coherent part and a per-station part, which bounds
+achievable skill, and fit dC(t) by least squares to see whether it depends
+visibly on the drivers.
 
 | Decorrelation length | Consequence |
 |---|---|
@@ -68,7 +70,7 @@ Outcome decides whether the rest proceeds:
 | ~700 km | marginal, truncation order becomes the whole story |
 | ~300 km | signal is below the basis floor, approach refuted, report the measurement |
 
-### E1: how the correction's representation controls transfer
+### E1: does the correction's form control how far it transfers?
 
 Four forms of the same correction on identical drivers and splits. A, B and C
 are the control group, not rival proposals.
@@ -88,21 +90,51 @@ The ordering of B and C follows from capacity, not measurement. What is
 unmeasured is the magnitude, meaning whether the radius is shorter or longer
 than typical station spacing.
 
-### E2: calibration
+### E2: does the model know when it is wrong?
 
-Heteroscedastic head, Gaussian NLL, deep ensemble. Deliverable is whether
-predicted uncertainty grows with distance from the nearest training station.
+Make the network output an error bar alongside each prediction, either from a
+second output head trained against a Gaussian likelihood or from the spread of
+an ensemble of independently initialized models.
 
-### E3: temporal context
+Then test whether that error bar is honest, using coverage, reliability
+diagrams and CRPS. The question that matters here is narrower than overall
+calibration: does predicted uncertainty grow with distance from the nearest
+training station? A model that is confidently wrong over the empty Pacific is
+worse than one that reports low confidence there and abstains.
 
-Ladder from instantaneous drivers, through a flattened window and hand-built
-temporal features, to a dilated CNN or GRU. Deliverable is skill against context
-window length, split storm against quiet. Dilations 1,2,4,8,16 reach 63 hours;
-without dilation five layers of kernel 3 reach only 11.
+### E3: how much driver history does the task need?
 
-### E4: target space
+A storm's effect depends on how long it has been going, not just how strong it
+is now, so a model fed only the current drivers cannot tell the start of a
+storm from its recovery. Giving it a trailing window of drivers fixes that in
+principle. The question is how long a window, and whether the architecture
+reading it matters.
 
-foF2 in MHz against density against log density. One afternoon.
+Four rungs, each isolating one thing:
+
+| Model | Isolates |
+|---|---|
+| instantaneous drivers | do drivers help at all? |
+| the window flattened into one long input vector | does history help, with no architectural prior? |
+| hand-built summaries such as dDst/dt and hours since the Dst minimum | do a few specific features suffice? |
+| dilated CNN or GRU over the window | does a time-aware architecture beat those? |
+
+Deliverable is skill against window length, split storm against quiet, which
+also measures how long the ionosphere remembers. Use dilated convolutions:
+dilations 1,2,4,8,16 reach 63 hours, while five undilated layers of kernel 3
+reach only 11, so an undilated model would silently see half a day of a
+three-day window.
+
+### E4: does the choice of units change what the model learns?
+
+foF2 in MHz and peak electron density are the same physical quantity related by
+a square law, so the units decide what a squared loss actually penalizes.
+Training against density weights daytime and solar-maximum errors far more
+heavily than training against frequency does; training against log density
+weights them roughly evenly in relative terms.
+
+Train the same model in all three spaces and compare. The choice is usually made
+by default, and it silently decides which regime the model optimizes for.
 
 ## Evaluation
 
@@ -141,16 +173,6 @@ fitted profile and is not independent.
 - Fitting dC at a fixed time is convex least squares, so it is a diagnostic and
   never the method.
 - A documented failure to beat the baselines is an acceptable result.
-
-## Status
-
-Done: forward operator verified; truncation confirmed to be a contiguous slice;
-all three data sources working with measured costs; station inventory with
-spread selection and void measurement; prior art surveyed.
-
-Next: week 1, then PyIRI baselines at stations (4.19 s per simulated day,
-roughly 4.7 h for 11 years, parallel across days), then freeze splits, then the
-baseline ladder, then E1.
 
 Detail lives in notes/: method.md for the reasoning and open questions,
 data_sources.md for routes and measured costs, prior_art.md for positioning,

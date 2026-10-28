@@ -106,10 +106,10 @@ dDst/dt, hours since the Dst minimum and accumulated AE over 24 hours are a
 cheap middle rung, and if they capture most of the gain that is a more
 interesting finding than a GRU winning.
 
-## Week 1 in detail
+## The gate in detail
 
 Three measurements, all on roughly 20 geographically spread stations over one
-year, with no network:
+year, with no network, before anything is trained:
 
 1. Spatial decorrelation length of PyIRI's error. Correlate error at station A
    against error at station B as a function of separation. Report a family of
