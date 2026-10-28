@@ -1,0 +1,79 @@
+# Context for Claude sessions
+
+Neural network that corrects PyIRI's spherical-harmonic coefficients from
+space-weather drivers, to measure how far the correction transfers away from
+the stations it was trained on.
+
+## Read in this order
+
+1. `OBJECTIVE.md`. What the project is, the experiments, how success is judged.
+2. `notes/method.md`. The reasoning behind the design, and the open questions.
+3. `src/iricoeff/basis.py`. The technical crux; its docstring explains the rest.
+
+Also in notes/: `data_sources.md` (routes, measured costs, data traps),
+`pyiri_source_map.md` (file and line references into PyIRI), `prior_art.md`
+(positioning against Ji et al. and IRTAM).
+
+## What exists
+
+Working and verified: the frozen forward operator (`basis.py`), the three data
+fetchers, and the station inventory. Tests pass.
+
+Not started: any model, any training loop, any downloaded data. `scripts/` is
+empty and `data/` does not exist yet. Nothing has been trained, so no result in
+this repo has been measured against a baseline.
+
+Detailed progress tracking is not set up yet and is planned separately. Do not
+record status in `OBJECTIVE.md`.
+
+## Commands
+
+```bash
+PYTHONPATH=src python3 -m iricoeff.basis          # verify operator, do this first
+PYTHONPATH=src python3 -m pytest tests/ -q        # 8 tests
+PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
+PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
+PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet
+```
+
+Full command set and costs are in `README.md`. The full label pull is about
+1.5 hours; smoke-test with `--days` first.
+
+## Rules that must hold
+
+- The network receives drivers only, never latitude or longitude. Location
+  enters after the network, through the frozen basis.
+- `python -m iricoeff.basis` must agree with PyIRI to better than 1e-10. It is
+  2.5e-15 today. If this fails, stop; nothing downstream is trustworthy.
+- PyIRI is a pinned dependency at 0.1.7, pip-installed with its own coefficient
+  files. Do not vendor, fork or edit it. The reference checkout is at
+  `../PyIRI` on tag v0.1.7.
+- One model covers all stations. No per-station models.
+- Never split data randomly. Split by station, year and storm. Five-minute data
+  is autocorrelated and a random split invents skill.
+- Fitting the coefficient correction at a fixed time is convex least squares,
+  so it is a diagnostic, never the method.
+
+## Gotchas that waste sessions
+
+- The spherical-harmonic basis is in quasi-dipole latitude and magnetic local
+  time, not latitude, longitude and UT. So `F_SH` carries a time axis and there
+  is no single fixed matrix per station.
+- Missing values in the label files are `0.000`, not NaN (`9999.000` in SAO
+  files). The fetchers mask both; anything you write must too.
+- `foF2 = 110 MHz` and `hmF2 < 150 km` records survive autoscaling. About 0.2%
+  of records, but under a squared loss one of them outweighs thousands. The
+  fetchers deliberately do not filter, so you must.
+- GIRO's host (`lgdc.uml.edu`) intermittently returns 504, and its
+  `DIDBGetValues` endpoint returns 404. Labels come from the NOAA mirror
+  instead. `PyVALION.download_GIRO_parameters` does not work.
+- `F_SH` is 345 MB at the full basis with 96 times and 50 stations. Truncate
+  before building.
+- Station coverage is 7.6x uneven and only 48 stations have 9 or more years of
+  2010-2020, so pooled averages measure a few mid-latitude sites.
+
+## Style
+
+Markdown in this repo uses no em dashes and plain ASCII typography.
+`OBJECTIVE.md` states the project and its experiments; it does not carry
+status, timelines or background.

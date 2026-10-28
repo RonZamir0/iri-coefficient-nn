@@ -4,9 +4,9 @@ A neural network that predicts a correction to PyIRI's spherical-harmonic
 coefficients from space-weather drivers, and a measurement of how far that
 correction transfers away from the stations it was trained on.
 
-**Read [OBJECTIVE.md](OBJECTIVE.md) first.** It holds the objective, the
-experiments, the evaluation protocol, the measured data costs, and the traps.
-This file is only the quickstart.
+**Read [CLAUDE.md](CLAUDE.md) first if you are an agent**, and
+[OBJECTIVE.md](OBJECTIVE.md) for what the project is and how success is
+judged. This file is only the quickstart.
 
 ## Setup
 
@@ -32,7 +32,7 @@ Expected: max relative error ~1e-15 on all six parameters.
 ## Get the data
 
 ```bash
-# station inventory, plus 20 maximally spread stations for week 1
+# station inventory, plus 20 maximally spread stations for the gate
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 
 # labels: smoke-test a few days first, then the full pull (~1.5 h)
@@ -89,11 +89,17 @@ pred = torch.einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
 ## Layout
 
 ```
-OBJECTIVE.md               objective, experiments, protocol, data, status
-notes/pyiri_source_map.md  file:line pointers into PyIRI 0.1.7
+CLAUDE.md                  orientation for agents: state, rules, gotchas
+OBJECTIVE.md               the project, its experiments, how success is judged
+notes/method.md            reasoning behind the design, open questions
+notes/data_sources.md      the three data routes, measured costs, data traps
+notes/prior_art.md         positioning against Ji et al. and IRTAM
+notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
 src/iricoeff/basis.py      frozen forward operator (start here)
 src/iricoeff/stations.py   inventory, spread selection, void measurement
 src/iricoeff/fetch_*.py    the three data sources
+scripts/                   experiment entry points (empty)
 ```
 
-PyIRI is a pinned dependency, not vendored. See OBJECTIVE.md.
+PyIRI is a pinned dependency at 0.1.7, pip-installed with its own coefficient
+files, not vendored. The reference checkout is at `../PyIRI` on tag v0.1.7.
