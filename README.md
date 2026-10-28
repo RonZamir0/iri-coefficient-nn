@@ -14,7 +14,7 @@ This file is only the quickstart.
 python3 -m pip install -r requirements.txt
 ```
 
-`curl` must be on the PATH — `sources.py` uses it rather than `requests` because
+`curl` must be on the PATH. `sources.py` uses it rather than `requests` because
 the data hosts are not trusted by Python's bundled certifi on at least one team
 machine, and because it gives parallel downloads for free.
 
@@ -35,14 +35,14 @@ Expected: max relative error ~1e-15 on all six parameters.
 # station inventory, plus 20 maximally spread stations for week 1
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 
-# labels — smoke-test a few days first, then the full pull (~1.5 h)
+# labels: smoke-test a few days first, then the full pull (~1.5 h)
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2010-2020 --out data/labels
 
-# drivers — seconds; fetch one extra year each side for the 81-day mean
+# drivers: seconds. Fetch one extra year each side for the 81-day mean
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet
 
-# benchmark — rate-limited to 15 s/request, so pick event windows
+# benchmark: rate-limited to 15 s/request, so pick event windows
 PYTHONPATH=src python3 -m iricoeff.fetch_irtam --start 2015-03-15 --end 2015-03-25 --cadence 60 --out data/irtam
 ```
 
@@ -84,7 +84,7 @@ pred = torch.einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
 2. **Missing values are `0.000`, not NaN**, in the daily label files. The
    fetchers mask them; anything you write yourself must too.
 3. **Never split randomly.** 5-minute data is heavily autocorrelated. Split by
-   station and by year. See OBJECTIVE.md §6.
+   station and by year. See OBJECTIVE.md, Evaluation.
 
 ## Layout
 
@@ -96,4 +96,4 @@ src/iricoeff/stations.py   inventory, spread selection, void measurement
 src/iricoeff/fetch_*.py    the three data sources
 ```
 
-PyIRI is a pinned dependency, not vendored — see OBJECTIVE.md §9.
+PyIRI is a pinned dependency, not vendored. See OBJECTIVE.md.
