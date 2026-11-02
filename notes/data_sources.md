@@ -67,7 +67,7 @@ https://lgdc.uml.edu/rix/gambit-coeffs?time=YYYY.MM.DDThh:mm&charName={foF2|hmF2
 ```
 
 Each response carries the coefficients **and the list of stations assimilated at
-that moment**, which is what makes the headline split in OBJECTIVE.md possible.
+that moment**, which is what makes the headline split in brain/objective.md possible.
 Only 46 of 129 stations were assimilated at the one timestamp sampled
 (2015.03.17T12:00).
 

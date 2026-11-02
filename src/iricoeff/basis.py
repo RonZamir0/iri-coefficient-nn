@@ -217,7 +217,7 @@ def design_matrix(op: ForwardOperator, param: str) -> np.ndarray:
     Returns the matrix ``G`` with ``G @ c == prediction`` for the flattened
     coefficient vector ``c = C[param, anchor].ravel()``, which is what a
     network's output head produces and what a least-squares diagnostic fit
-    needs (see OBJECTIVE.md, week 1).
+    needs (see brain/objective.md, the gate).
 
     Returns
     -------

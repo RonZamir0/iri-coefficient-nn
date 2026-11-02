@@ -1,6 +1,6 @@
 # Method
 
-Working detail behind `OBJECTIVE.md`. The objective is the contract; this is the
+Working detail behind `brain/objective.md`. The objective is the contract; this is the
 reasoning and the numbers.
 
 ## Framing

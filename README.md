@@ -5,8 +5,8 @@ coefficients from space-weather drivers, and a measurement of how far that
 correction transfers away from the stations it was trained on.
 
 **Read [CLAUDE.md](CLAUDE.md) first if you are an agent**, and
-[OBJECTIVE.md](OBJECTIVE.md) for what the project is and how success is
-judged. This file is only the quickstart.
+[brain/objective.md](brain/objective.md) for what the project is and how success
+is judged. This file is only the quickstart.
 
 ## Setup
 
@@ -84,13 +84,17 @@ pred = torch.einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
 2. **Missing values are `0.000`, not NaN**, in the daily label files. The
    fetchers mask them; anything you write yourself must too.
 3. **Never split randomly.** 5-minute data is heavily autocorrelated. Split by
-   station and by year. See OBJECTIVE.md, Evaluation.
+   station and by year. See brain/objective.md, Evaluation.
 
 ## Layout
 
 ```
 CLAUDE.md                  orientation for agents: state, rules, gotchas
-OBJECTIVE.md               the project, its experiments, how success is judged
+brain/brain_info.md        map of the brain, commands, experiment record template
+brain/objective.md         the project, its experiments, how success is judged
+brain/state.md             baseline, next action, open questions
+brain/decisions.md         settled decisions with evidence and scope
+brain/experiments/         experiment records
 notes/method.md            reasoning behind the design, open questions
 notes/data_sources.md      the three data routes, measured costs, data traps
 notes/prior_art.md         positioning against Ji et al. and IRTAM

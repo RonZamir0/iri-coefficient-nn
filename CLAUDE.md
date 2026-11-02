@@ -6,9 +6,12 @@ the stations it was trained on.
 
 ## Read in this order
 
-1. `OBJECTIVE.md`. What the project is, the experiments, how success is judged.
-2. `notes/method.md`. The reasoning behind the design, and the open questions.
-3. `src/iricoeff/basis.py`. The technical crux; its docstring explains the rest.
+1. `brain/brain_info.md`. Map of the brain, key commands, the record template.
+2. `brain/state.md`. Baseline, next action and open questions.
+3. `brain/objective.md`. What the project is, the experiments, how success is
+   judged.
+4. `notes/method.md`. The reasoning behind the design, and the open questions.
+5. `src/iricoeff/basis.py`. The technical crux; its docstring explains the rest.
 
 Also in notes/: `data_sources.md` (routes, measured costs, data traps),
 `pyiri_source_map.md` (file and line references into PyIRI), `prior_art.md`
@@ -23,8 +26,9 @@ Not started: any model, any training loop, any downloaded data. `scripts/` is
 empty and `data/` does not exist yet. Nothing has been trained, so no result in
 this repo has been measured against a baseline.
 
-Detailed progress tracking is not set up yet and is planned separately. Do not
-record status in `OBJECTIVE.md`.
+Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
+experiment records in `brain/experiments/`. Do not record status in
+`brain/objective.md`.
 
 ## Commands
 
@@ -75,5 +79,5 @@ Full command set and costs are in `README.md`. The full label pull is about
 ## Style
 
 Markdown in this repo uses no em dashes and plain ASCII typography.
-`OBJECTIVE.md` states the project and its experiments; it does not carry
+`brain/objective.md` states the project and its experiments; it does not carry
 status, timelines or background.

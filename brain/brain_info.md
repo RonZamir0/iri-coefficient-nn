@@ -1,0 +1,79 @@
+# Brain
+
+The project's working memory. Keep every file short and factual, in plain
+sentences, without bold or em dashes.
+
+## Files
+
+| File | Holds | Read it |
+|---|---|---|
+| `brain_info.md` | this map, the commands, the record template | first, every session |
+| `state.md` | baseline, next action, open questions, known errors | every session, and update it before ending one |
+| `objective.md` | the project, its experiments, how success is judged | on a cold start, and before changing an experiment |
+| `decisions.md` | settled decisions with evidence and scope | before reopening a choice, and add to it when one is settled |
+| `experiments/` | one record per experiment | before repeating or building on a run |
+
+`objective.md` carries no status. Status goes in `state.md`.
+
+## Repository map
+
+```
+brain/                     this directory
+CLAUDE.md                  rules and gotchas for agents
+README.md                  setup and quickstart
+notes/method.md            reasoning behind the design
+notes/data_sources.md      data routes, measured costs, data traps
+notes/prior_art.md         positioning against Ji et al. and IRTAM
+notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
+src/iricoeff/basis.py      frozen forward operator, the technical crux
+src/iricoeff/stations.py   station inventory, spread selection, void measurement
+src/iricoeff/sources.py    endpoints and the curl fetch layer
+src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
+tests/test_basis.py        the operator tests
+scripts/                   experiment entry points, empty so far
+../PyIRI                   reference checkout on tag v0.1.7, never edited
+```
+
+`data/` is gitignored and does not exist yet. The PyIRI that gets imported is the
+pip-installed copy, so its coefficient files live in site-packages.
+
+## Key commands
+
+Run from the repository root.
+
+```bash
+PYTHONPATH=src python3 -m iricoeff.basis      # must agree with PyIRI to 1e-10
+PYTHONPATH=src python3 -m pytest tests/ -q    # 8 tests
+PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
+PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
+PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet
+PYTHONPATH=src python3 -m iricoeff.fetch_irtam --start 2015-03-15 --end 2015-03-25 --cadence 60 --out data/irtam
+```
+
+## Experiment records
+
+Records are numbered in run order: E001, E002 and so on. These numbers are not
+the E1 to E4 of `objective.md`. A record says which objective experiment it
+serves. Save each one as `experiments/E001_short_name.md`.
+
+```markdown
+# E001: short name
+
+Serves: the gate, or E1 to E4 from objective.md.
+
+Hypothesis: what should happen, and the result that would refute it.
+
+Date and model: YYYY-MM-DD. The agent model that ran it, and the network variant
+if one was trained.
+
+Starting commit: the hash the run started from.
+
+Change: what differs from that commit, including data and settings.
+
+Dev check lines: the exact output lines the decision rests on, pasted rather
+than summarized. Include the line from iricoeff.basis.
+
+Decision: what this result changes, and the next action.
+
+Not verified: what was assumed, skipped, or could not be checked.
+```

@@ -142,9 +142,11 @@ Splits are by station, by year, and by storm with gaps of at least one context
 window. Never random: 5-minute data is autocorrelated and a random split invents
 skill.
 
-The headline split is the stations IRTAM never assimilated, 46 of 129 at a
-sampled timestamp, because the benchmark defines it rather than we do. Comparing
-against IRTAM at a station it assimilated measures nothing.
+The headline split is the stations IRTAM never assimilated, because the
+benchmark defines it rather than we do. GAMBIT lists the assimilated stations per
+timestamp and per parameter. At 2015-03-17T12:00 it lists 60 for foF2 and 46 for
+hmF2, and 12 of the 48 usable stations are in neither list. Comparing against
+IRTAM at a station it assimilated measures nothing.
 
 Baselines in order: PyIRI as shipped, a global constant offset, a per-station
 constant bias, per-station-and-local-time bias, then IRTAM. The per-station
@@ -174,6 +176,6 @@ fitted profile and is not independent.
   never the method.
 - A documented failure to beat the baselines is an acceptable result.
 
-Detail lives in notes/: method.md for the reasoning and open questions,
-data_sources.md for routes and measured costs, prior_art.md for positioning,
-pyiri_source_map.md for file and line references into PyIRI.
+Detail lives in the top-level notes/: method.md for the reasoning and open
+questions, data_sources.md for routes and measured costs, prior_art.md for
+positioning, pyiri_source_map.md for file and line references into PyIRI.
