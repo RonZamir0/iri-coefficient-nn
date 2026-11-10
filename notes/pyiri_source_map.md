@@ -11,7 +11,7 @@ Installed package: `site-packages/PyIRI` (same version, with coefficients)
 
 | What | Where | Why it matters |
 |---|---|---|
-| **The contraction** | `sh_library.py:163` | `oe.contract('ij,opjk,kil->oilp', F_FS, C, F_SH)`. Linear in `C`, which is the whole basis of the method |
+| **The contraction** | `sh_library.py:167` | `oe.contract('ij,opjk,kil->oilp', F_FS, C, F_SH)`. Linear in `C`, which is the whole basis of the method |
 | Magnetic coordinate conversion | `sh_library.py:120-146` | the basis is in quasi-dipole latitude and **MLT**, not lat/lon/UT |
 | Coefficient loader | `sh_library.py:1302` | `load_coeff_matrices` returns a `(6, 2, 11, 900)` masked array |
 | Real spherical harmonics | `sh_library.py:1792` | `real_SH_func(theta, phi, lmax=29)`; mode `(l,m)` at row `l*(l+1)+m` |
@@ -24,7 +24,7 @@ Installed package: `site-packages/PyIRI` (same version, with coefficients)
 
 | What | Where | Note |
 |---|---|---|
-| **Linear solar interpolation** | `main_library.py:2711` | `solar_interpolate` interpolates linearly between two anchors only. A candidate explanation for much of the residual; week 1 should test it against the geomagnetic hypothesis. |
+| **Linear solar interpolation** | `main_library.py:2711` | `solar_interpolate` interpolates linearly between two anchors only. A candidate explanation for much of the residual; the gate should test it against the geomagnetic hypothesis. |
 | **Density clamping** | `main_library.py:3420` | `limit_Nm` clamps densities that go negative under high-F10.7 extrapolation. Introduces a discontinuity the residual target inherits, which is the reason E1 variants C and D may lose at high solar activity. |
 | Monthly-mean coefficients | `sh_library.py:184` | `IRI_monthly_mean_par`; coefficients are monthly, with the magnetic transform taken on day 15 |
 | Day-of-month correction | `main_library.py:2597` | `day_of_the_month_corr` |

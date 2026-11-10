@@ -145,7 +145,7 @@ skill.
 The headline split is the stations IRTAM never assimilated, because the
 benchmark defines it rather than we do. GAMBIT lists the assimilated stations per
 timestamp and per parameter. At 2015-03-17T12:00 it lists 60 for foF2 and 46 for
-hmF2, and 12 of the 48 usable stations are in neither list. Comparing against
+hmF2, and 12 of the 49 usable stations are in neither list. Comparing against
 IRTAM at a station it assimilated measures nothing.
 
 Baselines in order: PyIRI as shipped, a global constant offset, a per-station

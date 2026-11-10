@@ -34,7 +34,7 @@ experiment records in `brain/experiments/`. Do not record status in
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis          # verify operator, do this first
-PYTHONPATH=src python3 -m pytest tests/ -q        # 8 tests
+PYTHONPATH=src python3 -m pytest tests/ -q        # 9 tests
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet
@@ -71,9 +71,10 @@ Full command set and costs are in `README.md`. The full label pull is about
 - GIRO's host (`lgdc.uml.edu`) intermittently returns 504, and its
   `DIDBGetValues` endpoint returns 404. Labels come from the NOAA mirror
   instead. `PyVALION.download_GIRO_parameters` does not work.
-- `F_SH` is 345 MB at the full basis with 96 times and 50 stations. Truncate
-  before building.
-- Station coverage is 7.6x uneven and only 48 stations have 9 or more years of
+- `F_SH` is 34.6 MB at the full basis with 96 times and 50 stations. Truncation
+  cuts that memory but barely cuts build time, which the Apex transform
+  dominates.
+- Station coverage is 7.6x uneven and only 49 stations have 9 or more years of
   2010-2020, so pooled averages measure a few mid-latitude sites.
 
 ## Style

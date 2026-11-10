@@ -10,13 +10,13 @@ The reconstruction is **linear in C**. So a network that predicts a correction
 ``dC`` can be trained end to end against station measurements by treating the
 two basis matrices as a frozen linear layer: no autograd port of PyIRI is
 needed, and the physics code stays the reference implementation rather than a
-fork. PyIRI does this contraction itself at ``sh_library.py:163``.
+fork. PyIRI does this contraction itself at ``sh_library.py:167``.
 
 Three facts that are easy to get wrong, all verified against PyIRI 0.1.7:
 
 1. **The basis is not geographic.** The spherical harmonics are evaluated in
    quasi-dipole colatitude and *magnetic local time*, not latitude/longitude/UT
-   (``sh_library.py`` lines 160-162). Station coordinates must go through the
+   (``sh_library.py`` lines 160-163). Station coordinates must go through the
    Apex transform first, and because magnetic local time advances with UT,
    ``F_SH`` carries a time axis -- it is not one fixed matrix per station.
 
@@ -169,9 +169,10 @@ def build(year: int, month: int, ut_hours, lat, lon, *,
     Notes
     -----
     Cost is dominated by the Apex transform, which runs once per time step.
-    ``F_SH`` is ``n_sh * n_time * n_station`` float64 -- at the full basis with
-    96 times and 50 stations that is already 345 MB, so truncate before
-    building, or build in time chunks.
+    ``F_SH`` is ``n_sh * n_time * n_station`` float64 -- 34.6 MB at the full
+    basis with 96 times and 50 stations, 3.1 MB at lmax 8. Only the kept
+    degrees are computed, because ``real_SH_func`` builds each degree
+    independently, so the rows match a slice of the full basis exactly.
     """
     ut = ml.to_numpy_array(np.asarray(ut_hours, dtype=float))
     lat = ml.to_numpy_array(np.asarray(lat, dtype=float))
@@ -204,7 +205,7 @@ def build(year: int, month: int, ut_hours, lat, lon, *,
 
     theta = np.deg2rad(-(qdlat - 90.0))
     phi = np.deg2rad(mlt * 15.0)
-    F_SH = shl.real_SH_func(theta, phi, lmax=LMAX_FULL)[:keep]
+    F_SH = shl.real_SH_func(theta, phi, lmax=lmax)
 
     return ForwardOperator(C0=C0, F_FS=F_FS, F_SH=F_SH, params=tuple(params),
                            lmax=lmax, month=month, year=year,

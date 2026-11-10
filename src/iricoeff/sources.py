@@ -81,7 +81,8 @@ def stations() -> list[dict]:
     html = get(GIRO_STATIONS).decode("utf-8", "replace")
     out = []
     for line in html.split("\n"):
-        m = re.search(r"ursiCode=([A-Z0-9]{5})", line)
+        # URSI codes can end in an underscore (NI63_), so allow it.
+        m = re.search(r"ursiCode=([A-Z0-9_]{5})", line)
         if not m:
             continue
         cells = [re.sub(r"<[^>]+>", "", c).strip()

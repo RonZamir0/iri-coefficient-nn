@@ -38,7 +38,7 @@ inside each example.
 
 Trap: fitting dC at a fixed time is convex least squares, so using a network for
 that would be a methodological error. The valid formulation is driver
-conditioning. The least-squares fit is still useful as a week-1 diagnostic.
+conditioning. The least-squares fit is still useful as a diagnostic in the gate.
 
 ## The forward operator
 
@@ -63,8 +63,9 @@ Three things that are easy to get wrong:
    quasi-dipole colatitude and magnetic local time, so station coordinates need
    the Apex transform, and `F_SH` carries a time axis. There is no single fixed
    matrix per station.
-2. `F_SH` is `n_sh * n_time * n_station` float64, which reaches 345 MB at the
-   full basis with 96 times and 50 stations. Truncate before building.
+2. `F_SH` is `n_sh * n_time * n_station` float64, which is 34.6 MB at the full
+   basis with 96 times and 50 stations. Truncation cuts that memory but barely
+   cuts build time, which the Apex transform dominates.
 3. Solar interpolation is linear between two anchors, per parameter, each
    against its own solar index.
 
@@ -180,7 +181,7 @@ Baseline ladder, in order:
 Optionally add per-station offsets as nuisance parameters, learned during
 training and discarded at prediction time. Structurally a mixed-effects model:
 global fixed effect plus per-station random effect. The offsets absorb
-instrument quirks so the global correction is not contorting to fit 129
+instrument quirks so the global correction is not contorting to fit every
 calibrations.
 
 Storm metrics, since storms are a few percent of the record and pooled RMSE
@@ -207,7 +208,7 @@ Done: forward operator verified to 2.5e-15; truncation confirmed to be a
 contiguous slice; all three data sources working with measured costs; station
 inventory with spread selection and void measurement; prior art surveyed.
 
-Next: the week-1 measurement, then PyIRI baseline evaluation at stations
+Next: the gate, then PyIRI baseline evaluation at stations
 (4.19 s per simulated day, roughly 4.7 h for 11 years, parallel across days),
 then freeze the splits, then the baseline ladder, then E1.
 
@@ -222,7 +223,7 @@ then freeze the splits, then the baseline ladder, then E1.
 3. How many SH terms the correction should span. Sweep it; truncation order is
    the regularization strength and arguably an experiment in its own right.
 4. Whether the residual is dominated by the missing geomagnetic dependence or by
-   the linear solar interpolation. Week 1 should answer this and redirect
+   the linear solar interpolation. The gate should answer this and redirect
    effort.
 5. Whether the network should receive day-of-year. Monthly coefficient sets
    handle season coarsely, but equinoctial asymmetry lives inside a month. Cheap

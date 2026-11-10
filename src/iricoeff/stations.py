@@ -5,12 +5,13 @@ pynasonde's bundled table otherwise. Coverage comes from directory listings on
 the NOAA mirror, which is the only source that says what data actually exists
 rather than what a station claims to cover.
 
-Known gap, measured 2026-10-18: the mirror holds **161** station codes but only
-**91** could be given coordinates, and **45 of the unplaced ones have
+Known gap, measured 2026-11-10: the mirror holds **163** station codes but only
+**92** could be given coordinates, and **45 of the unplaced ones have
 2010-2020 data**. Several look like re-issued codes for stations already
 located (BD840 beside BC840 for Boulder; TO536 beside TO535), but guessing
 would put a station in the wrong place, so they are reported rather than
-assumed. Re-run with GIRO reachable and the count should rise.
+assumed. GIRO's live list placed none of them when it was reachable on
+2026-11-02, so their coordinates must come from another source.
 
     python -m iricoeff.stations --out data/stations.json
 """
@@ -72,7 +73,8 @@ def coordinates() -> dict:
 def mirror_codes() -> list[str]:
     """Every station code the NOAA mirror holds data for."""
     html = get(f"{NOAA}/").decode("utf-8", "replace")
-    return sorted(set(re.findall(r'href="([A-Z0-9]{5})/"', html)))
+    # URSI codes can end in an underscore (NI63_, PO09_), so allow it.
+    return sorted(set(re.findall(r'href="([A-Z0-9_]{5})/"', html)))
 
 
 def _years(code: str) -> tuple[str, list[int]]:
@@ -117,7 +119,7 @@ def spread(stns: list[dict], n: int) -> list[dict]:
     """Pick ``n`` stations with maximum geographic spread.
 
     Greedy farthest-point sampling, seeded from the best-covered station. Use
-    this rather than picking by record count: the week-1 decorrelation estimate
+    this rather than picking by record count: the gate's decorrelation estimate
     needs pairs separated by 1,000-5,000 km, and a set chosen by data volume
     collapses onto Europe and North America.
     """
@@ -143,9 +145,9 @@ def spread(stns: list[dict], n: int) -> list[dict]:
 def worst_void(stns: list[dict], step: float = 2.0) -> tuple[float, float, float]:
     """Largest distance from anywhere on Earth to the nearest station.
 
-    Returns (km, lat, lon). Measured 2026-10-18 against the 48 stations with
-    >=9 cycle years: **5,038 km, in the South Pacific near 35S 120W** -- about
-    seven times the ~700 km the truncated basis can resolve. That number is the
+    Returns (km, lat, lon). Measured 2026-11-10 against the 49 stations with
+    >=9 cycle years: **5,076 km, in the South Pacific near 36S 120W** -- about
+    seven times the ~700 km the full basis can resolve. That number is the
     scale of the problem the transfer-radius experiment exists to measure.
     """
     if not stns:
@@ -183,8 +185,8 @@ def main() -> None:
 
     print(f"\n{len(inv):>4} station codes on the NOAA mirror")
     print(f"{len(located):>4} with coordinates")
-    print(f"{len(unplaced):>4} unplaced but holding modern data  <- re-run when "
-          f"GIRO is up")
+    print(f"{len(unplaced):>4} unplaced but holding modern data  <- GIRO does "
+          f"not place these either")
     print(f"{len([s for s in located if s['cycle'] >= 11]):>4} with all 11 "
           f"cycle years")
     print(f"{len(good):>4} usable (located, cycle >= {args.min_cycle})")

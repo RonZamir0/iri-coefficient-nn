@@ -31,7 +31,7 @@ rather than beating a strawman.
 
 Their independent incoherent-scatter-radar validation was **mixed**, with IRI
 winning at several local times. Expect the same shape against independent TEC,
-and decide in advance how to report it rather than discovering it in week 10.
+and decide in advance how to report it rather than discovering it at the end.
 
 **Methodological note.** Their split description is ambiguous: the abstract says
 validation used 2014 and 2019, while the body says "2014 to 2019 for validation,
@@ -45,7 +45,7 @@ representation family.
 
 IRTAM reports that its corrections do not propagate far from assimilated
 stations. That is the main risk to this project's premise, and the reason the
-week-1 decorrelation measurement exists: if PyIRI's error decorrelates as
+gate's decorrelation measurement exists: if PyIRI's error decorrelates as
 quickly as IRTAM's corrections decay, a global low-order correction has little
 to work with.
 

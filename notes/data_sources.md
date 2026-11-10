@@ -68,8 +68,9 @@ https://lgdc.uml.edu/rix/gambit-coeffs?time=YYYY.MM.DDThh:mm&charName={foF2|hmF2
 
 Each response carries the coefficients **and the list of stations assimilated at
 that moment**, which is what makes the headline split in brain/objective.md possible.
-Only 46 of 129 stations were assimilated at the one timestamp sampled
-(2015.03.17T12:00).
+At the one timestamp sampled, 2015.03.17T12:00, GAMBIT lists 60 assimilated
+stations for foF2 and 46 for hmF2, and 12 of the 49 usable stations are in
+neither list.
 
 Constraints: GAMBIT asks for 15 s minimum between requests, so a year at hourly
 cadence across four characteristics is about 37 h. Pick event windows and run it
@@ -83,26 +84,29 @@ Note also that PyIRI's `coefficients/CCIR/` and `coefficients/URSI/`
 directories hold that same legacy 13 by 76 representation, which is *not* the
 basis PyIRI actually evaluates. Do not mix them up.
 
-## Station inventory, measured 2026-10-27
+## Station inventory, measured 2026-11-10
 
 | | |
 |---|---|
-| Station codes on the NOAA mirror | 161 |
-| With verified coordinates | 91 |
+| Station codes on the NOAA mirror | 163 |
+| With verified coordinates | 92 |
 | Unplaced but holding 2010-2020 data | 45 |
-| With all 11 cycle years | 37 |
-| Usable (located, 9 or more cycle years) | 48 |
+| With all 11 cycle years | 38 |
+| Usable (located, 9 or more cycle years) | 49 |
 | Worst void from the nearest usable station | 5,076 km, near 36S 120W |
 
 That 5,076 km is seven times the ~700 km the full basis can resolve.
 
-The 45 unplaced stations matter: GIRO's live station list was returning 504 when
-this was measured, so coordinates came from a three-week-old archived snapshot
-plus pynasonde's bundled table, and neither covers those codes. Several look
-like re-issued codes for stations already located (BD840 beside BC840 for
-Boulder; TO536 beside TO535), but guessing would place a station wrongly.
-Re-run `iricoeff.stations` when GIRO is reachable; the usable count should rise
-and the worst-void figure should shrink.
+The 45 unplaced stations matter. Neither GIRO's live station list nor
+pynasonde's bundled table covers those codes: GIRO was reachable on 2026-11-02
+and the run gave the same counts as runs without it. Several look like
+re-issued codes for stations already located (BD840 beside BC840 for Boulder;
+TO536 beside TO535), but guessing would place a station wrongly. Their
+coordinates must come from another source.
+
+Station codes can end in an underscore (NI63_, Norfolk Island). Until
+2026-11-10 the parsers dropped such codes, which left NI63_ out of the
+inventory and out of GAMBIT's assimilated list.
 
 ## Data hygiene: four traps, all measured
 

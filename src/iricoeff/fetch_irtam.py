@@ -56,7 +56,13 @@ def parse(text: str) -> dict:
         meta["n_lat"], meta["n_lon"] = int(m.group(1)), int(m.group(2))
     block = head.split("Assimilated stations:")
     if len(block) > 1:
-        meta["stations"] = re.findall(r"\b[A-Z]{2}[A-Z0-9]{3}\b", block[1])
+        # Codes are five characters and can end in an underscore (NI63_), so
+        # take every line made only of such codes rather than matching letters.
+        meta["stations"] = []
+        for line in block[1].splitlines():
+            words = line.lstrip("#").split()
+            if words and all(re.fullmatch(r"[A-Z0-9_]{5}", w) for w in words):
+                meta["stations"].extend(words)
     coef = np.array([float(v) for v in body.split()])
     if "n_time" in meta:
         meta["coeffs"] = coef.reshape(meta["n_time"], meta["n_space"])
