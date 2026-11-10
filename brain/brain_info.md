@@ -34,8 +34,8 @@ scripts/                   experiment entry points, one per record
 ../PyIRI                   reference checkout on tag v0.1.7, never edited
 ```
 
-`data/` is gitignored and holds 2015 labels for 18 stations and drivers for
-2009 to 2021. The PyIRI that gets imported is the
+`data/` is gitignored and holds 2015 labels for 46 stations, drivers for 2009
+to 2021, the station inventory and the E001 and E002 outputs. The PyIRI that gets imported is the
 pip-installed copy, so its coefficient files live in site-packages.
 
 ## Key commands
@@ -46,6 +46,8 @@ Run from the repository root.
 PYTHONPATH=src python3 -m iricoeff.basis      # must agree with PyIRI to 1e-10
 PYTHONPATH=src python3 -m pytest tests/ -q    # 10 tests
 PYTHONPATH=src python3 scripts/e001_gate.py   # E001, needs labels and drivers
+PYTHONPATH=src python3 scripts/e002_short_range.py  # E002, also needs data/stations.json
+PYTHONPATH=src python3 scripts/e002_figure.py       # E002 figure into brain/experiments/
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet

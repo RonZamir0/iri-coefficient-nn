@@ -23,8 +23,9 @@ Working and verified: the frozen forward operator (`basis.py`), the three data
 fetchers, and the station inventory. Tests pass.
 
 Not started: any model or training loop. Nothing has been trained, so no result
-in this repo has been measured against a baseline. E001, the gate, has run on
-2015 labels; `brain/state.md` has the current state and next action.
+in this repo has been measured against a baseline. The gate (E001 and E002)
+has run on 2015 labels and passed; `brain/state.md` has the current state and
+next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
 experiment records in `brain/experiments/`. Do not record status in

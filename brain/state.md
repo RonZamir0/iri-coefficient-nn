@@ -15,8 +15,8 @@ trained. These are the baselines from `objective.md`, in order:
 | 3 | per-station and local-time bias | not measured |
 | 4 | IRTAM | not measured |
 
-E001 gives a first number for rung 0 outside any split: on 18 spread stations
-in 2015, PyIRI's foF2 RMSE is 1.58 MHz and its hmF2 RMSE is 34.9 km.
+E002 gives a first number for rung 0 outside any split: on 46 usable stations
+in 2015, PyIRI's foF2 RMSE is 1.34 MHz and its hmF2 RMSE is 32.3 km.
 
 The forward operator check passes on 2026-11-10: foF2 2.49e-15, hmF2 3.06e-15,
 worst of six parameters 4.49e-15 on B1, against a limit of 1e-10. The daily
@@ -24,20 +24,20 @@ blend matches `IRI_density_1day` to 2.3e-15. All 10 tests pass.
 
 ## Last result
 
-E001, the gate, passes by its pre-registered rule, but weakly. No station pair
-was closer than 2,376 km, so the decorrelation below that is extrapolated. With
-a floor term the e-folding length is about 2,100 km, with a standard error of
-800. The global mean residual depends on solar activity, not linearly on
-geomagnetic drivers. See `experiments/E001_gate.md`.
+The gate passes on direct measurement (E002). PyIRI's foF2 error correlates 0.89
+between stations 20 to 250 km apart, close to the 0.81 to 0.96 of two
+instruments at one site, falls to 0.67 at 1,000 to 2,000 km, and settles near
+0.21. The e-folding length is 1,936 km (95% 1,830 to 2,049, too narrow since
+stations are not resampled). hmF2 is less coherent, 0.5 to 0.7 at short range.
+The short-range evidence is mid-latitude and mostly European. E001 found that
+the global mean residual depends on solar activity, not linearly on geomagnetic
+drivers. See `experiments/E001_gate.md` and `experiments/E002_short_range.md`.
 
 ## Next action
 
-E002, the short-range decorrelation. Rerun the E001 analysis on clustered
-stations with pairs from 100 to 2,000 km, and fix its decision rule before
-running, with a floor term in the fitted model.
-
-After E002: pull GAMBIT's station lists over a year (D8), run the full label
-pull for 2010 to 2020, and freeze the splits.
+Pull GAMBIT's foF2 and hmF2 station lists over a year (D8), at 15 s per request.
+Then run the full label pull for 2010 to 2020, freeze the splits, and measure
+the baseline ladder.
 
 ## Open questions
 
@@ -57,6 +57,10 @@ pull for 2010 to 2020, and freeze the splits.
    map IRI spherical-harmonic coefficients to GIM coefficients. Its full text
    returned 403. A summary pass over the 2026 deep learning review found no work
    on transfer to held-out stations.
+6. Which truncation? A decorrelation length near 1,900 km falls between lmax 8,
+   which resolves about 2,200 km, and lmax 13, about 1,400 km.
+7. Does short-range coherence hold at low latitudes? E002 has only 2 low-latitude
+   pairs under 1,000 km.
 
 Open questions 1, 2, 3 and 5 in `notes/method.md` also stand. Its question 4,
 geomagnetic against solar, has a first answer in E001.
