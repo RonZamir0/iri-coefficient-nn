@@ -29,7 +29,8 @@ import tempfile
 
 import pandas as pd
 
-from .sources import DAT_MISSING, NOAA, get_many, list_links, stations
+from .sources import DAT_MISSING, NOAA, get_many, list_links
+from .stations import coordinates
 
 # Only these are ever useful as labels; the rest of the .dat columns are
 # ionogram diagnostics.
@@ -183,7 +184,7 @@ def main() -> None:
     ap.add_argument("--cadence", type=int, default=60,
                     help="minutes between SAO records (sao route only)")
     ap.add_argument("--stations", nargs="*",
-                    help="URSI codes; default is every GIRO station")
+                    help="URSI codes; default is every located station")
     ap.add_argument("--parallel", type=int, default=16)
     ap.add_argument("--days", help="limit to a day-of-year range, e.g. 70-80; "
                                    "useful for a smoke test before a full pull")
@@ -195,7 +196,8 @@ def main() -> None:
 
     lo, _, hi = args.years.partition("-")
     years = range(int(lo), int(hi or lo) + 1)
-    inv = {s["ursi"]: s for s in stations()}
+    # GIRO's live list when it answers, pynasonde's table when it returns 504.
+    inv = coordinates()
     codes = args.stations or sorted(inv)
     os.makedirs(args.out, exist_ok=True)
 
@@ -213,7 +215,7 @@ def main() -> None:
                 continue
             meta = inv.get(ursi, {})
             df["lat"] = meta.get("lat")
-            df["lon"] = meta.get("lon180")
+            df["lon"] = meta.get("lon")
             df.to_parquet(dest, index=False)
             print(f"{ursi} {year}: {len(df):>6} records -> {dest}")
 

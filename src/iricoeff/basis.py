@@ -232,6 +232,66 @@ def design_matrix(op: ForwardOperator, param: str) -> np.ndarray:
     return G.reshape(n_t * n_l, N_FS * op.F_SH.shape[0])
 
 
+def months_for_day(year: int, month: int, day: int):
+    """The two monthly coefficient sets PyIRI blends for one day, and weights.
+
+    ``IRI_density_1day`` does not use the month's own coefficients alone: it
+    blends the months either side of the day, weighted by distance from their
+    15th (``day_of_the_month_corr``). Only on the 15th does one month carry all
+    the weight, so a single :class:`ForwardOperator` reproduces shipped PyIRI
+    on that day only.
+
+    Returns
+    -------
+    ((year, month), (year, month), weight_before, weight_after)
+    """
+    t1, t2, fr1, fr2 = ml.day_of_the_month_corr(year, month, day)
+    return (t1.year, t1.month), (t2.year, t2.month), float(fr1), float(fr2)
+
+
+def predict_day(before: ForwardOperator, after: ForwardOperator,
+                fr1: float, fr2: float, f107: float) -> np.ndarray:
+    """Reproduce ``IRI_density_1day`` from two monthly operators.
+
+    ``before`` and ``after`` must be built for the months
+    :func:`months_for_day` names, on the same UT grid and stations. ``f107``
+    is the day's F10.7, as PyIRI's own year-run tutorial feeds it.
+
+    Returns
+    -------
+    (n_param, n_time, n_station) float64
+    """
+    anchored = before.evaluate() * fr1 + after.evaluate() * fr2
+    return before.solar_interpolate(anchored, f107)
+
+
+def verify_day_against_pyiri(year: int = 2015, month: int = 3,
+                             days=(3, 15, 28), f107: float = 120.0,
+                             rtol: float = 1e-10) -> dict:
+    """Check :func:`predict_day` against ``IRI_density_1day`` on several days.
+
+    Covers the month blend and the solar interpolation, which
+    :func:`verify_against_pyiri` does not.
+    """
+    ut = np.array([0.0, 6.0, 12.5, 18.0])
+    lat = np.array([40.0, 54.6, -12.0, 67.4])
+    lon = np.array([-105.3, 13.4, -76.8, 26.6])
+    worst = {}
+    for day in days:
+        m1, m2, fr1, fr2 = months_for_day(year, month, day)
+        ops = [build(*m, ut, lat, lon, params=("foF2", "hmF2")) for m in (m1, m2)]
+        mine = predict_day(*ops, fr1, fr2, f107)
+        F2 = shl.IRI_density_1day(year, month, day, ut, lon, lat,
+                                  np.array([300.0]), f107, old_output=True)[0]
+        for i, key in enumerate(("fo", "hm")):
+            theirs = np.asarray(F2[key]).reshape(mine[i].shape)
+            err = float(np.max(np.abs(mine[i] - theirs)) / np.max(np.abs(theirs)))
+            worst[f"day {day} {key}F2"] = err
+    if max(worst.values()) > rtol:
+        raise AssertionError(f"predict_day disagrees with IRI_density_1day: {worst}")
+    return worst
+
+
 def verify_against_pyiri(year: int = 2015, month: int = 3,
                          rtol: float = 1e-10) -> dict:
     """Check that the rebuilt operator reproduces ``IRI_sh_params`` exactly.
@@ -274,6 +334,9 @@ if __name__ == "__main__":
     print("verifying forward operator against PyIRI...")
     for name, err in verify_against_pyiri().items():
         print(f"  {name:8s} max relative error {err:.2e}")
+    print("verifying daily blend against IRI_density_1day...")
+    for name, err in verify_day_against_pyiri().items():
+        print(f"  {name:12s} max relative error {err:.2e}")
     print(f"\ntruncation sizes: " + ", ".join(
-        f"lmax={L} -> {n_sh(L)} modes, head {N_FS * n_sh(L)}"
+        f"lmax={L} -> {n_sh(L)} modes"
         for L in (4, 8, 13, 29)))

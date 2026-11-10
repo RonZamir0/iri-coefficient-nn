@@ -41,3 +41,101 @@ both solar anchors, with no solar interpolation or profile builder, so it is not
 like-for-like with `IRI_density_1day`. Nobody has removed the repeated work, so
 the achievable speedup is inferred. This says nothing about accuracy or
 transfer. The profiling script was not committed.
+
+## D1: PyIRI as shipped means IRI_density_1day with daily F10.7
+
+Decision: the baseline and every residual use `IRI_density_1day`, fed the day's
+F10.7 as PyIRI's year-run tutorial does. `basis.predict_day` reproduces it by
+blending the two monthly operators `basis.months_for_day` names.
+
+Evidence: a single monthly operator matches `IRI_density_1day` only on day 15.
+On days 3 and 28 of March 2015 at the 20 spread stations the gap reached 1.37
+MHz in foF2 and 54 km in hmF2. `basis.verify_day_against_pyiri` matches days 3,
+15 and 28 to 2.3e-15, and a test guards it.
+
+Scope: foF2 and hmF2 with URSI and SHU2015 coefficients, PyIRI 0.1.7.
+
+## D2: the gate's least-squares fit is per timestamp at lmax 3
+
+Decision: fit 16 spherical-harmonic coefficients to the residuals at each
+timestamp, with no Fourier axis.
+
+Evidence: with the 20 spread stations at one timestamp, the design matrix has
+rank 16 at lmax 3 and rank 20 against 275 or more columns from lmax 4 up.
+
+Scope: the gate only. It shows continent-scale structure and nothing finer.
+
+## D3: the gate uses 2015
+
+Decision: E001 uses calendar 2015.
+
+Evidence: none measured. 2015 is in the declining phase near solar maximum,
+holds the St Patrick's Day storm, and is the year the smoke tests use.
+
+Scope: one year of one solar cycle, so the gate says nothing about solar
+minimum.
+
+## D4: the correction applies after solar interpolation
+
+Decision: the network outputs one correction per parameter, added to PyIRI's
+output after the month blend and the solar interpolation. Because the output is
+linear in the coefficients, the prediction is shipped PyIRI plus the basis
+times the correction.
+
+Evidence: none measured. This halves the outputs, and the network already sees
+F10.7.
+
+Scope: the correction cannot reshape PyIRI's solar dependence except through
+the F10.7 input.
+
+## D5: the head has no Fourier axis
+
+Decision: the head outputs spherical-harmonic coefficients only, 81 per
+parameter at lmax 8 and 196 at lmax 13.
+
+Evidence: at one timestamp and lmax 8 only 81 of the 891 Fourier by SH outputs
+act independently, measured as rank 81 at 400 points.
+
+Scope: the correction still varies with magnetic local time through the basis.
+It cannot vary with UT at fixed drivers and fixed magnetic local time. E001
+measures whether the fitted correction depends on UT beyond the drivers.
+
+## D6: foF2 and hmF2 are each scaled by PyIRI's error spread
+
+Decision: the loss is the sum of the two masked MSEs, each divided by the
+variance of PyIRI's residual for that parameter on the training split.
+
+Evidence: none measured. foF2 is in MHz and hmF2 in km, so an unscaled sum lets
+hmF2 dominate. E001 reports both spreads for 2015.
+
+Scope: the scale comes from training data only, never from test stations.
+
+## D7: under leave-station-out the bar is PyIRI itself
+
+Decision: on held-out stations the bar is PyIRI as shipped, which the transfer
+radius already compares against. The per-station constant bias stays the bar
+for the year and storm splits.
+
+Evidence: a per-station bias cannot be fitted at a station the model never saw.
+
+Scope: the baseline ladder in `objective.md` applies whole to the year and storm
+splits only.
+
+## D8: confirm the IRTAM split over a year before relying on it
+
+Decision: before freezing splits, pull GAMBIT's foF2 and hmF2 station lists over
+a year and keep the stations absent from all of them. If too few remain, the
+main result is leave-station-out across all usable stations, and the IRTAM
+comparison is secondary.
+
+Evidence: at 2015-03-17T12:00, 12 of the 49 usable stations are in neither list.
+
+Scope: the threshold for too few is not set yet.
+
+## D9: E5 is dropped
+
+Decision: the project stops at E4. The notes no longer carry E5 material.
+
+Evidence: `objective.md` never listed E5.
+
+Scope: B0 and B1 remain out of scope, which keeps the SAO route optional.

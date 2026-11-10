@@ -29,16 +29,6 @@ Installed package: `site-packages/PyIRI` (same version, with coefficients)
 | Monthly-mean coefficients | `sh_library.py:184` | `IRI_monthly_mean_par`; coefficients are monthly, with the magnetic transform taken on day 15 |
 | Day-of-month correction | `main_library.py:2597` | `day_of_the_month_corr` |
 
-## E5 (differentiable profile) hazards
-
-| What | Where | Note |
-|---|---|---|
-| **Gradient singularity** | `sh_library.py:2104` | `Ramakrishnan_Rawer_function`: `NmF2 * fexp(-(sign(x) * abs(x)**B1)) / cosh(x)` with `x = (hmF2 - h) / B0`. Gradient w.r.t. `B1` involves `log|x|`, which diverges at the F2 peak where `x` approaches 0. **Clamp `|x|` to an epsilon.** |
-| Topside Epstein | `main_library.py:2235` | `epstein_function_top_array` |
-| Profile assembly | `sh_library.py:1962` | `EDP_builder_continuous` |
-| Logistic blends | `edp_update.py:912, 947, 979` | `logistic_curve`, `drop_up`, `drop_down`. Plain sigmoids, differentiate fine; the two-branch form is overflow handling only |
-| F1 occurrence probability | `sh_library.py:1545` | `Probability_F1_with_solzen` |
-
 ## Utilities worth knowing
 
 | What | Where |

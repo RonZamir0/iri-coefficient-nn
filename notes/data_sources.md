@@ -25,7 +25,7 @@ Two routes, trading coverage against parameters:
 | Parameters | foF2, hmF2, foF1, hmF1, foE, foEs, TEC | full 49-character URSI set including B0, B1, plus the 91-point EDP |
 | Measured rate | ~50 files/s over 16 connections | ~250 files/s |
 | Full 11 years | ~1.5 h, ~30 GB transferred | ~92M files, days of wall clock |
-| Verdict | default | subsample with `--cadence 60`, or for E5 |
+| Verdict | default | subsample with `--cadence 60` |
 
 Measured: 76,725 records for BC840/2015 in 5.7 s on the daily route.
 

@@ -71,15 +71,16 @@ Three things that are easy to get wrong:
 
 Output head sizes, and the finest spatial feature each can represent:
 
-| Truncation | SH modes | Head width | Finest feature |
-|---|---|---|---|
-| lmax = 8 | 81 | 891 | ~2,200 km |
-| lmax = 13 | 196 | 2,156 | ~1,400 km |
-| lmax = 29 | 900 | 9,900 | ~700 km |
+| Truncation | SH modes, the head width per parameter | Finest feature |
+|---|---|---|
+| lmax = 8 | 81 | ~2,200 km |
+| lmax = 13 | 196 | ~1,400 km |
+| lmax = 29 | 900 | ~700 km |
 
-The output layer dominates the parameter count, so shrink the head rather than
-the body. The truncation sweep changes parameter count by 5x, so hold everything
-else fixed while sweeping it.
+The head has no Fourier axis (D5 in `brain/decisions.md`): at one timestamp only
+the SH modes act independently. The output layer dominates the parameter count,
+so shrink the head rather than the body. The truncation sweep changes the head
+size several-fold, so hold everything else fixed while sweeping it.
 
 ## Architecture
 
@@ -87,12 +88,12 @@ else fixed while sweeping it.
 |---|---|---|
 | Input | F10.7 (daily and 81-day mean), Kp, Dst, AE | no |
 | Body | MLP, then flattened-window MLP, then dilated 1-D CNN or GRU | yes |
-| Head | dC in the truncated SH by Fourier basis | yes |
-| Forward operator | PyIRI's contraction, `requires_grad=False` | no |
-| Loss | masked MSE in MHz at stations | no |
+| Head | dC in the truncated SH basis, added after solar interpolation | yes |
+| Forward operator | shipped PyIRI plus the SH basis, `requires_grad=False` | no |
+| Loss | masked MSE at stations, each parameter scaled by PyIRI's error variance | no |
 
 ```python
-pred = einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
+pred = pyiri + einsum('tk,ktl->tl', net(drivers), F_SH)
 ```
 
 Sequence models need dilated convolutions. Receptive field is

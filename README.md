@@ -59,7 +59,7 @@ op = basis.build(
     ut_hours=[0, 6, 12, 18],
     lat=[40.0, 54.6], lon=[-105.3, 13.4],
     params=("foF2", "hmF2"),
-    lmax=8,                      # 81 SH modes -> an 891-wide output head
+    lmax=8,                      # 81 SH modes, the head width per parameter
 )
 
 op.C0.shape        # (2 params, 2 solar anchors, 11 Fourier, 81 SH)
@@ -70,11 +70,12 @@ op.predict(f107=125.0).shape   # (2 params, 4 times, 2 stations)
 op.predict(f107=125.0, C=op.C0 + dC)
 ```
 
-In training, keep `F_FS` and `F_SH` as non-trainable tensors and let autograd
-carry the station error back into `dC`:
+In training, precompute shipped PyIRI at the stations with `basis.predict_day`,
+keep `F_SH` as a non-trainable tensor, and let autograd carry the station error
+back into `dC`:
 
 ```python
-pred = torch.einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
+pred = pyiri + torch.einsum('tk,ktl->tl', net(drivers), F_SH)
 ```
 
 ## Three things that will bite you
@@ -102,7 +103,7 @@ notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
 src/iricoeff/basis.py      frozen forward operator (start here)
 src/iricoeff/stations.py   inventory, spread selection, void measurement
 src/iricoeff/fetch_*.py    the three data sources
-scripts/                   experiment entry points (empty)
+scripts/                   experiment entry points, one per record
 ```
 
 PyIRI is a pinned dependency at 0.1.7, pip-installed with its own coefficient

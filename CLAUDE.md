@@ -22,9 +22,9 @@ Also in notes/: `data_sources.md` (routes, measured costs, data traps),
 Working and verified: the frozen forward operator (`basis.py`), the three data
 fetchers, and the station inventory. Tests pass.
 
-Not started: any model, any training loop, any downloaded data. `scripts/` is
-empty and `data/` does not exist yet. Nothing has been trained, so no result in
-this repo has been measured against a baseline.
+Not started: any model or training loop. Nothing has been trained, so no result
+in this repo has been measured against a baseline. E001, the gate, has run on
+2015 labels; `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
 experiment records in `brain/experiments/`. Do not record status in
@@ -34,7 +34,7 @@ experiment records in `brain/experiments/`. Do not record status in
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis          # verify operator, do this first
-PYTHONPATH=src python3 -m pytest tests/ -q        # 9 tests
+PYTHONPATH=src python3 -m pytest tests/ -q        # 10 tests
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet

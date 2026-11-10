@@ -7,9 +7,9 @@ transfers away from the stations it was trained on.
 ```
 drivers (F10.7, Kp, Dst, AE)
   -> network -> dC                 coefficient correction; no location input
-  -> C0 + dC                       added to PyIRI's frozen coefficients
-  -> [frozen basis contraction]    PyIRI's own linear operator
-  -> foF2 at a station, in MHz     compared against the ionosonde
+  -> [frozen basis] @ dC           PyIRI's own spherical harmonics
+  -> PyIRI + correction            foF2 and hmF2 at a station
+  -> compared against the ionosonde
 ```
 
 The network never sees an observation at prediction time, and never sees
@@ -39,12 +39,12 @@ input.
 | Model | one model for all stations; batch dimension is time |
 | Targets | foF2 and hmF2 only |
 | Body | MLP, then flattened-window MLP, then dilated 1-D CNN or GRU |
-| Head | dC in a truncated basis: 891 wide at lmax 8, 2,156 at lmax 13 |
+| Head | dC in a truncated basis: 81 per parameter at lmax 8, 196 at lmax 13 |
 | Forward operator | PyIRI's own contraction, frozen, verified to 2.5e-15 |
-| Loss | masked MSE in MHz at station locations |
+| Loss | masked MSE at stations, each parameter scaled by PyIRI's error variance |
 
 ```python
-pred = einsum('ij,jk,kil->il', F_FS, C0 + net(drivers), F_SH)
+pred = pyiri + einsum('tk,ktl->tl', net(drivers), F_SH)
 ```
 
 The full basis resolves nothing finer than about 700 km. That ceiling is what
@@ -80,7 +80,7 @@ are the control group, not rival proposals.
 | A. From scratch | `NN(drivers, lat, lon, t) -> foF2` | yes |
 | B. Input feature | `NN(drivers, lat, lon, t, PyIRI) -> foF2` | yes |
 | C. Pointwise residual | `PyIRI + NN(drivers, lat, lon, t)` | yes |
-| D. Coefficient space | `basis @ (C0 + NN(drivers))` | no |
+| D. Coefficient space | `PyIRI + basis @ NN(drivers)` | no |
 
 Deliverable is the transfer radius: test error against distance to the nearest
 training station under leave-station-out, and the distance where each variant
@@ -150,7 +150,8 @@ IRTAM at a station it assimilated measures nothing.
 
 Baselines in order: PyIRI as shipped, a global constant offset, a per-station
 constant bias, per-station-and-local-time bias, then IRTAM. The per-station
-constant is the bar to beat.
+constant is the bar to beat on the year and storm splits. On held-out stations,
+where no per-station bias can be fitted, the bar is PyIRI as shipped.
 
 Report the transfer radius curve, never a pooled RMSE, which is dominated by
 dense Europe and North America and inverts the conclusion. Report per-station

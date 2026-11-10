@@ -30,11 +30,12 @@ src/iricoeff/stations.py   station inventory, spread selection, void measurement
 src/iricoeff/sources.py    endpoints and the curl fetch layer
 src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
 tests/                     operator tests and the GAMBIT parser test
-scripts/                   experiment entry points, empty so far
+scripts/                   experiment entry points, one per record
 ../PyIRI                   reference checkout on tag v0.1.7, never edited
 ```
 
-`data/` is gitignored and does not exist yet. The PyIRI that gets imported is the
+`data/` is gitignored and holds 2015 labels for 18 stations and drivers for
+2009 to 2021. The PyIRI that gets imported is the
 pip-installed copy, so its coefficient files live in site-packages.
 
 ## Key commands
@@ -43,7 +44,8 @@ Run from the repository root.
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis      # must agree with PyIRI to 1e-10
-PYTHONPATH=src python3 -m pytest tests/ -q    # 9 tests
+PYTHONPATH=src python3 -m pytest tests/ -q    # 10 tests
+PYTHONPATH=src python3 scripts/e001_gate.py   # E001, needs labels and drivers
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet

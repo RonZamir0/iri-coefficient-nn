@@ -22,6 +22,12 @@ def test_matches_pyiri_across_months(month):
     assert max(diffs.values()) < 1e-10, diffs
 
 
+def test_daily_blend_matches_pyiri():
+    """Shipped PyIRI blends two months; predict_day must reproduce it."""
+    worst = basis.verify_day_against_pyiri(year=2015, month=3)
+    assert max(worst.values()) < 1e-10, worst
+
+
 def test_truncation_is_a_prefix():
     """Truncating the basis must equal slicing the full one.
 

@@ -4,62 +4,59 @@ Updated 2026-11-10.
 
 ## Baseline
 
-No baseline has been measured. There is no model, training loop or downloaded
-data yet. These are the baselines from `objective.md`, in order:
+No baseline has been measured on frozen splits, and no network has been
+trained. These are the baselines from `objective.md`, in order:
 
 | Rung | Baseline | Result |
 |---|---|---|
-| 0 | PyIRI as shipped | not measured |
+| 0 | PyIRI as shipped | not measured on splits |
 | 1 | global constant offset | not measured |
-| 2 | per-station constant bias, the bar to beat | not measured |
+| 2 | per-station constant bias, the bar on year and storm splits | not measured |
 | 3 | per-station and local-time bias | not measured |
 | 4 | IRTAM | not measured |
 
+E001 gives a first number for rung 0 outside any split: on 18 spread stations
+in 2015, PyIRI's foF2 RMSE is 1.58 MHz and its hmF2 RMSE is 34.9 km.
+
 The forward operator check passes on 2026-11-10: foF2 2.49e-15, hmF2 3.06e-15,
-worst of six parameters 4.49e-15 on B1, against a limit of 1e-10. All 9 tests
-pass.
+worst of six parameters 4.49e-15 on B1, against a limit of 1e-10. The daily
+blend matches `IRI_density_1day` to 2.3e-15. All 10 tests pass.
+
+## Last result
+
+E001, the gate, passes by its pre-registered rule, but weakly. No station pair
+was closer than 2,376 km, so the decorrelation below that is extrapolated. With
+a floor term the e-folding length is about 2,100 km, with a standard error of
+800. The global mean residual depends on solar activity, not linearly on
+geomagnetic drivers. See `experiments/E001_gate.md`.
 
 ## Next action
 
-E001, the gate from `objective.md`. With no network, measure the decorrelation
-length of PyIRI's error on 20 spread stations over one year, split the residual
-variance, and fit dC(t) by least squares. The decorrelation table in
-`objective.md` decides whether the rest proceeds. Labels and drivers must be
-fetched first. Questions 1 and 2 below need an answer inside E001.
+E002, the short-range decorrelation. Rerun the E001 analysis on clustered
+stations with pairs from 100 to 2,000 km, and fix its decision rule before
+running, with a floor term in the fitted model.
+
+After E002: pull GAMBIT's station lists over a year (D8), run the full label
+pull for 2010 to 2020, and freeze the splits.
 
 ## Open questions
 
-1. What should the gate's least-squares fit solve? At one timestamp with the 20
-   spread stations, the design matrix has rank 16 at lmax 3 and rank 20 from
-   lmax 4 up, against 176, 275 and 891 columns at lmax 3, 4 and 8. A fit at lmax
-   8 needs a stronger constraint, a window, or a lower truncation.
-2. Which forward model counts as PyIRI? `op.predict` equals `IRI_density_1day`
-   only on day 15, because the shipped model blends two months on other days. On
-   days 3 and 28 of March 2015 at the 20 stations, the gap reached 1.37 MHz in
-   foF2, with a mean of 0.18 to 0.38 MHz, and 54 km in hmF2.
-3. Is dC applied at the two solar anchors or after solar interpolation? The 891
-   head width in `objective.md` covers one parameter with no solar axis. Two
-   targets need 1,782 outputs, or 3,564 with both anchors.
-4. Should the head keep the Fourier axis? At one timestamp and lmax 8, only 81
-   of the 891 outputs act independently, measured as rank 81 at 400 points.
-5. How is hmF2 weighted in the loss? `objective.md` gives the loss in MHz, but
-   hmF2 is in km.
-6. What is the bar to beat under leave-station-out? A per-station constant bias
-   cannot be fitted at a held-out station.
-7. Is the headline split large enough? At 2015-03-17T12:00, 12 of the 49 usable
-   stations are in neither GAMBIT list, and requiring never assimilated over a
-   longer period can only lower that.
-8. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
+1. Is the mean residual's solar dependence solar or seasonal? One year cannot
+   separate them. A second year at different activity can.
+2. Where do storm effects show? They change sign with latitude and local time,
+   so E001's global linear fit cannot see them. Per-station or per-latitude-band
+   regressions on Dst and Kp would.
+3. How few IRTAM-free stations is too few for the headline split (D8)?
+4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
    reachable on 2026-11-02 and placed none of them, so re-running the inventory
    will not help.
-9. Is E5 dropped? `notes/data_sources.md` and `notes/pyiri_source_map.md`
-   mention it, but `objective.md` stops at E4.
-10. What does the literature still change? The Vesnin 2014 thesis has a section
-    on the spatial limit of assimilative maps, which bears on the gate, but its
-    host refused the connection. A 2020 JASTP paper, "Improving the ionospheric
-    model accuracy using artificial neural network", is reported in search
-    results to map IRI spherical-harmonic coefficients to GIM coefficients. Its
-    full text returned 403. A summary pass over the 2026 deep learning review
-    found no work on transfer to held-out stations.
+5. What does the literature still change? The Vesnin 2014 thesis has a section
+   on the spatial limit of assimilative maps, which bears on E002, but its host
+   refused the connection. A 2020 JASTP paper, "Improving the ionospheric model
+   accuracy using artificial neural network", is reported in search results to
+   map IRI spherical-harmonic coefficients to GIM coefficients. Its full text
+   returned 403. A summary pass over the 2026 deep learning review found no work
+   on transfer to held-out stations.
 
-Open questions 1 to 5 in `notes/method.md` also stand.
+Open questions 1, 2, 3 and 5 in `notes/method.md` also stand. Its question 4,
+geomagnetic against solar, has a first answer in E001.
