@@ -6,6 +6,9 @@ the stations it was trained on.
 
 ## Read in this order
 
+The `resume-work` skill in `.claude/skills/` covers orientation, checks and
+working standards; use it at the start of a session.
+
 1. `brain/brain_info.md`. Map of the brain, key commands, the record template.
 2. `brain/state.md`. Baseline, next action and open questions.
 3. `brain/objective.md`. What the project is, the experiments, how success is
