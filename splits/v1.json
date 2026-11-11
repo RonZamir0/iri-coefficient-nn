@@ -1,0 +1,275 @@
+{
+ "version": 1,
+ "created": "2026-11-11",
+ "decision": "D10 in brain/decisions.md",
+ "years": [
+  2010,
+  2020
+ ],
+ "gap_hours": 72,
+ "storm_window_hours": [
+  -24,
+  72
+ ],
+ "year": {
+  "val": [
+   2017
+  ],
+  "test": [
+   2014,
+   2019
+  ]
+ },
+ "storms": [
+  {
+   "t_min": "2011-08-06T03:00:00",
+   "dst_min": -115.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2011-09-26T23:00:00",
+   "dst_min": -118.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2011-10-25T01:00:00",
+   "dst_min": -147.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2012-03-09T08:00:00",
+   "dst_min": -145.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-04-24T04:00:00",
+   "dst_min": -120.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-07-15T16:00:00",
+   "dst_min": -139.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2012-10-01T04:00:00",
+   "dst_min": -122.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2012-10-09T08:00:00",
+   "dst_min": -109.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2012-11-14T07:00:00",
+   "dst_min": -108.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2013-03-17T20:00:00",
+   "dst_min": -132.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-06-01T08:00:00",
+   "dst_min": -124.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2013-06-29T06:00:00",
+   "dst_min": -102.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2014-02-19T08:00:00",
+   "dst_min": -119.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2015-01-07T11:00:00",
+   "dst_min": -107.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-03-17T22:00:00",
+   "dst_min": -234.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2015-06-23T04:00:00",
+   "dst_min": -198.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-08-27T20:00:00",
+   "dst_min": -103.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2015-09-09T12:00:00",
+   "dst_min": -105.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2015-10-07T22:00:00",
+   "dst_min": -130.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2015-12-20T22:00:00",
+   "dst_min": -166.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-01-01T00:00:00",
+   "dst_min": -116.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2016-01-20T16:00:00",
+   "dst_min": -101.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2016-10-13T17:00:00",
+   "dst_min": -110.0,
+   "split": "train"
+  },
+  {
+   "t_min": "2017-05-28T07:00:00",
+   "dst_min": -146.0,
+   "split": "test"
+  },
+  {
+   "t_min": "2017-09-08T01:00:00",
+   "dst_min": -148.0,
+   "split": "val"
+  },
+  {
+   "t_min": "2018-08-26T07:00:00",
+   "dst_min": -176.0,
+   "split": "train"
+  }
+ ],
+ "station": {
+  "headline": {
+   "train": [
+    "AT138",
+    "AU930",
+    "BC840",
+    "BP440",
+    "BR52P",
+    "CAJ2M",
+    "CB53N",
+    "CN53L",
+    "CS31K",
+    "DB049",
+    "DW41K",
+    "EA036",
+    "EB040",
+    "EG931",
+    "FF051",
+    "FZA0M",
+    "GA762",
+    "GM037",
+    "GR13L",
+    "HA419",
+    "HE13N",
+    "HO54K",
+    "IC437",
+    "JB57N",
+    "JJ433",
+    "JR055",
+    "LM42B",
+    "LV12P",
+    "MZ152",
+    "ND61R",
+    "NI63_",
+    "OK426",
+    "PE43K",
+    "PQ052",
+    "PRJ18",
+    "PSJ5J",
+    "RL052",
+    "RO041",
+    "SAA0K",
+    "SJJ18",
+    "TR170",
+    "WI937",
+    "WP937"
+   ],
+   "val": [
+    "AS00Q",
+    "JI91J",
+    "MA155",
+    "MO155",
+    "PA836",
+    "TV51R"
+   ],
+   "test": []
+  },
+  "headline_basis": "D8 fallback",
+  "folds": [
+   [
+    "AS00Q",
+    "DB049",
+    "EB040",
+    "EG931",
+    "IC437",
+    "ND61R",
+    "PE43K",
+    "PQ052",
+    "PRJ18",
+    "SAA0K"
+   ],
+   [
+    "AT138",
+    "BC840",
+    "BP440",
+    "FF051",
+    "HA419",
+    "JB57N",
+    "LV12P",
+    "RL052",
+    "TV51R",
+    "WI937",
+    "WP937"
+   ],
+   [
+    "AU930",
+    "BR52P",
+    "CS31K",
+    "EA036",
+    "GM037",
+    "HE13N",
+    "HO54K",
+    "OK426",
+    "PA836"
+   ],
+   [
+    "DW41K",
+    "FZA0M",
+    "GA762",
+    "GR13L",
+    "JJ433",
+    "LM42B",
+    "MA155",
+    "MO155",
+    "RO041",
+    "SJJ18"
+   ],
+   [
+    "CAJ2M",
+    "CB53N",
+    "CN53L",
+    "JI91J",
+    "JR055",
+    "MZ152",
+    "NI63_",
+    "PSJ5J",
+    "TR170"
+   ]
+  ]
+ }
+}

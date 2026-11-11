@@ -24,10 +24,40 @@ Date and model: 2026-11-11. Claude Opus 5.5. No network trained.
 
 Starting commit: a04e889.
 
-Change: pending.
+Change: none to the method. `scripts/e003_irtam_free.py` reads the GAMBIT
+responses in `data/irtam_2015/` and writes `data/e003/summary.json`. The fetch
+command's `--end 2015-12-31` stops at midnight, so the 351st sample,
+2015-12-31T14:00, was fetched separately before the run. All 702 files are in.
 
-Dev check lines: pending.
+Dev check lines:
 
-Decision: pending.
+```
+samples: 702 files; foF2 351 files, stations per list min 5 median 42 max 61; hmF2 351 files, stations per list min 3 median 38 max 47
+assimilated anywhere: 71 codes, 41 of 49 usable
+usable assimilated after each tenth of samples: 28 28 39 39 39 40 40 40 41 41
+growth in the last quarter: 1 -> IRTAM-free set is an upper bound
+IRTAM-free usable stations: 8: HA419 JB57N OK426 RL052 RO041 SJJ18 TR170 WI937
+DECISION: 8 vs 10 -> D8 fallback
+```
 
-Not verified: pending.
+Decision: 8 IRTAM-free stations against a threshold of 10, so the D8 fallback
+applies. The main result is leave-station-out across all usable stations, by
+the 5 folds in `splits/v1.json`. The headline station test set is empty. The
+IRTAM comparison is secondary.
+
+The single timestamp overstated the IRTAM-free set: 12 there, 8 over the year.
+The union still grew by one in the last quarter, so 8 is an upper bound; a
+denser sample could only lower it, which leaves the decision unchanged.
+
+Three of the 8 have a near neighbour that IRTAM did assimilate: WI937 is 8 km
+from WP937 (r 0.81 in E002), RL052 is 66 km from FF051 and SJJ18 is 100 km
+from PRJ18. So even those 8
+would not have been clean tests of IRTAM away from its inputs.
+
+Not verified:
+
+- Whether IRTAM assimilates stations at hours this 25 h sampling missed. The
+  union still grew late in the year.
+- Whether GAMBIT's list is the full set IRTAM used, or only those that passed
+  its quality control at that time.
+- Lists for years other than 2015.

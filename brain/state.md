@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-10.
+Updated 2026-11-11.
 
 ## Baseline
 
@@ -20,37 +20,37 @@ in 2015, PyIRI's foF2 RMSE is 1.34 MHz and its hmF2 RMSE is 32.3 km.
 
 The forward operator check passes on 2026-11-10: foF2 2.49e-15, hmF2 3.06e-15,
 worst of six parameters 4.49e-15 on B1, against a limit of 1e-10. The daily
-blend matches `IRI_density_1day` to 2.3e-15. All 10 tests pass.
+blend matches `IRI_density_1day` to 2.3e-15. All 14 tests pass.
 
 ## Last result
 
-The gate passes on direct measurement (E002). PyIRI's foF2 error correlates 0.89
-between stations 20 to 250 km apart, close to the 0.81 to 0.96 of two
-instruments at one site, falls to 0.67 at 1,000 to 2,000 km, and settles near
-0.21. The e-folding length is 1,936 km (95% 1,830 to 2,049, too narrow since
-stations are not resampled). hmF2 is less coherent, 0.5 to 0.7 at short range.
-The short-range evidence is mid-latitude and mostly European. E001 found that
-the global mean residual depends on solar activity, not linearly on geomagnetic
-drivers. See `experiments/E001_gate.md` and `experiments/E002_short_range.md`.
+E003: only 8 of the 49 usable stations are absent from every GAMBIT list in
+2015, against a pre-registered threshold of 10, so the D8 fallback applies. The
+main station result is leave-station-out over 5 folds; the IRTAM comparison is
+secondary. See `experiments/E003_irtam_free.md`.
+
+Before that, the gate passed on direct measurement (E002). PyIRI's foF2 error
+correlates 0.89 between stations 20 to 250 km apart, falls to 0.67 at 1,000 to
+2,000 km and settles near 0.21. The e-folding length is 1,936 km. hmF2 is less
+coherent, 0.5 to 0.7 at short range. See `experiments/E002_short_range.md`.
+
+Data in hand: labels for all 49 usable stations, 2010 to 2020, 479
+station-years, 255 MB, after a catch-up pass that found nothing new. GAMBIT
+lists for 2015, 702 files. Splits are frozen in `splits/v1.json`:
+
+- Year: train 69,720 h, val 8,760, test 17,520, gap 432.
+- Storm: 26 storms, 13 train, 5 val, 8 test; val 485 h, test 776 h.
+- Station: headline test empty (D8 fallback), val 5 sites (AS00Q, JI91J,
+  MA155 with MO155, PA836, TV51R), train 43; 5 folds of 10, 11, 9, 10, 9.
+  Co-located instruments are kept together (D10 addendum).
 
 ## Next action
 
-In progress, paused 2026-11-11: E003 and the D10 splits. Both pulls stopped
-cleanly and resume where they left off, since finished files are skipped.
-
-1. Resume the GAMBIT pull, 120 of 702 files done (to 2015-03-03), several hours:
-   `PYTHONPATH=src python3 -m iricoeff.fetch_irtam --start 2015-01-01 --end
-   2015-12-31 --cadence 1500 --chars foF2 hmF2 --out data/irtam_2015`
-2. Resume the label pull, 7 of 49 stations done (AS00Q to CAJ2M), most of a day:
-   `sh scripts/fetch_labels.sh 2010-2020`. Run both in the background; they hit
-   different hosts.
-3. When GAMBIT finishes: `PYTHONPATH=src python3 scripts/e003_irtam_free.py`,
-   then fill in `experiments/E003_irtam_free.md`. Its rule is already fixed.
-4. When both finish: rerun `sh scripts/fetch_labels.sh` once to catch stations
-   that exhausted their retries, then `PYTHONPATH=src python3
-   scripts/make_splits.py` to freeze `splits/v1.json` (D10).
-
-After that: the baseline ladder on the frozen splits.
+Commit E003 and the splits. Then the baseline ladder, rungs 0 to 3, on all three
+frozen splits, each scored per station as well as pooled, since coverage is
+7.6x uneven. Pre-register it as E004 first: metrics, which split each rung is
+scored on, and the outlier filter (foF2 = 110 MHz, hmF2 < 150 km). Rung 4,
+IRTAM, needs IRTAM coefficients beyond 2015 and comes later.
 
 ## Open questions
 
@@ -59,8 +59,8 @@ After that: the baseline ladder on the frozen splits.
 2. Where do storm effects show? They change sign with latitude and local time,
    so E001's global linear fit cannot see them. Per-station or per-latitude-band
    regressions on Dst and Kp would.
-3. Do D10's judgment calls hold up: test years 2014 and 2019, validation 2017,
-   every third storm as test, 5 validation stations? Review before freezing.
+3. The storm split is thin: 485 validation hours from 5 storms. Early stopping
+   on it may be noisy; the year split's validation set may serve better.
 4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
    reachable on 2026-11-02 and placed none of them, so re-running the inventory
    will not help.

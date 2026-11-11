@@ -25,6 +25,7 @@ GAP_HOURS = 72
 STORM_WINDOW = (-24, 72)
 N_VAL_STATIONS = 5
 N_FOLDS = 5
+COLOCATED_KM = 20.0      # E002's cut for co-located instruments
 
 
 def storm_split(i: int) -> str:
@@ -51,11 +52,22 @@ def main() -> None:
     usable = [s for s in inv if s.get("lat") is not None and s.get("cycle", 0) >= 9]
     e003 = json.load(open(args.e003))
     free = e003["irtam_free"] if e003["verdict"] == "headline split stands" else []
-    rest = [s for s in usable if s["ursi"] not in free]
-    val = [s["ursi"] for s in spread(rest, N_VAL_STATIONS)]
-    train = sorted(s["ursi"] for s in rest if s["ursi"] not in val)
-    order = [s["ursi"] for s in spread(usable, len(usable))]
-    folds = [sorted(order[k::N_FOLDS]) for k in range(N_FOLDS)]
+
+    # whole sites only: each site is represented by its best-covered station,
+    # spread picks among those, and the pick brings its co-located twins along
+    groups = sp.sites(usable, COLOCATED_KM)
+    rep = {id(g): max(g, key=lambda s: s["cycle"]) for g in groups}
+    members = {rep[id(g)]["ursi"]: [s["ursi"] for s in g] for g in groups}
+
+    def spread_sites(gs, n):
+        return [members[r["ursi"]] for r in spread([rep[id(g)] for g in gs], n)]
+
+    rest = [g for g in groups if not any(s["ursi"] in free for s in g)]
+    val = [c for site in spread_sites(rest, N_VAL_STATIONS) for c in site]
+    train = sorted(s["ursi"] for g in rest for s in g if s["ursi"] not in val)
+    order = spread_sites(groups, len(groups))
+    folds = [sorted(c for site in order[k::N_FOLDS] for c in site)
+             for k in range(N_FOLDS)]
 
     spec = {
         "version": 1,

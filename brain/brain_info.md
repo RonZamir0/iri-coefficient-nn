@@ -29,13 +29,17 @@ src/iricoeff/basis.py      frozen forward operator, the technical crux
 src/iricoeff/stations.py   station inventory, spread selection, void measurement
 src/iricoeff/sources.py    endpoints and the curl fetch layer
 src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
-tests/                     operator tests and the GAMBIT parser test
-scripts/                   experiment entry points, one per record
+src/iricoeff/splits.py     applies splits/v1.json: hour labels, storms, sites
+splits/v1.json             frozen station, year and storm splits (D10), committed
+tests/                     operator, GAMBIT parser and split-rule tests
+scripts/                   experiment entry points, one per record, plus
+                           fetch_labels.sh and make_splits.py
 ../PyIRI                   reference checkout on tag v0.1.7, never edited
 ```
 
-`data/` is gitignored and holds 2015 labels for 46 stations, drivers for 2009
-to 2021, the station inventory and the E001 and E002 outputs. The PyIRI that gets imported is the
+`data/` is gitignored and holds labels for all 49 usable stations, 2010 to
+2020 (479 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for
+2015, the station inventory and the E001 to E003 outputs. The PyIRI that gets imported is the
 pip-installed copy, so its coefficient files live in site-packages.
 
 ## Key commands
@@ -44,10 +48,13 @@ Run from the repository root.
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis      # must agree with PyIRI to 1e-10
-PYTHONPATH=src python3 -m pytest tests/ -q    # 10 tests
+PYTHONPATH=src python3 -m pytest tests/ -q    # 14 tests
 PYTHONPATH=src python3 scripts/e001_gate.py   # E001, needs labels and drivers
 PYTHONPATH=src python3 scripts/e002_short_range.py  # E002, also needs data/stations.json
 PYTHONPATH=src python3 scripts/e002_figure.py       # E002 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e003_irtam_free.py   # E003, needs data/irtam_2015
+PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
+sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet

@@ -97,6 +97,22 @@ def station_labels(spec: dict, codes) -> dict:
     return out
 
 
+def sites(stns: list[dict], km: float = 20.0) -> list[list[dict]]:
+    """Group stations closer than ``km`` into sites, linking transitively.
+
+    Co-located instruments share their errors (E002: r 0.81 and 0.96), so a
+    station split must hold out or keep a whole site, never half of one.
+    """
+    from .stations import great_circle
+    groups: list[list[dict]] = []
+    for s in stns:
+        near = [g for g in groups if any(
+            great_circle(s["lat"], s["lon"], t["lat"], t["lon"]) < km for t in g)]
+        merged = [s] + [t for g in near for t in g]
+        groups = [g for g in groups if g not in near] + [merged]
+    return groups
+
+
 def load(path: str = "splits/v1.json") -> dict:
     with open(path) as f:
         return json.load(f)

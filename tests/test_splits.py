@@ -41,3 +41,12 @@ def test_find_storms_merges_close_minima():
     dst.iloc[200:210] = -105.0    # far away: a second storm
     found = sp.find_storms(dst)
     assert [s["dst_min"] for s in found] == [-130.0, -105.0]
+
+
+def test_sites_group_colocated_transitively():
+    stns = [{"ursi": "A", "lat": 50.0, "lon": 10.0},
+            {"ursi": "B", "lat": 50.1, "lon": 10.0},    # 11 km from A
+            {"ursi": "C", "lat": 50.2, "lon": 10.0},    # 11 km from B, 22 from A
+            {"ursi": "D", "lat": 51.0, "lon": 10.0}]    # 89 km from C
+    groups = sorted(sorted(s["ursi"] for s in g) for g in sp.sites(stns, 20.0))
+    assert groups == [["A", "B", "C"], ["D"]]

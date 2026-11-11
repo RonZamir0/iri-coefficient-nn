@@ -130,7 +130,9 @@ comparison is secondary.
 
 Evidence: at 2015-03-17T12:00, 12 of the 49 usable stations are in neither list.
 
-Scope: the threshold for too few is not set yet.
+Scope: E003 set the threshold at 10 before fetching and found 8 IRTAM-free
+stations over 2015, so the fallback applies. The main station result is
+leave-station-out across all 49 usable stations.
 
 ## D9: E5 is dropped
 
@@ -162,6 +164,12 @@ and training hours within 72 h of a held-out hour are dropped.
 Evidence: yearly mean F10.7 from OMNI2 is 70 to 146, highest in 2014. A year
 split alone would leave 1 test storm, in 2014, and none in 2019. The 72 h gap
 matches the longest context window planned for E3.
+
+Addendum, 2026-11-11, before v1 was written: stations closer than 20 km, E002's
+cut for co-located instruments, form one site and are held out or kept
+together. A trial run had put WI937 and WP937, 8 km apart, in different folds,
+and MA155 in validation with MO155, 2 km away, in training. Validation is
+therefore 5 sites, 6 stations. Grouping uses positions only, no labels.
 
 Scope: the objective expected 30 to 50 storms; at -100 nT there are 26, so storm
 statistics rest on 8 test storms. The validation year and folds are judgment
