@@ -32,6 +32,7 @@ src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
 src/iricoeff/splits.py     applies splits/v1.json: hour labels, storms, sites
 splits/v1.json             frozen station, year and storm splits (D10), committed
 tests/                     operator, GAMBIT parser and split-rule tests
+snapshot/                  data/ as of E004, a split archive; see README.md
 scripts/                   experiment entry points, one per record, plus
                            fetch_labels.sh and make_splits.py
 ../PyIRI                   reference checkout on tag v0.1.7, never edited
@@ -40,7 +41,7 @@ scripts/                   experiment entry points, one per record, plus
 `data/` is gitignored and holds labels for all 49 usable stations, 2010 to
 2020 (479 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for
 2015, the station inventory and the E001 to E004 outputs. On a new machine,
-restore it from the `data-v1` GitHub release rather than re-downloading; the
+restore it from the archive in `snapshot/` rather than re-downloading; the
 commands are in `README.md`. The PyIRI that gets imported is the
 pip-installed copy, so its coefficient files live in site-packages.
 

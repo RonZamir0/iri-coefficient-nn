@@ -28,8 +28,8 @@ PYTHONPATH=src python3 -m pytest tests/ -q
 ls data/                                          # gitignored, may be missing
 ```
 
-If `data/` is missing, restore it from the `data-v1` GitHub release (commands
-in `README.md`); rebuild from source only what the snapshot lacks. If a number in the brain disagrees with what you measure,
+If `data/` is missing, restore it from the archive in `snapshot/` (commands in
+`README.md`); rebuild from source only what the snapshot lacks. If a number in the brain disagrees with what you measure,
 say so and fix the brain rather than working around it.
 
 ## 3. Standards from earlier sessions
