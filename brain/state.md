@@ -4,63 +4,57 @@ Updated 2026-11-11.
 
 ## Baseline
 
-No baseline has been measured on frozen splits, and no network has been
-trained. These are the baselines from `objective.md`, in order:
+No network has been trained. E004 measured rungs 0 to 3 on the frozen splits;
+these are medians of per-station RMSE, foF2 then hmF2. The bar for each split is
+marked.
 
-| Rung | Baseline | Result |
-|---|---|---|
-| 0 | PyIRI as shipped | not measured on splits |
-| 1 | global constant offset | not measured |
-| 2 | per-station constant bias, the bar on year and storm splits | not measured |
-| 3 | per-station and local-time bias | not measured |
-| 4 | IRTAM | not measured |
+| Rung | Year test | Storm test | Station folds |
+|---|---|---|---|
+| 0 PyIRI as shipped | 1.094 MHz, 30.6 km | 1.499, 40.2 | 1.049, 30.8 (bar) |
+| 1 global offset | 1.104, 31.6 | 1.441, 39.5 | 1.027, 31.1 |
+| 2 per-station offset | 1.060, 30.1 (bar) | 1.480, 39.8 (bar) | not fittable |
+| 3 per station and local time | 1.022, 28.2 | 1.444, 39.0 | not fittable |
+| 4 IRTAM | not measured | not measured | not measured |
 
-E002 gives a first number for rung 0 outside any split: on 46 usable stations
-in 2015, PyIRI's foF2 RMSE is 1.34 MHz and its hmF2 RMSE is 32.3 km.
-
-The forward operator check passes on 2026-11-10: foF2 2.49e-15, hmF2 3.06e-15,
-worst of six parameters 4.49e-15 on B1, against a limit of 1e-10. The daily
-blend matches `IRI_density_1day` to 2.3e-15. All 14 tests pass.
+The forward operator check passes on 2026-11-11: foF2 2.49e-15, worst of six
+parameters 4.49e-15 on B1, against a limit of 1e-10. The daily blend matches
+`IRI_density_1day` to 2.3e-15. All 14 tests pass.
 
 ## Last result
 
-E003: only 8 of the 49 usable stations are absent from every GAMBIT list in
-2015, against a pre-registered threshold of 10, so the D8 fallback applies. The
-main station result is leave-station-out over 5 folds; the IRTAM comparison is
-secondary. See `experiments/E003_irtam_free.md`.
+E004: fixed offsets explain little of PyIRI's error. Even rung 3, an offset per
+station and local-time hour, removes 12.7% of foF2 MSE and 7.9% of hmF2 MSE at
+the median station on the year test. On storms a station's own offset does worse
+than the global one, and every rung's median sits inside rung 0's interval from
+8 test storms. See `experiments/E004_baselines.md`.
 
-Before that, the gate passed on direct measurement (E002). PyIRI's foF2 error
-correlates 0.89 between stations 20 to 250 km apart, falls to 0.67 at 1,000 to
-2,000 km and settles near 0.21. The e-folding length is 1,936 km. hmF2 is less
-coherent, 0.5 to 0.7 at short range. See `experiments/E002_short_range.md`.
+E003 triggered the D8 fallback: 8 IRTAM-free stations against a threshold of 10,
+so the main station result is leave-station-out over 5 folds. E002 measured
+PyIRI's foF2 error decorrelating with an e-folding length of 1,936 km.
 
-Data in hand: labels for all 49 usable stations, 2010 to 2020, 479
-station-years, 255 MB, after a catch-up pass that found nothing new. GAMBIT
-lists for 2015, 702 files. Splits are frozen in `splits/v1.json`:
-
-- Year: train 69,720 h, val 8,760, test 17,520, gap 432.
-- Storm: 26 storms, 13 train, 5 val, 8 test; val 485 h, test 776 h.
-- Station: headline test empty (D8 fallback), val 5 sites (AS00Q, JI91J,
-  MA155 with MO155, PA836, TV51R), train 43; 5 folds of 10, 11, 9, 10, 9.
-  Co-located instruments are kept together (D10 addendum).
+Data: labels for all 49 usable stations, 2010 to 2020, 479 station-years,
+255 MB. GAMBIT lists for 2015. Splits frozen in `splits/v1.json`: year test 2014
+and 2019, val 2017; 26 storms, 8 test and 5 val; 5 station folds, co-located
+instruments kept together (D10 addendum).
 
 ## Next action
 
-Commit E003 and the splits. Then the baseline ladder, rungs 0 to 3, on all three
-frozen splits, each scored per station as well as pooled, since coverage is
-7.6x uneven. Pre-register it as E004 first: metrics, which split each rung is
-scored on, and the outlier filter (foF2 = 110 MHz, hmF2 < 150 km). Rung 4,
-IRTAM, needs IRTAM coefficients beyond 2015 and comes later.
+The first network, objective E1 variant D: `PyIRI + basis @ NN(drivers)` on the
+station folds, scored against rung 0 per station and as a transfer curve from
+E004's `nearest_train_km`. Pre-register it first: architecture and size, lmax,
+driver history, loss scaling (D6), early stopping, and the decision rule.
 
 ## Open questions
 
 1. Is the mean residual's solar dependence solar or seasonal? One year cannot
-   separate them. A second year at different activity can.
+   separate them; the 2010 to 2020 labels now can.
 2. Where do storm effects show? They change sign with latitude and local time,
    so E001's global linear fit cannot see them. Per-station or per-latitude-band
    regressions on Dst and Kp would.
-3. The storm split is thin: 485 validation hours from 5 storms. Early stopping
-   on it may be noisy; the year split's validation set may serve better.
+3. The storm split is thin: 485 validation hours from 5 storms, and E004's
+   storm intervals overlap across all rungs. Early stopping on it may be noisy.
+   Why a station's own offset does worse than the global one during storms is
+   also open.
 4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
    reachable on 2026-11-02 and placed none of them, so re-running the inventory
    will not help.

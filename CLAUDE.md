@@ -26,10 +26,10 @@ Working and verified: the frozen forward operator (`basis.py`), the three data
 fetchers, the station inventory, and the frozen splits in `splits/v1.json`
 (read them through `iricoeff.splits`). Tests pass.
 
-Not started: any model or training loop. Nothing has been trained, so no result
-in this repo has been measured against a baseline. The gate (E001 and E002)
-has run on 2015 labels and passed. E003 triggered the D8 fallback, so the main
-station result is leave-station-out. `brain/state.md` has the current state and
+Not started: any model or training loop. The gate (E001 and E002) has run on
+2015 labels and passed. E003 triggered the D8 fallback, so the main station
+result is leave-station-out. E004 measured baselines 0 to 3 on the frozen
+splits; they are the bars a network must beat. `brain/state.md` has the current state and
 next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and

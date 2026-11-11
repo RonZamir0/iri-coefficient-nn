@@ -142,11 +142,12 @@ Splits are by station, by year, and by storm with gaps of at least one context
 window. Never random: 5-minute data is autocorrelated and a random split invents
 skill.
 
-The headline split is the stations IRTAM never assimilated, because the
-benchmark defines it rather than we do. GAMBIT lists the assimilated stations per
-timestamp and per parameter. At 2015-03-17T12:00 it lists 60 for foF2 and 46 for
-hmF2, and 12 of the 49 usable stations are in neither list. Comparing against
-IRTAM at a station it assimilated measures nothing.
+The headline split is leave-station-out across all usable stations (D8). The
+stations IRTAM never assimilated were the first choice, because the benchmark
+defines them rather than we do, but over 2015 only 8 of the 49 usable stations
+are absent from every GAMBIT list, too few to carry the result. Those 8 remain
+the place to compare against IRTAM, since comparing at a station it assimilated
+measures nothing.
 
 Baselines in order: PyIRI as shipped, a global constant offset, a per-station
 constant bias, per-station-and-local-time bias, then IRTAM. The per-station
