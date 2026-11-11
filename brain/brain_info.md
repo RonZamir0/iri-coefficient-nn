@@ -45,6 +45,12 @@ restore it from the archive in `snapshot/` rather than re-downloading; the
 commands are in `README.md`. The PyIRI that gets imported is the
 pip-installed copy, so its coefficient files live in site-packages.
 
+Git keeps every snapshot forever, so each new one adds its full size to every
+clone. Make a new snapshot, `data-v2` and on, only when raw data that takes
+hours to download changes: new years or stations, IRTAM beyond 2015, or a
+re-fetch after a fetcher fix. Never snapshot experiment outputs; their scripts
+rebuild them in minutes.
+
 ## Key commands
 
 Run from the repository root.
