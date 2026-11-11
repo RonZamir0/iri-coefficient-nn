@@ -9,6 +9,8 @@ netCDF4>=1.7           # PyIRI coefficient files
 opt_einsum>=3.3        # PyIRI's contraction
 scipy>=1.11
 torch>=2.4
+matplotlib>=3.8     # experiment figures
+pytest>=8.0          # tests/
 
 # Station forward operator, robust outlier filter, Jason TEC validation.
 PyVALION>=0.2.0
