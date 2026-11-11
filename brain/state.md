@@ -35,9 +35,22 @@ drivers. See `experiments/E001_gate.md` and `experiments/E002_short_range.md`.
 
 ## Next action
 
-Pull GAMBIT's foF2 and hmF2 station lists over a year (D8), at 15 s per request.
-Then run the full label pull for 2010 to 2020, freeze the splits, and measure
-the baseline ladder.
+In progress, paused 2026-11-11: E003 and the D10 splits. Both pulls stopped
+cleanly and resume where they left off, since finished files are skipped.
+
+1. Resume the GAMBIT pull, 120 of 702 files done (to 2015-03-03), several hours:
+   `PYTHONPATH=src python3 -m iricoeff.fetch_irtam --start 2015-01-01 --end
+   2015-12-31 --cadence 1500 --chars foF2 hmF2 --out data/irtam_2015`
+2. Resume the label pull, 7 of 49 stations done (AS00Q to CAJ2M), most of a day:
+   `sh scripts/fetch_labels.sh 2010-2020`. Run both in the background; they hit
+   different hosts.
+3. When GAMBIT finishes: `PYTHONPATH=src python3 scripts/e003_irtam_free.py`,
+   then fill in `experiments/E003_irtam_free.md`. Its rule is already fixed.
+4. When both finish: rerun `sh scripts/fetch_labels.sh` once to catch stations
+   that exhausted their retries, then `PYTHONPATH=src python3
+   scripts/make_splits.py` to freeze `splits/v1.json` (D10).
+
+After that: the baseline ladder on the frozen splits.
 
 ## Open questions
 
@@ -46,7 +59,8 @@ the baseline ladder.
 2. Where do storm effects show? They change sign with latitude and local time,
    so E001's global linear fit cannot see them. Per-station or per-latitude-band
    regressions on Dst and Kp would.
-3. How few IRTAM-free stations is too few for the headline split (D8)?
+3. Do D10's judgment calls hold up: test years 2014 and 2019, validation 2017,
+   every third storm as test, 5 validation stations? Review before freezing.
 4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
    reachable on 2026-11-02 and placed none of them, so re-running the inventory
    will not help.

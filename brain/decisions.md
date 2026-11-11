@@ -139,3 +139,30 @@ Decision: the project stops at E4. The notes no longer carry E5 material.
 Evidence: `objective.md` never listed E5.
 
 Scope: B0 and B1 remain out of scope, which keeps the SAO route optional.
+
+## D10: three separate splits, by station, year and storm
+
+Decision: each shift axis in `objective.md` is its own split with its own train,
+validation and test sets, frozen in `splits/v1.json` by `scripts/make_splits.py`
+and applied through `iricoeff.splits`. On every time axis a storm is never cut,
+and training hours within 72 h of a held-out hour are dropped.
+
+- Year: test 2014 and 2019, validation 2017, train the other 8 years of 2010 to
+  2020. 2014 has the highest mean F10.7, 146 against at most 123 in any training
+  year, so it tests solar extrapolation. 2019 is the deep minimum.
+- Storm: the 26 storms of 2010 to 2020 with Dst at or below -100 nT, minima
+  within 72 h merged. In time order every third is test (8) and every sixth of
+  the rest validation (5), leaving 13 for training. A storm window runs from 24 h
+  before the Dst minimum to 72 h after.
+- Station: the headline test set is E003's IRTAM-free stations if there are 10 or
+  more, otherwise empty under the D8 fallback. Validation is the 5 most spread of
+  the remaining usable stations. For the transfer curve, all usable stations are
+  also dealt into 5 folds in spread order.
+
+Evidence: yearly mean F10.7 from OMNI2 is 70 to 146, highest in 2014. A year
+split alone would leave 1 test storm, in 2014, and none in 2019. The 72 h gap
+matches the longest context window planned for E3.
+
+Scope: the objective expected 30 to 50 storms; at -100 nT there are 26, so storm
+statistics rest on 8 test storms. The validation year and folds are judgment
+calls, and changing them means a new splits version, not an edit to v1.
