@@ -39,7 +39,9 @@ scripts/                   experiment entry points, one per record, plus
 
 `data/` is gitignored and holds labels for all 49 usable stations, 2010 to
 2020 (479 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for
-2015, the station inventory and the E001 to E004 outputs. The PyIRI that gets imported is the
+2015, the station inventory and the E001 to E004 outputs. On a new machine,
+restore it from the `data-v1` GitHub release rather than re-downloading; the
+commands are in `README.md`. The PyIRI that gets imported is the
 pip-installed copy, so its coefficient files live in site-packages.
 
 ## Key commands

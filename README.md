@@ -49,6 +49,16 @@ PYTHONPATH=src python3 -m iricoeff.fetch_irtam --start 2015-03-15 --end 2015-03-
 `data/` is gitignored. Re-running the label fetcher skips station-years already
 written, so it is safe to interrupt.
 
+To skip the downloads on a new machine, restore the snapshot attached to the
+`data-v1` release: labels for the 49 usable stations 2010 to 2020, drivers, the
+station inventory, the 2015 GAMBIT lists and the E001 to E004 outputs, 210 MB.
+
+```bash
+gh release download data-v1 --pattern 'iricoeff-data-v1.tar.gz'
+shasum -a 256 iricoeff-data-v1.tar.gz   # cd54ecfb0aa564549d1c83185cbcbf82afc613885a33fde9d91ee8023e2a983f
+tar -xzf iricoeff-data-v1.tar.gz        # creates data/
+```
+
 ## Using the forward operator
 
 ```python

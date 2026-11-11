@@ -28,8 +28,8 @@ PYTHONPATH=src python3 -m pytest tests/ -q
 ls data/                                          # gitignored, may be missing
 ```
 
-If `data/` is missing, rebuild it with the commands in `brain_info.md` and the
-record that used it. If a number in the brain disagrees with what you measure,
+If `data/` is missing, restore it from the `data-v1` GitHub release (commands
+in `README.md`); rebuild from source only what the snapshot lacks. If a number in the brain disagrees with what you measure,
 say so and fix the brain rather than working around it.
 
 ## 3. Standards from earlier sessions
@@ -63,7 +63,8 @@ say so and fix the brain rather than working around it.
 
 ## 5. Finish a session
 
-Update `state.md` (last result, next action, open questions) and, if what
-exists changed, `CLAUDE.md` and `brain_info.md`. Commit only when the user asks,
-with a subject line and a short body. Stop where the user said to stop, and
+Update `state.md` (last result, next action, open questions, and the date and
+time with time zone on its Updated line) and, if what exists changed,
+`CLAUDE.md` and `brain_info.md`. Commit only when the user asks, with a subject
+line and a short body. Stop where the user said to stop, and
 describe the next step instead of starting it.
