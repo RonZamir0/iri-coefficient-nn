@@ -14,6 +14,13 @@ is judged. This file is only the quickstart.
 python3 -m pip install -r requirements.txt
 ```
 
+Or with conda (same packages, conda-forge plus PyIRI and PyVALION from pip):
+
+```bash
+conda env create -f environment.yml
+conda activate iri-coefficient-nn
+```
+
 `curl` must be on the PATH. `sources.py` uses it rather than `requests` because
 the data hosts are not trusted by Python's bundled certifi on at least one team
 machine, and because it gives parallel downloads for free.
