@@ -174,3 +174,41 @@ therefore 5 sites, 6 stations. Grouping uses positions only, no labels.
 Scope: the objective expected 30 to 50 storms; at -100 nT there are 26, so storm
 statistics rest on 8 test storms. The validation year and folds are judgment
 calls, and changing them means a new splits version, not an edit to v1.
+
+## D11: the model is a nowcast, with inputs available in near real time
+
+Decision: every network input must be available in near real time, so the
+model can run as a nowcast. Forecasting at a lead time is out of scope. The
+current sources all qualify (OMNI2's daily F10.7, Kp, Dst and AE, and
+day-of-year), except the 81-day centered F10.7 mean, which needs 40 days of
+future data. It is replaced by a trailing mean of the 81 days ending on the
+current day, computed from the daily F10.7 column with `min_periods=60`. The
+network trains on OMNI2's definitive index values.
+
+Evidence: decided by the user on 2026-11-16, after a review of real-time
+sources. Every input has an operational version, minutes to a day behind:
+DRAO F10.7 daily, GFZ nowcast or SWPC estimated Kp, Kyoto quicklook Dst and
+AE. Forecasting was set aside because its usual baselines, persistence and
+27-day recurrence, need the target station's own past observations, which a
+held-out station lacks, and because a lead time h plus a driver window W must
+fit within the 72 h gap of D10. Over 2010 to 2020 the centered mean minus the
+trailing one has SD 6.6 sfu, absolute 95th percentile 15.1 and maximum 22.5,
+against an SD of 26.7 for the centered mean itself. The trailing mean leaves
+no day missing in 2010 to 2020 when computed over the full 2009 to 2021 file.
+
+Scope: inputs to the network only. Rung 0 stays D1, so E004 carries over, and
+labels and storm windows are not inputs. The stored `f107_81` column and the
+fetcher are unchanged; scripts compute the trailing mean. Within-day timing
+was not decided and is unverified: OMNI2 repeats a daily F10.7 measured near
+20 UT across all 24 hours, labels Dst and AE by the start of their hour, and
+repeats Kp across its 3-hour block, so some hours may see up to 20 h, 1 h and
+3 h ahead. Real-time Kp, Dst and AE differ from the definitive values the model
+trains on, and AE quicklook is the weakest. That skew is not measured.
+
+Addendum, 2026-11-17, before any network ran: within-day timing is decided
+conservatively, for network inputs at label hour H. Daily F10.7 is the day's
+value from 21 UT and the previous day's before, and the trailing 81-day mean
+ends on that same day. Kp is the last completed 3-hour block, the OMNI2 row at
+hour 3 floor(H / 3) - 3. Dst and AE are the OMNI2 row at hour H - 1. Chosen by
+the user before OMNI2's time convention was checked: if OMNI2 labels hours
+otherwise, these inputs are an hour stale but still causal. Rung 0 stays D1.

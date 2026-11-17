@@ -86,7 +86,7 @@ size several-fold, so hold everything else fixed while sweeping it.
 
 | Stage | What | Trained |
 |---|---|---|
-| Input | F10.7 (daily and 81-day mean), Kp, Dst, AE | no |
+| Input | F10.7 (daily and 81-day trailing mean), Kp, Dst, AE, near real time (D11) | no |
 | Body | MLP, then flattened-window MLP, then dilated 1-D CNN or GRU | yes |
 | Head | dC in the truncated SH basis, added after solar interpolation | yes |
 | Forward operator | shipped PyIRI plus the SH basis, `requires_grad=False` | no |

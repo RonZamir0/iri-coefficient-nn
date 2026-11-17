@@ -176,6 +176,8 @@ fitted profile and is not independent.
 - No per-station models. That is the pointwise baseline, not the method.
 - Fitting dC at a fixed time is convex least squares, so it is a diagnostic and
   never the method.
+- Every network input must be available in near real time, so the model can
+  run as a nowcast (D11). Forecasting at a lead time is out of scope.
 - A documented failure to beat the baselines is an acceptable result.
 
 Detail lives in the top-level notes/: method.md for the reasoning and open

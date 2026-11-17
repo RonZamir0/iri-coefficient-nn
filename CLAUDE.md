@@ -26,11 +26,13 @@ Working and verified: the frozen forward operator (`basis.py`), the three data
 fetchers, the station inventory, and the frozen splits in `splits/v1.json`
 (read them through `iricoeff.splits`). Tests pass.
 
-Not started: any model or training loop. The gate (E001 and E002) has run on
-2015 labels and passed. E003 triggered the D8 fallback, so the main station
-result is leave-station-out. E004 measured baselines 0 to 3 on the frozen
-splits; they are the bars a network must beat. `brain/state.md` has the current state and
-next action.
+The gate (E001 and E002) has run on 2015 labels and passed. E003 triggered
+the D8 fallback, so the main station result is leave-station-out. E004
+measured baselines 0 to 3 on the frozen splits; they are the bars a network
+must beat. The first training script, `scripts/e005_first_network.py`, is
+written and smoke-tested, but no network has been trained yet: E005 is frozen
+and waits for its full run. `brain/state.md` has the current state and next
+action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
 experiment records in `brain/experiments/`. Do not record status in
@@ -59,6 +61,9 @@ Full command set and costs are in `README.md`. The full label pull is about
   files. Do not vendor, fork or edit it. The reference checkout is at
   `../PyIRI` on tag v0.1.7.
 - One model covers all stations. No per-station models.
+- Network inputs must be available in near real time, so the model is a
+  nowcast (D11). Use a trailing 81-day F10.7 mean, never the centered
+  `f107_81` column.
 - Never split data randomly. Split by station, year and storm. Five-minute data
   is autocorrelated and a random split invents skill.
 - Fitting the coefficient correction at a fixed time is convex least squares,

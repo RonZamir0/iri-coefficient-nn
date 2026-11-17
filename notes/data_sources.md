@@ -54,6 +54,10 @@ Two notes:
 
 - Fetch one extra year on each end of the range you want. `f107_81` is an
   81-day centred mean, so the first and last 40 days come back NaN.
+- Do not feed `f107_81` to a network. It is centered, so it uses 40 days of
+  future data, which D11 rules out, and its `min_periods=81` lets each missing
+  F10.7 day blank 81 days (5,832 hours in 2010 to 2020). Compute a trailing
+  81-day mean from the daily column with `min_periods=60` instead.
 - SymH is not in OMNI2 hourly; it exists only in the 1-minute product. Dst is
   the hourly equivalent.
 
