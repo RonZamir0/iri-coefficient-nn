@@ -212,3 +212,30 @@ ends on that same day. Kp is the last completed 3-hour block, the OMNI2 row at
 hour 3 floor(H / 3) - 3. Dst and AE are the OMNI2 row at hour H - 1. Chosen by
 the user before OMNI2's time convention was checked: if OMNI2 labels hours
 otherwise, these inputs are an hour stale but still causal. Rung 0 stays D1.
+
+## D12: networks use a 1-day window of index history
+
+Decision: from E008 on, a network's driver inputs are E007's arm W1: the
+latest value of each index and the day before it. That is daily F10.7 for
+days d* and d* - 1 (2 values), the trailing 81-day mean (1), Kp for the last
+completed block and the 7 before it (8), Dst and log(1 + AE) for rows H - 1
+to H - 24 (24 each), and day-of-year as sine and cosine (2), 61 inputs in
+all. Timing stays as D11's addendum.
+
+Evidence: decided by the user on 2026-11-17, after E007's test results. In
+E007 the first day of history brought almost all of history's gain: W1 beat
+the latest values alone at 44 or 45 of 49 stations in every seed, and removed
+0.350 to 0.370 of PyIRI's foF2 MSE against 0.367 to 0.387 for 3 days. The
+cost is small but measurable: 3 days beat 1 day at 44 and 42 of 49 stations
+in seeds 1 and 2 (21 in seed 0), and validation loss is 1.522 for W1 against
+1.503 for W3 at the median seed. In return W1 has 61 inputs rather than 175,
+and needs only 24 h of near-real-time index data, which narrows exposure to
+gaps in quicklook Dst and AE (D11).
+
+Scope: the default input set for training networks, starting with E008. It
+does not close E3. E3's remaining rungs, the storm-time readout and the
+time-aware architectures, still compare window lengths, and a record may use
+a longer window when that comparison is its question. E005 to E007 stand as
+run with 3 days. Each new record fixes its own hour set and standardization in
+its pre-registration: hours missing any of the 61 inputs are dropped, so the
+hours may differ slightly from E005's, which required all 175.

@@ -40,10 +40,11 @@ scripts/                   experiment entry points, one per record, plus
 
 `data/` is gitignored and holds labels for all 49 usable stations, 2010 to
 2020 (479 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for
-2015, the station inventory and the E001 to E004 outputs, and E005's once it
-runs. On a new machine, restore it from the archive in `snapshot/` rather than
-re-downloading; the commands are in `README.md`. The PyIRI that gets imported is the
-pip-installed copy, so its coefficient files live in site-packages.
+2015, the station inventory and the E001 to E007 outputs, including the
+trained models of E005 to E007. On a new machine, restore it from the
+archive in `snapshot/` rather than re-downloading; the commands are in
+`README.md`. The PyIRI that gets imported is the pip-installed copy, so its
+coefficient files live in site-packages.
 
 Git keeps every snapshot forever, so each new one adds its full size to every
 clone. Make a new snapshot, `data-v2` and on, only when raw data that takes
@@ -63,7 +64,12 @@ PYTHONPATH=src python3 scripts/e002_short_range.py  # E002, also needs data/stat
 PYTHONPATH=src python3 scripts/e002_figure.py       # E002 figure into brain/experiments/
 PYTHONPATH=src python3 scripts/e003_irtam_free.py   # E003, needs data/irtam_2015
 PYTHONPATH=src python3 scripts/e004_baselines.py    # E004, about 2 min, all labels
-PYTHONPATH=src python3 scripts/e005_first_network.py  # E005, up to 15 min; --smoke checks only
+PYTHONPATH=src python3 scripts/e005_first_network.py  # E005, about 4 min; --smoke checks only
+PYTHONPATH=src python3 scripts/e005_figure.py       # E005 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e006_season_drivers.py  # E006, about 6 min; --smoke reads val only
+PYTHONPATH=src python3 scripts/e006_figure.py       # E006 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e007_driver_window.py  # E007, about 7 min; --smoke reads val only
+PYTHONPATH=src python3 scripts/e007_figure.py       # E007 figure into brain/experiments/
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20

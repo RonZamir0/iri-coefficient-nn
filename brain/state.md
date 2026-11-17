@@ -1,11 +1,12 @@
 # State
 
-Updated 2026-11-17 00:20 MST.
+Updated 2026-11-17 11:35 MST.
 
 ## Baseline
 
-No network has been trained. E004 measured rungs 0 to 3 on the frozen splits;
-these are medians of per-station RMSE, foF2 then hmF2. The bar for each split is
+E004 measured rungs 0 to 3 on the frozen splits, and E005 trained the first
+network on the year split. These are medians of per-station RMSE, foF2 then
+hmF2; the network line is the median seed of 3. The bar for each split is
 marked.
 
 | Rung | Year test | Storm test | Station folds |
@@ -15,6 +16,7 @@ marked.
 | 2 per-station offset | 1.060, 30.1 (bar) | 1.480, 39.8 (bar) | not fittable |
 | 3 per station and local time | 1.022, 28.2 | 1.444, 39.0 | not fittable |
 | 4 IRTAM | not measured | not measured | not measured |
+| E005 network, variant D | 0.851, 27.281 | not read out | not measured |
 
 The forward operator check passes on 2026-11-16: foF2 3.32e-15, worst of six
 parameters 4.20e-15 on B1, against a limit of 1e-10. The daily blend matches
@@ -22,17 +24,47 @@ parameters 4.20e-15 on B1, against a limit of 1e-10. The daily blend matches
 
 ## Last result
 
+E007, run 2026-11-17: driver history adds skill, 3 of 3 seeds. The 3-day
+window beats the latest values alone at 41, 47 and 46 of 49 stations on foF2.
+The latest values keep 75% of the 3-day gain (R_0 0.746) and still beat rung
+3 at 43 stations. The first day of history brings almost all of the rest:
+1 day beats latest at 44 or 45 stations, and 1, 2 and 3 days remove 0.35 to
+0.39 of PyIRI's foF2 MSE. Days 2 and 3 add little and not consistently.
+Validation losses tie 2 and 3 days. The user then decided D12: from E008
+on, networks use the 1-day window, 61 inputs. See
+`experiments/E007_driver_window.md`.
+
+E006, run 2026-11-17: E005's gain is mostly driver skill, with a smaller,
+significant seasonal term. Without day-of-year the network keeps R_D = 0.840
+of the full network's foF2 MSE reduction (cut 0.8, so the hypothesis holds,
+narrowly; one seed gave 0.743). Day-of-year alone keeps 0.30. Drivers alone
+still beat rung 2 at 48 of 49 stations and rung 3 at 47 or 48. Adding
+day-of-year beats drivers alone at 37, 47 and 44 of 49 stations. In 2014, the
+high-flux year, the driver share drops, to 0.45 on hmF2. Arm F reproduced
+E005's medians exactly. See `experiments/E006_season_drivers.md`.
+
+E005, run 2026-11-17: the hypothesis holds, 3 of 3 seeds. On foF2 the network
+beats rung 2 at 47, 48 and 48 of 49 stations, median 0.839 to 0.852 MHz
+against 1.060. It removes 37% to 39% of PyIRI's foF2 MSE at the median station,
+where rung 3 removes 13%, and it beats rung 3 at 46 to 48 stations. hmF2 holds
+too, at 43 or 44 of 47. It holds in each test year, including 2014, whose
+solar flux is above every training year. Only GA762 Gakona loses on foF2.
+Every test station also trained in other years, so this is not transfer. See
+`experiments/E005_first_network.md` and its figure.
+
 E004: fixed offsets explain little of PyIRI's error. Even rung 3, an offset per
 station and local-time hour, removes 12.7% of foF2 MSE and 7.9% of hmF2 MSE at
 the median station on the year test. On storms a station's own offset does worse
 than the global one, and every rung's median sits inside rung 0's interval from
 8 test storms. See `experiments/E004_baselines.md`.
 
-Sessions of 2026-11-16 and 17, no new result. Decided D11: the model is a
+Sessions of 2026-11-16 and early 17. Decided D11: the model is a
 nowcast with near-real-time inputs only, and forecasting is out of scope, after
 a subagent review of real-time sources (latencies and sources are summarized in
 D11). Pre-registered and froze E005 on the year split, and wrote and
-smoke-tested its script. The crossed station design moved to E006.
+smoke-tested its script. The crossed station design moved to E006, then to
+E007 and E008 as the season ablation and the window sweep took those
+numbers.
 
 E003 triggered the D8 fallback: 8 IRTAM-free stations against a threshold of 10,
 so the main station result is leave-station-out over 5 folds. E002 measured
@@ -45,34 +77,27 @@ instruments kept together (D10 addendum).
 
 ## Next action
 
-E005, the first network, is pre-registered and frozen in
-`experiments/E005_first_network.md`: variant D, MLP, lmax 8, causal drivers
-(D11 and its addendum) as a flattened 72 h window: every Kp, Dst and AE value
-and 4 daily F10.7 values, plus the trailing 81-day mean and day-of-year, 175
-inputs. Trained on all 49 stations and tested in 2014 and 2019 against rung 2.
-Later records vary the window, from the latest value alone to several days,
-and check for overfitting.
-
-`scripts/e005_first_network.py` is written and passed a smoke run on
-2026-11-17 (one seed, 3 epochs, no test readout): all sanity checks match,
-including E002's 2015 RMSE and E004's year-split medians for rungs 0 and 2.
-Load takes about 66 s and an epoch about 1.2 s. Next, in order:
+E008: the same model on the 5 station folds crossed with the year split, for
+the transfer radius. Train on the other folds' stations in train years, test
+on the held-out fold's stations in the test years. The crossed design keeps
+the network from learning a correction at training stations and reading it
+out at test stations. It becomes decision D13 when E008 is pre-registered.
 
 1. Re-run the checks in the resume-work skill.
-2. The full run, in the background:
-   `PYTHONPATH=src python3 scripts/e005_first_network.py --out data/e005`,
-   about 15 minutes at most. Keep its log; the record pastes its exact lines.
-3. Fill the record's Change, Dev check lines, Decision and Not verified from
-   that log, applying the frozen rule as written.
-4. `scripts/e005_figure.py`, per-station RMSE of the network against rung 2,
-   into `experiments/E005_first_network.png`. Load the dataviz skill first.
-5. Update this file with the result, and the baseline table if a network
-   line belongs there.
+2. Pre-register E008 before writing code: hypothesis, the bar (rung 0 on the
+   station folds, 1.049 MHz, since rungs 2 and 3 cannot be fitted there),
+   the per-fold sign test and numeric cut points. Get the user's confirmation
+   and freeze it.
+3. Write `scripts/e008_*.py`, importing E005's functions as
+   `scripts/e006_season_drivers.py` does; smoke-test, then run. E005 took
+   3.4 min for 3 seeds, so 5 folds at 3 seeds each take about 17 min.
+   Use D12's 61 inputs, the 1-day window with day-of-year (E006 found
+   day-of-year adds significant skill).
 
-After E005: E006, the same model on the 5 station folds crossed with the year
-split, for the transfer radius. The crossed design keeps the network from
-learning a per-hour correction at training stations and reading it out at
-test stations; it becomes decision D12 when E006 is pre-registered.
+Follow-ups, each its own record: drop driver groups one at a time (F10.7
+against Kp, Dst and AE) to see which drivers carry E006's driver skill and
+E007's history skill; read out storms, where E007 expects history to matter
+most; and look at why GA762 Gakona loses in E005.
 
 ## Known data traps
 
@@ -84,8 +109,10 @@ test stations; it becomes decision D12 when E006 is pre-registered.
 
 ## Open questions
 
-1. Is the mean residual's solar dependence solar or seasonal? One year cannot
-   separate them; the 2010 to 2020 labels now can.
+1. Is the mean residual's solar dependence solar or seasonal? E006 gives a
+   first answer for the network: drivers carry about 84% of its foF2 gain and
+   day-of-year about 30%, overlapping by about 14%. Which drivers, and whether
+   F10.7 acts as a solar-cycle clock, is still open.
 2. Where do storm effects show? They change sign with latitude and local time,
    so E001's global linear fit cannot see them. Per-station or per-latitude-band
    regressions on Dst and Kp would.

@@ -146,13 +146,106 @@ station RMSE of the network against rung 2, is
 Date and model: drafted 2026-11-16, revised 2026-11-17, Claude Opus 5.5.
 Network variant D, MLP, lmax 8, flattened 72 h driver window.
 
-Starting commit: 61c792b.
+Starting commit: drafted on 61c792b. The run started from dcfab68, which holds
+this record and the script exactly as frozen.
 
-Change: to be filled after the run.
+Run: 2026-11-17 10:31 MST, Claude Opus 5.5, Apple M1 Pro CPU, Python 3.11.18,
+torch 2.14.1. `PYTHONPATH=src python3 scripts/e005_first_network.py --out
+data/e005`, log in `data/e005/run.log`. Total 3.4 min, of which load 65 s.
 
-Dev check lines: to be filled after the run.
+Change: none from the frozen design. No station, year or seed is missing.
+351 train hours dropped for a missing input or PyIRI prediction, none in
+validation or test. Early stopping ended every seed well inside the budget:
+best epochs 21, 7 and 13 of 41, 27 and 33 run. Rung 3 fell back to rung 2 for
+1 foF2 and 25 hmF2 station-hour cells, as E004's fitting allows.
 
-Decision: to be filled after the run.
+Dev check lines:
+
+```
+  foF2     max relative error 3.32e-15
+  B1       max relative error 4.20e-15
+check 2015 rung 0 foF2: n 271942, rmse 1.344 against E002 n 271942, rmse 1.344 -> match
+check 2015 rung 0 hmF2: n 192290, rmse 32.299 against E002 n 192290, rmse 32.299 -> match
+check E004 year rung 0 foF2: median 1.094 against 1.094 -> match
+check E004 year rung 2 foF2: median 1.060 against 1.060 -> match
+check E004 year rung 0 hmF2: median 30.559 against 30.559 -> match
+check E004 year rung 2 hmF2: median 30.090 against 30.090 -> match
+check F_SH mode 0: max |value - 1| 0.00e+00
+train: 69720 hours, 351 dropped for missing inputs or PyIRI
+val: 8760 hours, 0 dropped for missing inputs or PyIRI
+test: 17520 hours, 0 dropped for missing inputs or PyIRI
+D6 scale, PyIRI residual SD over train cells: foF2 1.164, hmF2 33.564
+check untrained network: max |correction| on test hours 0.00e+00
+  seed 0 epoch 0: train 2.0249 val 2.0274
+  seed 0 epoch 1: train 1.6679 val 1.5727 best 1.5727 at 1 (1.2 s)
+RULE foF2 seed 0: median 0.851 vs rung 2 1.060, beats rung 2 at 47 of 49 (need 31) -> pass; beats rung 3 at 46 of 49, median vs rung 3 1.021; beats rung 1 at 48 of 49
+RULE foF2 seed 1: median 0.839 vs rung 2 1.060, beats rung 2 at 48 of 49 (need 31) -> pass; beats rung 3 at 48 of 49, median vs rung 3 1.021; beats rung 1 at 48 of 49
+RULE foF2 seed 2: median 0.852 vs rung 2 1.060, beats rung 2 at 48 of 49 (need 31) -> pass; beats rung 3 at 48 of 49, median vs rung 3 1.021; beats rung 1 at 48 of 49
+HYPOTHESIS foF2: 3 of 3 seeds pass -> holds
+RULE hmF2 seed 0: median 27.234 vs rung 2 30.090, beats rung 2 at 43 of 47 (need 30) -> pass; beats rung 3 at 37 of 47, median vs rung 3 28.223; beats rung 1 at 46 of 47
+RULE hmF2 seed 1: median 27.388 vs rung 2 30.090, beats rung 2 at 43 of 47 (need 30) -> pass; beats rung 3 at 34 of 47, median vs rung 3 28.223; beats rung 1 at 45 of 47
+RULE hmF2 seed 2: median 27.281 vs rung 2 30.090, beats rung 2 at 44 of 47 (need 30) -> pass; beats rung 3 at 35 of 47, median vs rung 3 28.223; beats rung 1 at 46 of 47
+SECONDARY hmF2: 3 of 3 seeds pass -> holds
+```
+
+Median share of rung 0's MSE removed, foF2, all test hours, from the same log:
+
+```
+     net: median 0.851 MHz, mean 0.977, median share of rung-0 MSE removed +0.367, beats 0 at 48, beats 1 at 48, beats 2 at 47, beats 3 at 46
+     net: median 0.839 MHz, mean 0.958, median share of rung-0 MSE removed +0.387, beats 0 at 49, beats 1 at 48, beats 2 at 48, beats 3 at 48
+     net: median 0.852 MHz, mean 0.964, median share of rung-0 MSE removed +0.376, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 48
+```
+
+Rung 3 removes 0.130 on the same hours. hmF2: the network removes 0.141,
+0.137 and 0.139, rung 3 0.078.
+
+Each test year alone, foF2, network median against rung 2, seeds 0, 1, 2:
+
+- 2014, 45 stations: 0.938, 0.914, 0.918 MHz against 1.195. Beats rung 2 at
+  43, 45 and 45. The solar extrapolation year does not break the network.
+- 2019, 46 stations: 0.697, 0.695, 0.691 MHz against 0.865. Beats rung 2 at
+  44, 45 and 44.
+
+hmF2 is weaker in 2014: beats rung 2 at 24, 23 and 25 of 33 stations.
+
+Figure: `E005_first_network.png`, by `scripts/e005_figure.py`. One dot per
+station, the network's foF2 and hmF2 test RMSE relative to rung 2, against
+geographic latitude. On foF2 only GA762 (Gakona, 62.4 N) loses at every
+seed, by 14% to 25%. AT138 (38.0 N) is split across seeds. The largest gains,
+29% to 38% at the median seed, are at European stations from 50 N to 55 N:
+MZ152 Warsaw, DB049 Dourbes, RL052 Chilton, JR055 Juliusruh and FF051
+Fairford. Warsaw has only 160 test hours. On hmF2, AT138, WI937 and MZ152 lose
+at every seed, the last on 159 test hours.
+
+Decision: the hypothesis holds, 3 of 3 seeds, by the frozen rule. hmF2 holds
+too, as a secondary. The network also beats rung 3 at 46 to 48 of 49
+stations on foF2 and rung 1 at 48. Rung 3 is a free offset per station and
+local-time hour, which a fixed coefficient correction mostly cannot beat, so
+the gain has to depend on time: on season, the drivers or both. This record
+cannot say which, because day-of-year is an input. Most of the gain arrives
+in epoch 1: validation loss falls from 2.027 to 1.573, and the best epoch
+reaches only about 1.51.
+
+This is not transfer. Every test station also trained, in other years, so the
+network can fit a smooth correction to the places it has seen. E008, the
+same model on the station folds crossed with the year split, is next, and it
+decides whether any of this transfers. The bar there is rung 0, 1.049 MHz on
+the station folds.
+
+Not verified, after the run:
+
+- How much of the gain is seasonal, from day-of-year, and how much comes from
+  the solar and geomagnetic drivers. An ablation that drops day-of-year, or
+  shuffles the drivers, would separate them; it is exploratory and not run.
+- Overfitting. Train loss keeps falling while validation flattens after epoch
+  10 and rises slightly, and early stopping handles it. The gap between train
+  and validation also mixes in the change of year, so it is not a clean
+  measure.
+- Why GA762 Gakona loses. TR170 Tromso, further poleward at 69.6 N, gains
+  14%, so latitude alone does not explain it. One untested guess: few
+  stations sit near Gakona's longitude, -145, so distant stations may set the
+  correction there.
+- Storm hours were not read out, as the design says.
 
 Not verified, at drafting:
 

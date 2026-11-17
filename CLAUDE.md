@@ -29,10 +29,13 @@ fetchers, the station inventory, and the frozen splits in `splits/v1.json`
 The gate (E001 and E002) has run on 2015 labels and passed. E003 triggered
 the D8 fallback, so the main station result is leave-station-out. E004
 measured baselines 0 to 3 on the frozen splits; they are the bars a network
-must beat. The first training script, `scripts/e005_first_network.py`, is
-written and smoke-tested, but no network has been trained yet: E005 is frozen
-and waits for its full run. `brain/state.md` has the current state and next
-action.
+must beat. E005 trained the first network on the year split and it beats
+rung 2 at 47 or 48 of 49 stations on foF2, so its hypothesis holds. All its
+test stations also trained, so this is not yet transfer; E008 measures that.
+E006 found most of that gain is driver skill, with a smaller seasonal term.
+E007 found a day of driver history helps and more adds little, so D12 sets
+a 1-day window, 61 inputs, for networks from E008 on.
+`brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
 experiment records in `brain/experiments/`. Do not record status in
