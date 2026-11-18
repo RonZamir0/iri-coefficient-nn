@@ -1,0 +1,4358 @@
+{
+ "summary": {
+  "year foF2 rung fallbacks": {
+   "rung2": 0,
+   "rung3": 1
+  },
+  "year seed 0 foF2 G1 all": {
+   "scored": 48,
+   "0": {
+    "median": 1.1729404456255539,
+    "mean": 1.2751964196231855,
+    "share_rung0": 0.0,
+    "beats_1": 6,
+    "beats_2": 15,
+    "beats_3": 5,
+    "beats_D": 0,
+    "beats_NG": 3
+   },
+   "1": {
+    "median": 1.1474386881949126,
+    "mean": 1.2411865727697726,
+    "share_rung0": 0.059735513432484955,
+    "beats_0": 42,
+    "beats_2": 25,
+    "beats_3": 8,
+    "beats_D": 2,
+    "beats_NG": 7
+   },
+   "2": {
+    "median": 1.1333380827599633,
+    "mean": 1.2168393794367394,
+    "share_rung0": 0.046163139613927595,
+    "beats_0": 33,
+    "beats_1": 23,
+    "beats_3": 5,
+    "beats_D": 3,
+    "beats_NG": 9
+   },
+   "3": {
+    "median": 1.0915315435923456,
+    "mean": 1.1843214784494662,
+    "share_rung0": 0.11118090042569972,
+    "beats_0": 43,
+    "beats_1": 40,
+    "beats_2": 43,
+    "beats_D": 3,
+    "beats_NG": 12
+   },
+   "D": {
+    "median": 0.9220153532591594,
+    "mean": 1.0458004352359915,
+    "share_rung0": 0.35278923076032104,
+    "beats_0": 48,
+    "beats_1": 46,
+    "beats_2": 45,
+    "beats_3": 45,
+    "beats_NG": 40
+   },
+   "NG": {
+    "median": 0.9931498413013218,
+    "mean": 1.1092724187702945,
+    "share_rung0": 0.22140175315155664,
+    "beats_0": 45,
+    "beats_1": 41,
+    "beats_2": 39,
+    "beats_3": 36,
+    "beats_D": 8
+   }
+  },
+  "year seed 0 foF2 G1 2014": {
+   "scored": 37,
+   "0": {
+    "median": 1.3365649754102624,
+    "mean": 1.4723157572266867,
+    "share_rung0": 0.0,
+    "beats_1": 3,
+    "beats_2": 10,
+    "beats_3": 5,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "1": {
+    "median": 1.2539112975986109,
+    "mean": 1.4260563553047663,
+    "share_rung0": 0.07978409478514614,
+    "beats_0": 34,
+    "beats_2": 20,
+    "beats_3": 13,
+    "beats_D": 1,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 1.262671424684905,
+    "mean": 1.4134921117592971,
+    "share_rung0": 0.042902396291948364,
+    "beats_0": 27,
+    "beats_1": 17,
+    "beats_3": 8,
+    "beats_D": 2,
+    "beats_NG": 7
+   },
+   "3": {
+    "median": 1.264207200910471,
+    "mean": 1.383712961870444,
+    "share_rung0": 0.0977776308229178,
+    "beats_0": 32,
+    "beats_1": 24,
+    "beats_2": 29,
+    "beats_D": 4,
+    "beats_NG": 9
+   },
+   "D": {
+    "median": 1.110507179616736,
+    "mean": 1.2151937065986163,
+    "share_rung0": 0.29601331129625563,
+    "beats_0": 36,
+    "beats_1": 36,
+    "beats_2": 35,
+    "beats_3": 33,
+    "beats_NG": 32
+   },
+   "NG": {
+    "median": 1.167359806165418,
+    "mean": 1.3030373015209442,
+    "share_rung0": 0.18991258364516928,
+    "beats_0": 34,
+    "beats_1": 31,
+    "beats_2": 30,
+    "beats_3": 28,
+    "beats_D": 5
+   }
+  },
+  "year seed 0 foF2 G1 2019": {
+   "scored": 43,
+   "0": {
+    "median": 0.9813928634279014,
+    "mean": 1.1373345637316776,
+    "share_rung0": 0.0,
+    "beats_1": 12,
+    "beats_2": 11,
+    "beats_3": 6,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 0.9518529520889348,
+    "mean": 1.1182652701166036,
+    "share_rung0": 0.044747351565668114,
+    "beats_0": 31,
+    "beats_2": 19,
+    "beats_3": 5,
+    "beats_D": 4,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 0.94548730145235,
+    "mean": 1.096396369140721,
+    "share_rung0": 0.0362960712595044,
+    "beats_0": 32,
+    "beats_1": 24,
+    "beats_3": 8,
+    "beats_D": 4,
+    "beats_NG": 3
+   },
+   "3": {
+    "median": 0.8838443655269393,
+    "mean": 1.0643292235289064,
+    "share_rung0": 0.12893181514742946,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 35,
+    "beats_D": 4,
+    "beats_NG": 8
+   },
+   "D": {
+    "median": 0.8019983147693399,
+    "mean": 0.9402123838591804,
+    "share_rung0": 0.374280513952283,
+    "beats_0": 42,
+    "beats_1": 39,
+    "beats_2": 39,
+    "beats_3": 39,
+    "beats_NG": 31
+   },
+   "NG": {
+    "median": 0.8572037718586306,
+    "mean": 0.9857636315317682,
+    "share_rung0": 0.2544121613624569,
+    "beats_0": 41,
+    "beats_1": 37,
+    "beats_2": 40,
+    "beats_3": 35,
+    "beats_D": 12
+   }
+  },
+  "year seed 0 foF2 quiet all": {
+   "scored": 49,
+   "0": {
+    "median": 1.0955406932140819,
+    "mean": 1.1987641890534293,
+    "share_rung0": 0.0,
+    "beats_1": 14,
+    "beats_2": 14,
+    "beats_3": 1,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 1.115826272832268,
+    "mean": 1.1784739321376356,
+    "share_rung0": 0.029050183988525102,
+    "beats_0": 35,
+    "beats_2": 18,
+    "beats_3": 0,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "2": {
+    "median": 1.055860126362407,
+    "mean": 1.1442938746237195,
+    "share_rung0": 0.03486300568651435,
+    "beats_0": 35,
+    "beats_1": 31,
+    "beats_3": 2,
+    "beats_D": 2,
+    "beats_NG": 4
+   },
+   "3": {
+    "median": 1.0175136389070183,
+    "mean": 1.1027589213703497,
+    "share_rung0": 0.12294183439772799,
+    "beats_0": 48,
+    "beats_1": 49,
+    "beats_2": 47,
+    "beats_D": 4,
+    "beats_NG": 8
+   },
+   "D": {
+    "median": 0.8594406733272967,
+    "mean": 0.980533870080183,
+    "share_rung0": 0.3278982719013426,
+    "beats_0": 48,
+    "beats_1": 48,
+    "beats_2": 47,
+    "beats_3": 45,
+    "beats_NG": 44
+   },
+   "NG": {
+    "median": 0.9115586228693617,
+    "mean": 1.0309234209658051,
+    "share_rung0": 0.22295446985208545,
+    "beats_0": 47,
+    "beats_1": 47,
+    "beats_2": 45,
+    "beats_3": 41,
+    "beats_D": 5
+   }
+  },
+  "year seed 0 foF2 quiet 2014": {
+   "scored": 45,
+   "0": {
+    "median": 1.2987136825655803,
+    "mean": 1.358024705691378,
+    "share_rung0": 0.0,
+    "beats_1": 11,
+    "beats_2": 14,
+    "beats_3": 6,
+    "beats_D": 2,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 1.2476877367386539,
+    "mean": 1.3302228366225823,
+    "share_rung0": 0.03795933184020739,
+    "beats_0": 34,
+    "beats_2": 24,
+    "beats_3": 11,
+    "beats_D": 3,
+    "beats_NG": 4
+   },
+   "2": {
+    "median": 1.1913632032148096,
+    "mean": 1.3151999952976718,
+    "share_rung0": 0.025552101779272696,
+    "beats_0": 31,
+    "beats_1": 21,
+    "beats_3": 5,
+    "beats_D": 4,
+    "beats_NG": 7
+   },
+   "3": {
+    "median": 1.1853615826120776,
+    "mean": 1.279960339325849,
+    "share_rung0": 0.09904114638698724,
+    "beats_0": 39,
+    "beats_1": 34,
+    "beats_2": 40,
+    "beats_D": 5,
+    "beats_NG": 8
+   },
+   "D": {
+    "median": 0.9697575264546408,
+    "mean": 1.1097864445425176,
+    "share_rung0": 0.32468642694482985,
+    "beats_0": 43,
+    "beats_1": 42,
+    "beats_2": 41,
+    "beats_3": 40,
+    "beats_NG": 36
+   },
+   "NG": {
+    "median": 1.0426214420210376,
+    "mean": 1.1743278792641423,
+    "share_rung0": 0.2017242783057972,
+    "beats_0": 43,
+    "beats_1": 41,
+    "beats_2": 38,
+    "beats_3": 37,
+    "beats_D": 9
+   }
+  },
+  "year seed 0 foF2 quiet 2019": {
+   "scored": 46,
+   "0": {
+    "median": 0.8492361073584136,
+    "mean": 1.0876240653219775,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 17,
+    "beats_3": 8,
+    "beats_D": 2,
+    "beats_NG": 3
+   },
+   "1": {
+    "median": 0.877727456237936,
+    "mean": 1.077320455186261,
+    "share_rung0": 0.03220157829852793,
+    "beats_0": 28,
+    "beats_2": 15,
+    "beats_3": 6,
+    "beats_D": 4,
+    "beats_NG": 4
+   },
+   "2": {
+    "median": 0.8494244632987389,
+    "mean": 1.048543064927231,
+    "share_rung0": 0.01581499393458402,
+    "beats_0": 29,
+    "beats_1": 31,
+    "beats_3": 3,
+    "beats_D": 3,
+    "beats_NG": 3
+   },
+   "3": {
+    "median": 0.7667689802779263,
+    "mean": 0.9933270065450164,
+    "share_rung0": 0.15391231438120556,
+    "beats_0": 38,
+    "beats_1": 40,
+    "beats_2": 43,
+    "beats_D": 5,
+    "beats_NG": 11
+   },
+   "D": {
+    "median": 0.6949481249484641,
+    "mean": 0.9076700794162121,
+    "share_rung0": 0.3417593172579419,
+    "beats_0": 44,
+    "beats_1": 42,
+    "beats_2": 43,
+    "beats_3": 41,
+    "beats_NG": 37
+   },
+   "NG": {
+    "median": 0.7401434633758228,
+    "mean": 0.92958258598361,
+    "share_rung0": 0.28455790979951323,
+    "beats_0": 43,
+    "beats_1": 42,
+    "beats_2": 43,
+    "beats_3": 35,
+    "beats_D": 9
+   }
+  },
+  "year seed 0 foF2 Dst all": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 0 foF2 Dst 2014": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 0 foF2 Dst 2019": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 1 foF2 G1 all": {
+   "scored": 48,
+   "0": {
+    "median": 1.1729404456255539,
+    "mean": 1.2751964196231855,
+    "share_rung0": 0.0,
+    "beats_1": 6,
+    "beats_2": 15,
+    "beats_3": 5,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "1": {
+    "median": 1.1474386881949126,
+    "mean": 1.2411865727697726,
+    "share_rung0": 0.059735513432484955,
+    "beats_0": 42,
+    "beats_2": 25,
+    "beats_3": 8,
+    "beats_D": 3,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 1.1333380827599633,
+    "mean": 1.2168393794367394,
+    "share_rung0": 0.046163139613927595,
+    "beats_0": 33,
+    "beats_1": 23,
+    "beats_3": 5,
+    "beats_D": 3,
+    "beats_NG": 8
+   },
+   "3": {
+    "median": 1.0915315435923456,
+    "mean": 1.1843214784494662,
+    "share_rung0": 0.11118090042569972,
+    "beats_0": 43,
+    "beats_1": 40,
+    "beats_2": 43,
+    "beats_D": 4,
+    "beats_NG": 11
+   },
+   "D": {
+    "median": 0.9319469439200361,
+    "mean": 1.0466323704252984,
+    "share_rung0": 0.3456976838866813,
+    "beats_0": 47,
+    "beats_1": 45,
+    "beats_2": 45,
+    "beats_3": 44,
+    "beats_NG": 42
+   },
+   "NG": {
+    "median": 1.01045607810362,
+    "mean": 1.120543604653041,
+    "share_rung0": 0.20398347838337588,
+    "beats_0": 45,
+    "beats_1": 42,
+    "beats_2": 40,
+    "beats_3": 37,
+    "beats_D": 6
+   }
+  },
+  "year seed 1 foF2 G1 2014": {
+   "scored": 37,
+   "0": {
+    "median": 1.3365649754102624,
+    "mean": 1.4723157572266867,
+    "share_rung0": 0.0,
+    "beats_1": 3,
+    "beats_2": 10,
+    "beats_3": 5,
+    "beats_D": 1,
+    "beats_NG": 4
+   },
+   "1": {
+    "median": 1.2539112975986109,
+    "mean": 1.4260563553047663,
+    "share_rung0": 0.07978409478514614,
+    "beats_0": 34,
+    "beats_2": 20,
+    "beats_3": 13,
+    "beats_D": 1,
+    "beats_NG": 8
+   },
+   "2": {
+    "median": 1.262671424684905,
+    "mean": 1.4134921117592971,
+    "share_rung0": 0.042902396291948364,
+    "beats_0": 27,
+    "beats_1": 17,
+    "beats_3": 8,
+    "beats_D": 3,
+    "beats_NG": 9
+   },
+   "3": {
+    "median": 1.264207200910471,
+    "mean": 1.383712961870444,
+    "share_rung0": 0.0977776308229178,
+    "beats_0": 32,
+    "beats_1": 24,
+    "beats_2": 29,
+    "beats_D": 5,
+    "beats_NG": 10
+   },
+   "D": {
+    "median": 1.1160267717354453,
+    "mean": 1.2169046258867897,
+    "share_rung0": 0.31144413924862935,
+    "beats_0": 36,
+    "beats_1": 36,
+    "beats_2": 34,
+    "beats_3": 32,
+    "beats_NG": 33
+   },
+   "NG": {
+    "median": 1.1791639832142313,
+    "mean": 1.3284923135405629,
+    "share_rung0": 0.1746661274702851,
+    "beats_0": 33,
+    "beats_1": 29,
+    "beats_2": 28,
+    "beats_3": 27,
+    "beats_D": 4
+   }
+  },
+  "year seed 1 foF2 G1 2019": {
+   "scored": 43,
+   "0": {
+    "median": 0.9813928634279014,
+    "mean": 1.1373345637316776,
+    "share_rung0": 0.0,
+    "beats_1": 12,
+    "beats_2": 11,
+    "beats_3": 6,
+    "beats_D": 2,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 0.9518529520889348,
+    "mean": 1.1182652701166036,
+    "share_rung0": 0.044747351565668114,
+    "beats_0": 31,
+    "beats_2": 19,
+    "beats_3": 5,
+    "beats_D": 5,
+    "beats_NG": 4
+   },
+   "2": {
+    "median": 0.94548730145235,
+    "mean": 1.096396369140721,
+    "share_rung0": 0.0362960712595044,
+    "beats_0": 32,
+    "beats_1": 24,
+    "beats_3": 8,
+    "beats_D": 4,
+    "beats_NG": 3
+   },
+   "3": {
+    "median": 0.8838443655269393,
+    "mean": 1.0643292235289064,
+    "share_rung0": 0.12893181514742946,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 35,
+    "beats_D": 4,
+    "beats_NG": 7
+   },
+   "D": {
+    "median": 0.802196178127259,
+    "mean": 0.9418278840429191,
+    "share_rung0": 0.37990851141757886,
+    "beats_0": 41,
+    "beats_1": 38,
+    "beats_2": 39,
+    "beats_3": 39,
+    "beats_NG": 34
+   },
+   "NG": {
+    "median": 0.8506328557598626,
+    "mean": 0.9788510828470608,
+    "share_rung0": 0.2833186374625364,
+    "beats_0": 41,
+    "beats_1": 39,
+    "beats_2": 40,
+    "beats_3": 36,
+    "beats_D": 9
+   }
+  },
+  "year seed 1 foF2 quiet all": {
+   "scored": 49,
+   "0": {
+    "median": 1.0955406932140819,
+    "mean": 1.1987641890534293,
+    "share_rung0": 0.0,
+    "beats_1": 14,
+    "beats_2": 14,
+    "beats_3": 1,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 1.115826272832268,
+    "mean": 1.1784739321376356,
+    "share_rung0": 0.029050183988525102,
+    "beats_0": 35,
+    "beats_2": 18,
+    "beats_3": 0,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "2": {
+    "median": 1.055860126362407,
+    "mean": 1.1442938746237195,
+    "share_rung0": 0.03486300568651435,
+    "beats_0": 35,
+    "beats_1": 31,
+    "beats_3": 2,
+    "beats_D": 1,
+    "beats_NG": 5
+   },
+   "3": {
+    "median": 1.0175136389070183,
+    "mean": 1.1027589213703497,
+    "share_rung0": 0.12294183439772799,
+    "beats_0": 48,
+    "beats_1": 49,
+    "beats_2": 47,
+    "beats_D": 1,
+    "beats_NG": 9
+   },
+   "D": {
+    "median": 0.8502730601869427,
+    "mean": 0.9688720592488616,
+    "share_rung0": 0.34976208303706424,
+    "beats_0": 48,
+    "beats_1": 48,
+    "beats_2": 48,
+    "beats_3": 48,
+    "beats_NG": 46
+   },
+   "NG": {
+    "median": 0.9274956967812129,
+    "mean": 1.034769263094471,
+    "share_rung0": 0.2288254746166668,
+    "beats_0": 47,
+    "beats_1": 46,
+    "beats_2": 44,
+    "beats_3": 40,
+    "beats_D": 3
+   }
+  },
+  "year seed 1 foF2 quiet 2014": {
+   "scored": 45,
+   "0": {
+    "median": 1.2987136825655803,
+    "mean": 1.358024705691378,
+    "share_rung0": 0.0,
+    "beats_1": 11,
+    "beats_2": 14,
+    "beats_3": 6,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "1": {
+    "median": 1.2476877367386539,
+    "mean": 1.3302228366225823,
+    "share_rung0": 0.03795933184020739,
+    "beats_0": 34,
+    "beats_2": 24,
+    "beats_3": 11,
+    "beats_D": 1,
+    "beats_NG": 5
+   },
+   "2": {
+    "median": 1.1913632032148096,
+    "mean": 1.3151999952976718,
+    "share_rung0": 0.025552101779272696,
+    "beats_0": 31,
+    "beats_1": 21,
+    "beats_3": 5,
+    "beats_D": 1,
+    "beats_NG": 7
+   },
+   "3": {
+    "median": 1.1853615826120776,
+    "mean": 1.279960339325849,
+    "share_rung0": 0.09904114638698724,
+    "beats_0": 39,
+    "beats_1": 34,
+    "beats_2": 40,
+    "beats_D": 2,
+    "beats_NG": 8
+   },
+   "D": {
+    "median": 0.9316820840132041,
+    "mean": 1.0913008416052146,
+    "share_rung0": 0.37119804268754064,
+    "beats_0": 44,
+    "beats_1": 44,
+    "beats_2": 44,
+    "beats_3": 43,
+    "beats_NG": 39
+   },
+   "NG": {
+    "median": 1.0302733841537397,
+    "mean": 1.1819848925204526,
+    "share_rung0": 0.19279297237619986,
+    "beats_0": 42,
+    "beats_1": 40,
+    "beats_2": 38,
+    "beats_3": 37,
+    "beats_D": 6
+   }
+  },
+  "year seed 1 foF2 quiet 2019": {
+   "scored": 46,
+   "0": {
+    "median": 0.8492361073584136,
+    "mean": 1.0876240653219775,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 17,
+    "beats_3": 8,
+    "beats_D": 3,
+    "beats_NG": 4
+   },
+   "1": {
+    "median": 0.877727456237936,
+    "mean": 1.077320455186261,
+    "share_rung0": 0.03220157829852793,
+    "beats_0": 28,
+    "beats_2": 15,
+    "beats_3": 6,
+    "beats_D": 3,
+    "beats_NG": 3
+   },
+   "2": {
+    "median": 0.8494244632987389,
+    "mean": 1.048543064927231,
+    "share_rung0": 0.01581499393458402,
+    "beats_0": 29,
+    "beats_1": 31,
+    "beats_3": 3,
+    "beats_D": 2,
+    "beats_NG": 3
+   },
+   "3": {
+    "median": 0.7667689802779263,
+    "mean": 0.9933270065450164,
+    "share_rung0": 0.15391231438120556,
+    "beats_0": 38,
+    "beats_1": 40,
+    "beats_2": 43,
+    "beats_D": 6,
+    "beats_NG": 9
+   },
+   "D": {
+    "median": 0.6909069959429025,
+    "mean": 0.9073470815808523,
+    "share_rung0": 0.34381455575826836,
+    "beats_0": 43,
+    "beats_1": 43,
+    "beats_2": 44,
+    "beats_3": 40,
+    "beats_NG": 31
+   },
+   "NG": {
+    "median": 0.7332119782311506,
+    "mean": 0.9249321467507067,
+    "share_rung0": 0.29371669105378817,
+    "beats_0": 42,
+    "beats_1": 43,
+    "beats_2": 43,
+    "beats_3": 37,
+    "beats_D": 15
+   }
+  },
+  "year seed 1 foF2 Dst all": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 1 foF2 Dst 2014": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 1 foF2 Dst 2019": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 2 foF2 G1 all": {
+   "scored": 48,
+   "0": {
+    "median": 1.1729404456255539,
+    "mean": 1.2751964196231855,
+    "share_rung0": 0.0,
+    "beats_1": 6,
+    "beats_2": 15,
+    "beats_3": 5,
+    "beats_D": 0,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 1.1474386881949126,
+    "mean": 1.2411865727697726,
+    "share_rung0": 0.059735513432484955,
+    "beats_0": 42,
+    "beats_2": 25,
+    "beats_3": 8,
+    "beats_D": 1,
+    "beats_NG": 5
+   },
+   "2": {
+    "median": 1.1333380827599633,
+    "mean": 1.2168393794367394,
+    "share_rung0": 0.046163139613927595,
+    "beats_0": 33,
+    "beats_1": 23,
+    "beats_3": 5,
+    "beats_D": 4,
+    "beats_NG": 6
+   },
+   "3": {
+    "median": 1.0915315435923456,
+    "mean": 1.1843214784494662,
+    "share_rung0": 0.11118090042569972,
+    "beats_0": 43,
+    "beats_1": 40,
+    "beats_2": 43,
+    "beats_D": 4,
+    "beats_NG": 11
+   },
+   "D": {
+    "median": 0.921141860211631,
+    "mean": 1.0410808278699666,
+    "share_rung0": 0.34652327363090835,
+    "beats_0": 48,
+    "beats_1": 47,
+    "beats_2": 44,
+    "beats_3": 44,
+    "beats_NG": 36
+   },
+   "NG": {
+    "median": 0.9737344025171695,
+    "mean": 1.0885019271487761,
+    "share_rung0": 0.26960409435881316,
+    "beats_0": 46,
+    "beats_1": 43,
+    "beats_2": 42,
+    "beats_3": 37,
+    "beats_D": 12
+   }
+  },
+  "year seed 2 foF2 G1 2014": {
+   "scored": 37,
+   "0": {
+    "median": 1.3365649754102624,
+    "mean": 1.4723157572266867,
+    "share_rung0": 0.0,
+    "beats_1": 3,
+    "beats_2": 10,
+    "beats_3": 5,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 1.2539112975986109,
+    "mean": 1.4260563553047663,
+    "share_rung0": 0.07978409478514614,
+    "beats_0": 34,
+    "beats_2": 20,
+    "beats_3": 13,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "2": {
+    "median": 1.262671424684905,
+    "mean": 1.4134921117592971,
+    "share_rung0": 0.042902396291948364,
+    "beats_0": 27,
+    "beats_1": 17,
+    "beats_3": 8,
+    "beats_D": 2,
+    "beats_NG": 5
+   },
+   "3": {
+    "median": 1.264207200910471,
+    "mean": 1.383712961870444,
+    "share_rung0": 0.0977776308229178,
+    "beats_0": 32,
+    "beats_1": 24,
+    "beats_2": 29,
+    "beats_D": 3,
+    "beats_NG": 7
+   },
+   "D": {
+    "median": 1.0902617800283927,
+    "mean": 1.2024909352128301,
+    "share_rung0": 0.33577121551487077,
+    "beats_0": 36,
+    "beats_1": 36,
+    "beats_2": 35,
+    "beats_3": 34,
+    "beats_NG": 30
+   },
+   "NG": {
+    "median": 1.1555254897974772,
+    "mean": 1.2646933213856837,
+    "share_rung0": 0.25086083484042854,
+    "beats_0": 35,
+    "beats_1": 34,
+    "beats_2": 32,
+    "beats_3": 30,
+    "beats_D": 7
+   }
+  },
+  "year seed 2 foF2 G1 2019": {
+   "scored": 43,
+   "0": {
+    "median": 0.9813928634279014,
+    "mean": 1.1373345637316776,
+    "share_rung0": 0.0,
+    "beats_1": 12,
+    "beats_2": 11,
+    "beats_3": 6,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "1": {
+    "median": 0.9518529520889348,
+    "mean": 1.1182652701166036,
+    "share_rung0": 0.044747351565668114,
+    "beats_0": 31,
+    "beats_2": 19,
+    "beats_3": 5,
+    "beats_D": 4,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 0.94548730145235,
+    "mean": 1.096396369140721,
+    "share_rung0": 0.0362960712595044,
+    "beats_0": 32,
+    "beats_1": 24,
+    "beats_3": 8,
+    "beats_D": 4,
+    "beats_NG": 5
+   },
+   "3": {
+    "median": 0.8838443655269393,
+    "mean": 1.0643292235289064,
+    "share_rung0": 0.12893181514742946,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 35,
+    "beats_D": 5,
+    "beats_NG": 9
+   },
+   "D": {
+    "median": 0.802723390028128,
+    "mean": 0.9465077971364768,
+    "share_rung0": 0.3617623534031168,
+    "beats_0": 42,
+    "beats_1": 39,
+    "beats_2": 39,
+    "beats_3": 38,
+    "beats_NG": 31
+   },
+   "NG": {
+    "median": 0.8553585778569599,
+    "mean": 0.9835733496570277,
+    "share_rung0": 0.2462366525294496,
+    "beats_0": 40,
+    "beats_1": 37,
+    "beats_2": 38,
+    "beats_3": 34,
+    "beats_D": 12
+   }
+  },
+  "year seed 2 foF2 quiet all": {
+   "scored": 49,
+   "0": {
+    "median": 1.0955406932140819,
+    "mean": 1.1987641890534293,
+    "share_rung0": 0.0,
+    "beats_1": 14,
+    "beats_2": 14,
+    "beats_3": 1,
+    "beats_D": 1,
+    "beats_NG": 1
+   },
+   "1": {
+    "median": 1.115826272832268,
+    "mean": 1.1784739321376356,
+    "share_rung0": 0.029050183988525102,
+    "beats_0": 35,
+    "beats_2": 18,
+    "beats_3": 0,
+    "beats_D": 1,
+    "beats_NG": 1
+   },
+   "2": {
+    "median": 1.055860126362407,
+    "mean": 1.1442938746237195,
+    "share_rung0": 0.03486300568651435,
+    "beats_0": 35,
+    "beats_1": 31,
+    "beats_3": 2,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "3": {
+    "median": 1.0175136389070183,
+    "mean": 1.1027589213703497,
+    "share_rung0": 0.12294183439772799,
+    "beats_0": 48,
+    "beats_1": 49,
+    "beats_2": 47,
+    "beats_D": 1,
+    "beats_NG": 4
+   },
+   "D": {
+    "median": 0.854049799202893,
+    "mean": 0.9703245834048825,
+    "share_rung0": 0.35231342115124775,
+    "beats_0": 48,
+    "beats_1": 48,
+    "beats_2": 48,
+    "beats_3": 48,
+    "beats_NG": 40
+   },
+   "NG": {
+    "median": 0.8817552085068425,
+    "mean": 1.0041242640260393,
+    "share_rung0": 0.29087889545458245,
+    "beats_0": 48,
+    "beats_1": 48,
+    "beats_2": 47,
+    "beats_3": 45,
+    "beats_D": 9
+   }
+  },
+  "year seed 2 foF2 quiet 2014": {
+   "scored": 45,
+   "0": {
+    "median": 1.2987136825655803,
+    "mean": 1.358024705691378,
+    "share_rung0": 0.0,
+    "beats_1": 11,
+    "beats_2": 14,
+    "beats_3": 6,
+    "beats_D": 2,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": 1.2476877367386539,
+    "mean": 1.3302228366225823,
+    "share_rung0": 0.03795933184020739,
+    "beats_0": 34,
+    "beats_2": 24,
+    "beats_3": 11,
+    "beats_D": 1,
+    "beats_NG": 1
+   },
+   "2": {
+    "median": 1.1913632032148096,
+    "mean": 1.3151999952976718,
+    "share_rung0": 0.025552101779272696,
+    "beats_0": 31,
+    "beats_1": 21,
+    "beats_3": 5,
+    "beats_D": 1,
+    "beats_NG": 1
+   },
+   "3": {
+    "median": 1.1853615826120776,
+    "mean": 1.279960339325849,
+    "share_rung0": 0.09904114638698724,
+    "beats_0": 39,
+    "beats_1": 34,
+    "beats_2": 40,
+    "beats_D": 4,
+    "beats_NG": 2
+   },
+   "D": {
+    "median": 0.9646083014427087,
+    "mean": 1.0949450936851552,
+    "share_rung0": 0.36577740582754836,
+    "beats_0": 43,
+    "beats_1": 44,
+    "beats_2": 44,
+    "beats_3": 41,
+    "beats_NG": 31
+   },
+   "NG": {
+    "median": 0.9828357192169112,
+    "mean": 1.128991762628012,
+    "share_rung0": 0.28218289721721346,
+    "beats_0": 45,
+    "beats_1": 44,
+    "beats_2": 44,
+    "beats_3": 43,
+    "beats_D": 14
+   }
+  },
+  "year seed 2 foF2 quiet 2019": {
+   "scored": 46,
+   "0": {
+    "median": 0.8492361073584136,
+    "mean": 1.0876240653219775,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 17,
+    "beats_3": 8,
+    "beats_D": 2,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 0.877727456237936,
+    "mean": 1.077320455186261,
+    "share_rung0": 0.03220157829852793,
+    "beats_0": 28,
+    "beats_2": 15,
+    "beats_3": 6,
+    "beats_D": 3,
+    "beats_NG": 4
+   },
+   "2": {
+    "median": 0.8494244632987389,
+    "mean": 1.048543064927231,
+    "share_rung0": 0.01581499393458402,
+    "beats_0": 29,
+    "beats_1": 31,
+    "beats_3": 3,
+    "beats_D": 2,
+    "beats_NG": 5
+   },
+   "3": {
+    "median": 0.7667689802779263,
+    "mean": 0.9933270065450164,
+    "share_rung0": 0.15391231438120556,
+    "beats_0": 38,
+    "beats_1": 40,
+    "beats_2": 43,
+    "beats_D": 4,
+    "beats_NG": 11
+   },
+   "D": {
+    "median": 0.6871316507789833,
+    "mean": 0.9035544582924487,
+    "share_rung0": 0.35248424521206306,
+    "beats_0": 44,
+    "beats_1": 43,
+    "beats_2": 44,
+    "beats_3": 42,
+    "beats_NG": 39
+   },
+   "NG": {
+    "median": 0.7403458214175903,
+    "mean": 0.93162925048505,
+    "share_rung0": 0.28417847995026363,
+    "beats_0": 44,
+    "beats_1": 42,
+    "beats_2": 41,
+    "beats_3": 35,
+    "beats_D": 7
+   }
+  },
+  "year seed 2 foF2 Dst all": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 2 foF2 Dst 2014": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 2 foF2 Dst 2019": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year hmF2 rung fallbacks": {
+   "rung2": 1,
+   "rung3": 25
+  },
+  "year seed 0 hmF2 G1 all": {
+   "scored": 44,
+   "0": {
+    "median": 32.252370248371804,
+    "mean": 37.54903193993652,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 13,
+    "beats_3": 3,
+    "beats_D": 2,
+    "beats_NG": 7
+   },
+   "1": {
+    "median": 32.35656666994416,
+    "mean": 37.38544306848626,
+    "share_rung0": 0.009043669270362709,
+    "beats_0": 26,
+    "beats_2": 21,
+    "beats_3": 3,
+    "beats_D": 2,
+    "beats_NG": 9
+   },
+   "2": {
+    "median": 32.077769364560126,
+    "mean": 36.087815660311755,
+    "share_rung0": 0.01532456484405137,
+    "beats_0": 31,
+    "beats_1": 23,
+    "beats_3": 2,
+    "beats_D": 5,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 30.820618465392513,
+    "mean": 34.95600037131204,
+    "share_rung0": 0.09070227664066682,
+    "beats_0": 41,
+    "beats_1": 41,
+    "beats_2": 42,
+    "beats_D": 9,
+    "beats_NG": 20
+   },
+   "D": {
+    "median": 29.239233189223473,
+    "mean": 33.36833887229084,
+    "share_rung0": 0.166495829578711,
+    "beats_0": 42,
+    "beats_1": 42,
+    "beats_2": 39,
+    "beats_3": 35,
+    "beats_NG": 42
+   },
+   "NG": {
+    "median": 31.396007858971693,
+    "mean": 35.23624190173822,
+    "share_rung0": 0.0875010489570256,
+    "beats_0": 37,
+    "beats_1": 35,
+    "beats_2": 34,
+    "beats_3": 24,
+    "beats_D": 2
+   }
+  },
+  "year seed 0 hmF2 G1 2014": {
+   "scored": 27,
+   "0": {
+    "median": 30.52187103675979,
+    "mean": 33.53106445577261,
+    "share_rung0": 0.0,
+    "beats_1": 13,
+    "beats_2": 8,
+    "beats_3": 5,
+    "beats_D": 6,
+    "beats_NG": 6
+   },
+   "1": {
+    "median": 30.84698205035494,
+    "mean": 33.517535059833,
+    "share_rung0": 9.596324406491163e-05,
+    "beats_0": 14,
+    "beats_2": 11,
+    "beats_3": 3,
+    "beats_D": 3,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 31.141479891862428,
+    "mean": 32.971376671856326,
+    "share_rung0": 0.02766298713468185,
+    "beats_0": 19,
+    "beats_1": 16,
+    "beats_3": 3,
+    "beats_D": 5,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 29.97026330452989,
+    "mean": 31.680098855992167,
+    "share_rung0": 0.09534986745276952,
+    "beats_0": 22,
+    "beats_1": 24,
+    "beats_2": 24,
+    "beats_D": 8,
+    "beats_NG": 12
+   },
+   "D": {
+    "median": 28.027813391966813,
+    "mean": 30.38164313314696,
+    "share_rung0": 0.21773885987483488,
+    "beats_0": 21,
+    "beats_1": 24,
+    "beats_2": 22,
+    "beats_3": 19,
+    "beats_NG": 23
+   },
+   "NG": {
+    "median": 30.11878180854892,
+    "mean": 32.49644267845212,
+    "share_rung0": 0.11703866827741416,
+    "beats_0": 21,
+    "beats_1": 21,
+    "beats_2": 17,
+    "beats_3": 15,
+    "beats_D": 4
+   }
+  },
+  "year seed 0 hmF2 G1 2019": {
+   "scored": 39,
+   "0": {
+    "median": 32.50119234537466,
+    "mean": 38.70445352706133,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 16,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 5
+   },
+   "1": {
+    "median": 32.20887317160329,
+    "mean": 38.586903018511876,
+    "share_rung0": 0.005648564482149232,
+    "beats_0": 21,
+    "beats_2": 16,
+    "beats_3": 4,
+    "beats_D": 1,
+    "beats_NG": 8
+   },
+   "2": {
+    "median": 32.83834568031865,
+    "mean": 37.38252072543728,
+    "share_rung0": 0.011825916438373163,
+    "beats_0": 23,
+    "beats_1": 23,
+    "beats_3": 4,
+    "beats_D": 2,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 31.4065800336091,
+    "mean": 36.24795488581827,
+    "share_rung0": 0.09731916310902289,
+    "beats_0": 36,
+    "beats_1": 35,
+    "beats_2": 35,
+    "beats_D": 7,
+    "beats_NG": 14
+   },
+   "D": {
+    "median": 29.782671309333168,
+    "mean": 34.41143213661974,
+    "share_rung0": 0.14838364428406792,
+    "beats_0": 38,
+    "beats_1": 38,
+    "beats_2": 37,
+    "beats_3": 32,
+    "beats_NG": 36
+   },
+   "NG": {
+    "median": 30.801594531261344,
+    "mean": 35.90565158668225,
+    "share_rung0": 0.10466887915942702,
+    "beats_0": 34,
+    "beats_1": 31,
+    "beats_2": 29,
+    "beats_3": 25,
+    "beats_D": 3
+   }
+  },
+  "year seed 0 hmF2 quiet all": {
+   "scored": 47,
+   "0": {
+    "median": 30.066225476739827,
+    "mean": 34.73267819158807,
+    "share_rung0": 0.0,
+    "beats_1": 27,
+    "beats_2": 15,
+    "beats_3": 4,
+    "beats_D": 2,
+    "beats_NG": 10
+   },
+   "1": {
+    "median": 31.177601698352934,
+    "mean": 34.84634766144744,
+    "share_rung0": -0.015987224084247798,
+    "beats_0": 20,
+    "beats_2": 14,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 9
+   },
+   "2": {
+    "median": 29.907450554469424,
+    "mean": 33.43432375377811,
+    "share_rung0": 0.01578443880396263,
+    "beats_0": 32,
+    "beats_1": 33,
+    "beats_3": 3,
+    "beats_D": 5,
+    "beats_NG": 13
+   },
+   "3": {
+    "median": 27.791368092552123,
+    "mean": 32.31203838060706,
+    "share_rung0": 0.0791313668793654,
+    "beats_0": 43,
+    "beats_1": 44,
+    "beats_2": 44,
+    "beats_D": 11,
+    "beats_NG": 23
+   },
+   "D": {
+    "median": 27.337093191299132,
+    "mean": 31.60747885519837,
+    "share_rung0": 0.12140030385967493,
+    "beats_0": 45,
+    "beats_1": 46,
+    "beats_2": 42,
+    "beats_3": 36,
+    "beats_NG": 42
+   },
+   "NG": {
+    "median": 29.227628078902676,
+    "mean": 32.86763219739431,
+    "share_rung0": 0.0799523928606295,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 34,
+    "beats_3": 24,
+    "beats_D": 5
+   }
+  },
+  "year seed 0 hmF2 quiet 2014": {
+   "scored": 33,
+   "0": {
+    "median": 29.485796300693423,
+    "mean": 31.85005009226822,
+    "share_rung0": 0.0,
+    "beats_1": 15,
+    "beats_2": 10,
+    "beats_3": 6,
+    "beats_D": 9,
+    "beats_NG": 14
+   },
+   "1": {
+    "median": 28.80065860871192,
+    "mean": 31.802464620072744,
+    "share_rung0": 0.012908295418778915,
+    "beats_0": 18,
+    "beats_2": 12,
+    "beats_3": 6,
+    "beats_D": 6,
+    "beats_NG": 12
+   },
+   "2": {
+    "median": 28.605009666033396,
+    "mean": 31.19813585218141,
+    "share_rung0": 0.022759011319344324,
+    "beats_0": 23,
+    "beats_1": 21,
+    "beats_3": 10,
+    "beats_D": 11,
+    "beats_NG": 15
+   },
+   "3": {
+    "median": 27.23684738009074,
+    "mean": 30.44049719698977,
+    "share_rung0": 0.05220810991409619,
+    "beats_0": 27,
+    "beats_1": 27,
+    "beats_2": 23,
+    "beats_D": 10,
+    "beats_NG": 17
+   },
+   "D": {
+    "median": 27.174209986437965,
+    "mean": 29.965062019958843,
+    "share_rung0": 0.14903643552230972,
+    "beats_0": 24,
+    "beats_1": 27,
+    "beats_2": 22,
+    "beats_3": 23,
+    "beats_NG": 28
+   },
+   "NG": {
+    "median": 28.321923225904033,
+    "mean": 31.528888446421007,
+    "share_rung0": 0.06760476579485553,
+    "beats_0": 19,
+    "beats_1": 21,
+    "beats_2": 18,
+    "beats_3": 16,
+    "beats_D": 5
+   }
+  },
+  "year seed 0 hmF2 quiet 2019": {
+   "scored": 44,
+   "0": {
+    "median": 30.283146916237385,
+    "mean": 35.23102539618149,
+    "share_rung0": 0.0,
+    "beats_1": 33,
+    "beats_2": 18,
+    "beats_3": 7,
+    "beats_D": 5,
+    "beats_NG": 7
+   },
+   "1": {
+    "median": 31.63383389062262,
+    "mean": 35.657765626144275,
+    "share_rung0": -0.03623029442871306,
+    "beats_0": 11,
+    "beats_2": 12,
+    "beats_3": 6,
+    "beats_D": 1,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 30.081825159431226,
+    "mean": 34.243141602933036,
+    "share_rung0": 0.01150865891973013,
+    "beats_0": 26,
+    "beats_1": 32,
+    "beats_3": 2,
+    "beats_D": 4,
+    "beats_NG": 11
+   },
+   "3": {
+    "median": 29.08024762513186,
+    "mean": 32.89365175472152,
+    "share_rung0": 0.09423880569853266,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 42,
+    "beats_D": 14,
+    "beats_NG": 21
+   },
+   "D": {
+    "median": 27.91629031693784,
+    "mean": 32.14384485120974,
+    "share_rung0": 0.13341506804173925,
+    "beats_0": 39,
+    "beats_1": 43,
+    "beats_2": 40,
+    "beats_3": 30,
+    "beats_NG": 37
+   },
+   "NG": {
+    "median": 28.983171341161515,
+    "mean": 32.9026304502009,
+    "share_rung0": 0.09556199429387008,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 33,
+    "beats_3": 23,
+    "beats_D": 7
+   }
+  },
+  "year seed 0 hmF2 Dst all": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 0 hmF2 Dst 2014": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 0 hmF2 Dst 2019": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 1 hmF2 G1 all": {
+   "scored": 44,
+   "0": {
+    "median": 32.252370248371804,
+    "mean": 37.54903193993652,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 13,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 7
+   },
+   "1": {
+    "median": 32.35656666994416,
+    "mean": 37.38544306848626,
+    "share_rung0": 0.009043669270362709,
+    "beats_0": 26,
+    "beats_2": 21,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 8
+   },
+   "2": {
+    "median": 32.077769364560126,
+    "mean": 36.087815660311755,
+    "share_rung0": 0.01532456484405137,
+    "beats_0": 31,
+    "beats_1": 23,
+    "beats_3": 2,
+    "beats_D": 5,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 30.820618465392513,
+    "mean": 34.95600037131204,
+    "share_rung0": 0.09070227664066682,
+    "beats_0": 41,
+    "beats_1": 41,
+    "beats_2": 42,
+    "beats_D": 7,
+    "beats_NG": 18
+   },
+   "D": {
+    "median": 29.263646236753257,
+    "mean": 33.21500150280366,
+    "share_rung0": 0.17525887023243897,
+    "beats_0": 43,
+    "beats_1": 43,
+    "beats_2": 39,
+    "beats_3": 37,
+    "beats_NG": 39
+   },
+   "NG": {
+    "median": 31.04681815403942,
+    "mean": 35.12636937893556,
+    "share_rung0": 0.0918181227075403,
+    "beats_0": 37,
+    "beats_1": 36,
+    "beats_2": 34,
+    "beats_3": 26,
+    "beats_D": 5
+   }
+  },
+  "year seed 1 hmF2 G1 2014": {
+   "scored": 27,
+   "0": {
+    "median": 30.52187103675979,
+    "mean": 33.53106445577261,
+    "share_rung0": 0.0,
+    "beats_1": 13,
+    "beats_2": 8,
+    "beats_3": 5,
+    "beats_D": 6,
+    "beats_NG": 7
+   },
+   "1": {
+    "median": 30.84698205035494,
+    "mean": 33.517535059833,
+    "share_rung0": 9.596324406491163e-05,
+    "beats_0": 14,
+    "beats_2": 11,
+    "beats_3": 3,
+    "beats_D": 3,
+    "beats_NG": 5
+   },
+   "2": {
+    "median": 31.141479891862428,
+    "mean": 32.971376671856326,
+    "share_rung0": 0.02766298713468185,
+    "beats_0": 19,
+    "beats_1": 16,
+    "beats_3": 3,
+    "beats_D": 6,
+    "beats_NG": 7
+   },
+   "3": {
+    "median": 29.97026330452989,
+    "mean": 31.680098855992167,
+    "share_rung0": 0.09534986745276952,
+    "beats_0": 22,
+    "beats_1": 24,
+    "beats_2": 24,
+    "beats_D": 10,
+    "beats_NG": 13
+   },
+   "D": {
+    "median": 27.617687800756013,
+    "mean": 29.953652819406102,
+    "share_rung0": 0.2279373450103842,
+    "beats_0": 21,
+    "beats_1": 24,
+    "beats_2": 21,
+    "beats_3": 17,
+    "beats_NG": 22
+   },
+   "NG": {
+    "median": 30.562159264755294,
+    "mean": 32.283610105828494,
+    "share_rung0": 0.09907369507268637,
+    "beats_0": 20,
+    "beats_1": 22,
+    "beats_2": 20,
+    "beats_3": 14,
+    "beats_D": 5
+   }
+  },
+  "year seed 1 hmF2 G1 2019": {
+   "scored": 39,
+   "0": {
+    "median": 32.50119234537466,
+    "mean": 38.70445352706133,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 16,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 5
+   },
+   "1": {
+    "median": 32.20887317160329,
+    "mean": 38.586903018511876,
+    "share_rung0": 0.005648564482149232,
+    "beats_0": 21,
+    "beats_2": 16,
+    "beats_3": 4,
+    "beats_D": 1,
+    "beats_NG": 7
+   },
+   "2": {
+    "median": 32.83834568031865,
+    "mean": 37.38252072543728,
+    "share_rung0": 0.011825916438373163,
+    "beats_0": 23,
+    "beats_1": 23,
+    "beats_3": 4,
+    "beats_D": 2,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 31.4065800336091,
+    "mean": 36.24795488581827,
+    "share_rung0": 0.09731916310902289,
+    "beats_0": 36,
+    "beats_1": 35,
+    "beats_2": 35,
+    "beats_D": 8,
+    "beats_NG": 13
+   },
+   "D": {
+    "median": 30.15477973114862,
+    "mean": 34.47871023190756,
+    "share_rung0": 0.15679245720804846,
+    "beats_0": 38,
+    "beats_1": 38,
+    "beats_2": 37,
+    "beats_3": 31,
+    "beats_NG": 32
+   },
+   "NG": {
+    "median": 31.028139579709375,
+    "mean": 35.888922388556615,
+    "share_rung0": 0.08612929730618424,
+    "beats_0": 34,
+    "beats_1": 32,
+    "beats_2": 29,
+    "beats_3": 26,
+    "beats_D": 7
+   }
+  },
+  "year seed 1 hmF2 quiet all": {
+   "scored": 47,
+   "0": {
+    "median": 30.066225476739827,
+    "mean": 34.73267819158807,
+    "share_rung0": 0.0,
+    "beats_1": 27,
+    "beats_2": 15,
+    "beats_3": 4,
+    "beats_D": 2,
+    "beats_NG": 9
+   },
+   "1": {
+    "median": 31.177601698352934,
+    "mean": 34.84634766144744,
+    "share_rung0": -0.015987224084247798,
+    "beats_0": 20,
+    "beats_2": 14,
+    "beats_3": 3,
+    "beats_D": 2,
+    "beats_NG": 7
+   },
+   "2": {
+    "median": 29.907450554469424,
+    "mean": 33.43432375377811,
+    "share_rung0": 0.01578443880396263,
+    "beats_0": 32,
+    "beats_1": 33,
+    "beats_3": 3,
+    "beats_D": 4,
+    "beats_NG": 11
+   },
+   "3": {
+    "median": 27.791368092552123,
+    "mean": 32.31203838060706,
+    "share_rung0": 0.0791313668793654,
+    "beats_0": 43,
+    "beats_1": 44,
+    "beats_2": 44,
+    "beats_D": 14,
+    "beats_NG": 22
+   },
+   "D": {
+    "median": 27.785871390244722,
+    "mean": 31.510185324866157,
+    "share_rung0": 0.13323949760409026,
+    "beats_0": 45,
+    "beats_1": 45,
+    "beats_2": 43,
+    "beats_3": 33,
+    "beats_NG": 42
+   },
+   "NG": {
+    "median": 29.808277436074526,
+    "mean": 32.76340496127064,
+    "share_rung0": 0.08418324817743594,
+    "beats_0": 38,
+    "beats_1": 40,
+    "beats_2": 36,
+    "beats_3": 25,
+    "beats_D": 5
+   }
+  },
+  "year seed 1 hmF2 quiet 2014": {
+   "scored": 33,
+   "0": {
+    "median": 29.485796300693423,
+    "mean": 31.85005009226822,
+    "share_rung0": 0.0,
+    "beats_1": 15,
+    "beats_2": 10,
+    "beats_3": 6,
+    "beats_D": 9,
+    "beats_NG": 10
+   },
+   "1": {
+    "median": 28.80065860871192,
+    "mean": 31.802464620072744,
+    "share_rung0": 0.012908295418778915,
+    "beats_0": 18,
+    "beats_2": 12,
+    "beats_3": 6,
+    "beats_D": 6,
+    "beats_NG": 10
+   },
+   "2": {
+    "median": 28.605009666033396,
+    "mean": 31.19813585218141,
+    "share_rung0": 0.022759011319344324,
+    "beats_0": 23,
+    "beats_1": 21,
+    "beats_3": 10,
+    "beats_D": 11,
+    "beats_NG": 14
+   },
+   "3": {
+    "median": 27.23684738009074,
+    "mean": 30.44049719698977,
+    "share_rung0": 0.05220810991409619,
+    "beats_0": 27,
+    "beats_1": 27,
+    "beats_2": 23,
+    "beats_D": 12,
+    "beats_NG": 17
+   },
+   "D": {
+    "median": 26.790308194979705,
+    "mean": 29.683970279516714,
+    "share_rung0": 0.14670125594807049,
+    "beats_0": 24,
+    "beats_1": 27,
+    "beats_2": 22,
+    "beats_3": 21,
+    "beats_NG": 28
+   },
+   "NG": {
+    "median": 28.41475815480752,
+    "mean": 31.178992473389894,
+    "share_rung0": 0.08211969926643148,
+    "beats_0": 23,
+    "beats_1": 23,
+    "beats_2": 19,
+    "beats_3": 16,
+    "beats_D": 5
+   }
+  },
+  "year seed 1 hmF2 quiet 2019": {
+   "scored": 44,
+   "0": {
+    "median": 30.283146916237385,
+    "mean": 35.23102539618149,
+    "share_rung0": 0.0,
+    "beats_1": 33,
+    "beats_2": 18,
+    "beats_3": 7,
+    "beats_D": 5,
+    "beats_NG": 6
+   },
+   "1": {
+    "median": 31.63383389062262,
+    "mean": 35.657765626144275,
+    "share_rung0": -0.03623029442871306,
+    "beats_0": 11,
+    "beats_2": 12,
+    "beats_3": 6,
+    "beats_D": 2,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 30.081825159431226,
+    "mean": 34.243141602933036,
+    "share_rung0": 0.01150865891973013,
+    "beats_0": 26,
+    "beats_1": 32,
+    "beats_3": 2,
+    "beats_D": 4,
+    "beats_NG": 9
+   },
+   "3": {
+    "median": 29.08024762513186,
+    "mean": 32.89365175472152,
+    "share_rung0": 0.09423880569853266,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 42,
+    "beats_D": 16,
+    "beats_NG": 22
+   },
+   "D": {
+    "median": 28.244068532660744,
+    "mean": 32.099198483594755,
+    "share_rung0": 0.14279271253493658,
+    "beats_0": 39,
+    "beats_1": 42,
+    "beats_2": 40,
+    "beats_3": 28,
+    "beats_NG": 37
+   },
+   "NG": {
+    "median": 29.230477842292494,
+    "mean": 32.999098786892475,
+    "share_rung0": 0.09105249514840907,
+    "beats_0": 38,
+    "beats_1": 38,
+    "beats_2": 35,
+    "beats_3": 22,
+    "beats_D": 7
+   }
+  },
+  "year seed 1 hmF2 Dst all": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 1 hmF2 Dst 2014": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 1 hmF2 Dst 2019": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 2 hmF2 G1 all": {
+   "scored": 44,
+   "0": {
+    "median": 32.252370248371804,
+    "mean": 37.54903193993652,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 13,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 6
+   },
+   "1": {
+    "median": 32.35656666994416,
+    "mean": 37.38544306848626,
+    "share_rung0": 0.009043669270362709,
+    "beats_0": 26,
+    "beats_2": 21,
+    "beats_3": 3,
+    "beats_D": 0,
+    "beats_NG": 9
+   },
+   "2": {
+    "median": 32.077769364560126,
+    "mean": 36.087815660311755,
+    "share_rung0": 0.01532456484405137,
+    "beats_0": 31,
+    "beats_1": 23,
+    "beats_3": 2,
+    "beats_D": 2,
+    "beats_NG": 12
+   },
+   "3": {
+    "median": 30.820618465392513,
+    "mean": 34.95600037131204,
+    "share_rung0": 0.09070227664066682,
+    "beats_0": 41,
+    "beats_1": 41,
+    "beats_2": 42,
+    "beats_D": 8,
+    "beats_NG": 21
+   },
+   "D": {
+    "median": 29.063834574566272,
+    "mean": 33.25789844262254,
+    "share_rung0": 0.16833626071326424,
+    "beats_0": 43,
+    "beats_1": 44,
+    "beats_2": 42,
+    "beats_3": 36,
+    "beats_NG": 41
+   },
+   "NG": {
+    "median": 31.132085045944017,
+    "mean": 35.04648864588213,
+    "share_rung0": 0.09604199159734145,
+    "beats_0": 38,
+    "beats_1": 35,
+    "beats_2": 32,
+    "beats_3": 23,
+    "beats_D": 3
+   }
+  },
+  "year seed 2 hmF2 G1 2014": {
+   "scored": 27,
+   "0": {
+    "median": 30.52187103675979,
+    "mean": 33.53106445577261,
+    "share_rung0": 0.0,
+    "beats_1": 13,
+    "beats_2": 8,
+    "beats_3": 5,
+    "beats_D": 7,
+    "beats_NG": 7
+   },
+   "1": {
+    "median": 30.84698205035494,
+    "mean": 33.517535059833,
+    "share_rung0": 9.596324406491163e-05,
+    "beats_0": 14,
+    "beats_2": 11,
+    "beats_3": 3,
+    "beats_D": 4,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 31.141479891862428,
+    "mean": 32.971376671856326,
+    "share_rung0": 0.02766298713468185,
+    "beats_0": 19,
+    "beats_1": 16,
+    "beats_3": 3,
+    "beats_D": 7,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 29.97026330452989,
+    "mean": 31.680098855992167,
+    "share_rung0": 0.09534986745276952,
+    "beats_0": 22,
+    "beats_1": 24,
+    "beats_2": 24,
+    "beats_D": 8,
+    "beats_NG": 12
+   },
+   "D": {
+    "median": 28.479679592288417,
+    "mean": 30.00647317543093,
+    "share_rung0": 0.25201860566200607,
+    "beats_0": 20,
+    "beats_1": 23,
+    "beats_2": 20,
+    "beats_3": 19,
+    "beats_NG": 25
+   },
+   "NG": {
+    "median": 29.760638151907038,
+    "mean": 31.97396764113298,
+    "share_rung0": 0.1339137852810236,
+    "beats_0": 20,
+    "beats_1": 21,
+    "beats_2": 17,
+    "beats_3": 15,
+    "beats_D": 2
+   }
+  },
+  "year seed 2 hmF2 G1 2019": {
+   "scored": 39,
+   "0": {
+    "median": 32.50119234537466,
+    "mean": 38.70445352706133,
+    "share_rung0": 0.0,
+    "beats_1": 18,
+    "beats_2": 16,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 4
+   },
+   "1": {
+    "median": 32.20887317160329,
+    "mean": 38.586903018511876,
+    "share_rung0": 0.005648564482149232,
+    "beats_0": 21,
+    "beats_2": 16,
+    "beats_3": 4,
+    "beats_D": 1,
+    "beats_NG": 9
+   },
+   "2": {
+    "median": 32.83834568031865,
+    "mean": 37.38252072543728,
+    "share_rung0": 0.011825916438373163,
+    "beats_0": 23,
+    "beats_1": 23,
+    "beats_3": 4,
+    "beats_D": 1,
+    "beats_NG": 12
+   },
+   "3": {
+    "median": 31.4065800336091,
+    "mean": 36.24795488581827,
+    "share_rung0": 0.09731916310902289,
+    "beats_0": 36,
+    "beats_1": 35,
+    "beats_2": 35,
+    "beats_D": 10,
+    "beats_NG": 16
+   },
+   "D": {
+    "median": 29.88609014080905,
+    "mean": 34.493824971594464,
+    "share_rung0": 0.1534859090394901,
+    "beats_0": 38,
+    "beats_1": 38,
+    "beats_2": 38,
+    "beats_3": 29,
+    "beats_NG": 34
+   },
+   "NG": {
+    "median": 31.15403708141547,
+    "mean": 35.9738750734722,
+    "share_rung0": 0.09093095167766507,
+    "beats_0": 35,
+    "beats_1": 30,
+    "beats_2": 27,
+    "beats_3": 23,
+    "beats_D": 5
+   }
+  },
+  "year seed 2 hmF2 quiet all": {
+   "scored": 47,
+   "0": {
+    "median": 30.066225476739827,
+    "mean": 34.73267819158807,
+    "share_rung0": 0.0,
+    "beats_1": 27,
+    "beats_2": 15,
+    "beats_3": 4,
+    "beats_D": 1,
+    "beats_NG": 6
+   },
+   "1": {
+    "median": 31.177601698352934,
+    "mean": 34.84634766144744,
+    "share_rung0": -0.015987224084247798,
+    "beats_0": 20,
+    "beats_2": 14,
+    "beats_3": 3,
+    "beats_D": 1,
+    "beats_NG": 6
+   },
+   "2": {
+    "median": 29.907450554469424,
+    "mean": 33.43432375377811,
+    "share_rung0": 0.01578443880396263,
+    "beats_0": 32,
+    "beats_1": 33,
+    "beats_3": 3,
+    "beats_D": 3,
+    "beats_NG": 13
+   },
+   "3": {
+    "median": 27.791368092552123,
+    "mean": 32.31203838060706,
+    "share_rung0": 0.0791313668793654,
+    "beats_0": 43,
+    "beats_1": 44,
+    "beats_2": 44,
+    "beats_D": 13,
+    "beats_NG": 22
+   },
+   "D": {
+    "median": 27.24688436071925,
+    "mean": 31.51582612446377,
+    "share_rung0": 0.13202373600038975,
+    "beats_0": 46,
+    "beats_1": 46,
+    "beats_2": 44,
+    "beats_3": 34,
+    "beats_NG": 46
+   },
+   "NG": {
+    "median": 29.559738544740558,
+    "mean": 32.62245404968326,
+    "share_rung0": 0.08442779962134273,
+    "beats_0": 41,
+    "beats_1": 41,
+    "beats_2": 34,
+    "beats_3": 25,
+    "beats_D": 1
+   }
+  },
+  "year seed 2 hmF2 quiet 2014": {
+   "scored": 33,
+   "0": {
+    "median": 29.485796300693423,
+    "mean": 31.85005009226822,
+    "share_rung0": 0.0,
+    "beats_1": 15,
+    "beats_2": 10,
+    "beats_3": 6,
+    "beats_D": 7,
+    "beats_NG": 12
+   },
+   "1": {
+    "median": 28.80065860871192,
+    "mean": 31.802464620072744,
+    "share_rung0": 0.012908295418778915,
+    "beats_0": 18,
+    "beats_2": 12,
+    "beats_3": 6,
+    "beats_D": 5,
+    "beats_NG": 9
+   },
+   "2": {
+    "median": 28.605009666033396,
+    "mean": 31.19813585218141,
+    "share_rung0": 0.022759011319344324,
+    "beats_0": 23,
+    "beats_1": 21,
+    "beats_3": 10,
+    "beats_D": 8,
+    "beats_NG": 14
+   },
+   "3": {
+    "median": 27.23684738009074,
+    "mean": 30.44049719698977,
+    "share_rung0": 0.05220810991409619,
+    "beats_0": 27,
+    "beats_1": 27,
+    "beats_2": 23,
+    "beats_D": 11,
+    "beats_NG": 16
+   },
+   "D": {
+    "median": 26.192344650819823,
+    "mean": 29.750732063968456,
+    "share_rung0": 0.13018253369849497,
+    "beats_0": 26,
+    "beats_1": 28,
+    "beats_2": 25,
+    "beats_3": 22,
+    "beats_NG": 29
+   },
+   "NG": {
+    "median": 28.538190110126738,
+    "mean": 30.920205992318223,
+    "share_rung0": 0.12239378829895842,
+    "beats_0": 21,
+    "beats_1": 24,
+    "beats_2": 19,
+    "beats_3": 17,
+    "beats_D": 4
+   }
+  },
+  "year seed 2 hmF2 quiet 2019": {
+   "scored": 44,
+   "0": {
+    "median": 30.283146916237385,
+    "mean": 35.23102539618149,
+    "share_rung0": 0.0,
+    "beats_1": 33,
+    "beats_2": 18,
+    "beats_3": 7,
+    "beats_D": 5,
+    "beats_NG": 6
+   },
+   "1": {
+    "median": 31.63383389062262,
+    "mean": 35.657765626144275,
+    "share_rung0": -0.03623029442871306,
+    "beats_0": 11,
+    "beats_2": 12,
+    "beats_3": 6,
+    "beats_D": 2,
+    "beats_NG": 5
+   },
+   "2": {
+    "median": 30.081825159431226,
+    "mean": 34.243141602933036,
+    "share_rung0": 0.01150865891973013,
+    "beats_0": 26,
+    "beats_1": 32,
+    "beats_3": 2,
+    "beats_D": 4,
+    "beats_NG": 10
+   },
+   "3": {
+    "median": 29.08024762513186,
+    "mean": 32.89365175472152,
+    "share_rung0": 0.09423880569853266,
+    "beats_0": 37,
+    "beats_1": 38,
+    "beats_2": 42,
+    "beats_D": 16,
+    "beats_NG": 22
+   },
+   "D": {
+    "median": 28.03506522868993,
+    "mean": 32.10023602148287,
+    "share_rung0": 0.14658566750113777,
+    "beats_0": 39,
+    "beats_1": 42,
+    "beats_2": 40,
+    "beats_3": 28,
+    "beats_NG": 41
+   },
+   "NG": {
+    "median": 29.10425713196554,
+    "mean": 32.92389191743289,
+    "share_rung0": 0.08687658662768949,
+    "beats_0": 38,
+    "beats_1": 39,
+    "beats_2": 34,
+    "beats_3": 22,
+    "beats_D": 3
+   }
+  },
+  "year seed 2 hmF2 Dst all": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 2 hmF2 Dst 2014": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "year seed 2 hmF2 Dst 2019": {
+   "scored": 0,
+   "0": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "1": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "2": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_3": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "3": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_D": 0,
+    "beats_NG": 0
+   },
+   "D": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_NG": 0
+   },
+   "NG": {
+    "median": NaN,
+    "mean": NaN,
+    "share_rung0": NaN,
+    "beats_0": 0,
+    "beats_1": 0,
+    "beats_2": 0,
+    "beats_3": 0,
+    "beats_D": 0
+   }
+  },
+  "storm foF2 rung fallbacks": {
+   "rung2": 0,
+   "rung3": 0
+  },
+  "storm seed 0 foF2 Dst all": {
+   "scored": 47,
+   "0": {
+    "median": 1.4992014991401266,
+    "mean": 1.533672358645303,
+    "share_rung0": 0.0,
+    "beats_1": 6,
+    "beats_2": 19,
+    "beats_3": 12,
+    "beats_D": 1,
+    "beats_NG": 11
+   },
+   "1": {
+    "median": 1.4409208152139905,
+    "mean": 1.493663191670766,
+    "share_rung0": 0.05778678078452659,
+    "beats_0": 41,
+    "beats_2": 30,
+    "beats_3": 23,
+    "beats_D": 1,
+    "beats_NG": 13
+   },
+   "2": {
+    "median": 1.4796531103029849,
+    "mean": 1.514370178328686,
+    "share_rung0": 0.0208551539148224,
+    "beats_0": 28,
+    "beats_1": 17,
+    "beats_3": 17,
+    "beats_D": 1,
+    "beats_NG": 17
+   },
+   "3": {
+    "median": 1.4436028025110341,
+    "mean": 1.4892766808634688,
+    "share_rung0": 0.045284903399941734,
+    "beats_0": 35,
+    "beats_1": 24,
+    "beats_2": 30,
+    "beats_D": 3,
+    "beats_NG": 16
+   },
+   "D": {
+    "median": 1.1794540268217504,
+    "mean": 1.2563593837601936,
+    "share_rung0": 0.3373026371799881,
+    "beats_0": 46,
+    "beats_1": 46,
+    "beats_2": 46,
+    "beats_3": 44,
+    "beats_NG": 39
+   },
+   "NG": {
+    "median": 1.3546011650701442,
+    "mean": 1.4346850598306382,
+    "share_rung0": 0.1407221540199466,
+    "beats_0": 36,
+    "beats_1": 34,
+    "beats_2": 30,
+    "beats_3": 31,
+    "beats_D": 8
+   }
+  },
+  "storm seed 1 foF2 Dst all": {
+   "scored": 47,
+   "0": {
+    "median": 1.4992014991401266,
+    "mean": 1.533672358645303,
+    "share_rung0": 0.0,
+    "beats_1": 6,
+    "beats_2": 19,
+    "beats_3": 12,
+    "beats_D": 2,
+    "beats_NG": 12
+   },
+   "1": {
+    "median": 1.4409208152139905,
+    "mean": 1.493663191670766,
+    "share_rung0": 0.05778678078452659,
+    "beats_0": 41,
+    "beats_2": 30,
+    "beats_3": 23,
+    "beats_D": 2,
+    "beats_NG": 22
+   },
+   "2": {
+    "median": 1.4796531103029849,
+    "mean": 1.514370178328686,
+    "share_rung0": 0.0208551539148224,
+    "beats_0": 28,
+    "beats_1": 17,
+    "beats_3": 17,
+    "beats_D": 3,
+    "beats_NG": 20
+   },
+   "3": {
+    "median": 1.4436028025110341,
+    "mean": 1.4892766808634688,
+    "share_rung0": 0.045284903399941734,
+    "beats_0": 35,
+    "beats_1": 24,
+    "beats_2": 30,
+    "beats_D": 4,
+    "beats_NG": 21
+   },
+   "D": {
+    "median": 1.1758783272562698,
+    "mean": 1.2553361315520242,
+    "share_rung0": 0.3149372266311705,
+    "beats_0": 45,
+    "beats_1": 45,
+    "beats_2": 44,
+    "beats_3": 43,
+    "beats_NG": 41
+   },
+   "NG": {
+    "median": 1.3993419870098889,
+    "mean": 1.4622913294006816,
+    "share_rung0": 0.08267025638047454,
+    "beats_0": 35,
+    "beats_1": 25,
+    "beats_2": 27,
+    "beats_3": 26,
+    "beats_D": 6
+   }
+  },
+  "storm seed 2 foF2 Dst all": {
+   "scored": 47,
+   "0": {
+    "median": 1.4992014991401266,
+    "mean": 1.533672358645303,
+    "share_rung0": 0.0,
+    "beats_1": 6,
+    "beats_2": 19,
+    "beats_3": 12,
+    "beats_D": 1,
+    "beats_NG": 11
+   },
+   "1": {
+    "median": 1.4409208152139905,
+    "mean": 1.493663191670766,
+    "share_rung0": 0.05778678078452659,
+    "beats_0": 41,
+    "beats_2": 30,
+    "beats_3": 23,
+    "beats_D": 2,
+    "beats_NG": 15
+   },
+   "2": {
+    "median": 1.4796531103029849,
+    "mean": 1.514370178328686,
+    "share_rung0": 0.0208551539148224,
+    "beats_0": 28,
+    "beats_1": 17,
+    "beats_3": 17,
+    "beats_D": 1,
+    "beats_NG": 17
+   },
+   "3": {
+    "median": 1.4436028025110341,
+    "mean": 1.4892766808634688,
+    "share_rung0": 0.045284903399941734,
+    "beats_0": 35,
+    "beats_1": 24,
+    "beats_2": 30,
+    "beats_D": 3,
+    "beats_NG": 18
+   },
+   "D": {
+    "median": 1.1689778540330773,
+    "mean": 1.2492656184167095,
+    "share_rung0": 0.3484997788389732,
+    "beats_0": 46,
+    "beats_1": 45,
+    "beats_2": 46,
+    "beats_3": 44,
+    "beats_NG": 40
+   },
+   "NG": {
+    "median": 1.3717699974942632,
+    "mean": 1.440068602521106,
+    "share_rung0": 0.12435277316952464,
+    "beats_0": 36,
+    "beats_1": 32,
+    "beats_2": 30,
+    "beats_3": 29,
+    "beats_D": 7
+   }
+  },
+  "storm hmF2 rung fallbacks": {
+   "rung2": 1,
+   "rung3": 24
+  },
+  "storm seed 0 hmF2 Dst all": {
+   "scored": 37,
+   "0": {
+    "median": 40.19474439646171,
+    "mean": 42.39796729545097,
+    "share_rung0": 0.0,
+    "beats_1": 7,
+    "beats_2": 14,
+    "beats_3": 6,
+    "beats_D": 2,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 39.44979734209301,
+    "mean": 41.73821192554708,
+    "share_rung0": 0.03267316548450905,
+    "beats_0": 30,
+    "beats_2": 21,
+    "beats_3": 9,
+    "beats_D": 2,
+    "beats_NG": 3
+   },
+   "2": {
+    "median": 39.82504712977683,
+    "mean": 41.20852242782296,
+    "share_rung0": 0.018819143693902807,
+    "beats_0": 23,
+    "beats_1": 16,
+    "beats_3": 5,
+    "beats_D": 4,
+    "beats_NG": 7
+   },
+   "3": {
+    "median": 38.96108176589799,
+    "mean": 40.26808155295083,
+    "share_rung0": 0.05781197829818241,
+    "beats_0": 31,
+    "beats_1": 28,
+    "beats_2": 32,
+    "beats_D": 5,
+    "beats_NG": 8
+   },
+   "D": {
+    "median": 32.60093327935598,
+    "mean": 35.81556405275353,
+    "share_rung0": 0.28637850198726444,
+    "beats_0": 35,
+    "beats_1": 35,
+    "beats_2": 33,
+    "beats_3": 32,
+    "beats_NG": 35
+   },
+   "NG": {
+    "median": 34.97348460234955,
+    "mean": 39.197540300738936,
+    "share_rung0": 0.14928724829290718,
+    "beats_0": 35,
+    "beats_1": 34,
+    "beats_2": 30,
+    "beats_3": 29,
+    "beats_D": 2
+   }
+  },
+  "storm seed 1 hmF2 Dst all": {
+   "scored": 37,
+   "0": {
+    "median": 40.19474439646171,
+    "mean": 42.39796729545097,
+    "share_rung0": 0.0,
+    "beats_1": 7,
+    "beats_2": 14,
+    "beats_3": 6,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 39.44979734209301,
+    "mean": 41.73821192554708,
+    "share_rung0": 0.03267316548450905,
+    "beats_0": 30,
+    "beats_2": 21,
+    "beats_3": 9,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "2": {
+    "median": 39.82504712977683,
+    "mean": 41.20852242782296,
+    "share_rung0": 0.018819143693902807,
+    "beats_0": 23,
+    "beats_1": 16,
+    "beats_3": 5,
+    "beats_D": 4,
+    "beats_NG": 6
+   },
+   "3": {
+    "median": 38.96108176589799,
+    "mean": 40.26808155295083,
+    "share_rung0": 0.05781197829818241,
+    "beats_0": 31,
+    "beats_1": 28,
+    "beats_2": 32,
+    "beats_D": 5,
+    "beats_NG": 7
+   },
+   "D": {
+    "median": 31.453121081318532,
+    "mean": 35.48908343926583,
+    "share_rung0": 0.3179278032279711,
+    "beats_0": 36,
+    "beats_1": 36,
+    "beats_2": 33,
+    "beats_3": 32,
+    "beats_NG": 35
+   },
+   "NG": {
+    "median": 35.52101653468131,
+    "mean": 39.09970437839171,
+    "share_rung0": 0.13909753516686496,
+    "beats_0": 35,
+    "beats_1": 34,
+    "beats_2": 31,
+    "beats_3": 30,
+    "beats_D": 2
+   }
+  },
+  "storm seed 2 hmF2 Dst all": {
+   "scored": 37,
+   "0": {
+    "median": 40.19474439646171,
+    "mean": 42.39796729545097,
+    "share_rung0": 0.0,
+    "beats_1": 7,
+    "beats_2": 14,
+    "beats_3": 6,
+    "beats_D": 1,
+    "beats_NG": 2
+   },
+   "1": {
+    "median": 39.44979734209301,
+    "mean": 41.73821192554708,
+    "share_rung0": 0.03267316548450905,
+    "beats_0": 30,
+    "beats_2": 21,
+    "beats_3": 9,
+    "beats_D": 1,
+    "beats_NG": 3
+   },
+   "2": {
+    "median": 39.82504712977683,
+    "mean": 41.20852242782296,
+    "share_rung0": 0.018819143693902807,
+    "beats_0": 23,
+    "beats_1": 16,
+    "beats_3": 5,
+    "beats_D": 3,
+    "beats_NG": 7
+   },
+   "3": {
+    "median": 38.96108176589799,
+    "mean": 40.26808155295083,
+    "share_rung0": 0.05781197829818241,
+    "beats_0": 31,
+    "beats_1": 28,
+    "beats_2": 32,
+    "beats_D": 4,
+    "beats_NG": 7
+   },
+   "D": {
+    "median": 31.66441886341378,
+    "mean": 35.71198568443258,
+    "share_rung0": 0.30066330089379867,
+    "beats_0": 36,
+    "beats_1": 36,
+    "beats_2": 34,
+    "beats_3": 33,
+    "beats_NG": 36
+   },
+   "NG": {
+    "median": 35.552952494378324,
+    "mean": 39.220452635097075,
+    "share_rung0": 0.1312719702854862,
+    "beats_0": 35,
+    "beats_1": 34,
+    "beats_2": 30,
+    "beats_3": 30,
+    "beats_D": 1
+   }
+  }
+ },
+ "verdict": {
+  "H1 foF2 D": {
+   "outcome": "no significant difference",
+   "counts": [
+    25,
+    19,
+    22
+   ],
+   "n": 48,
+   "k": 31
+  },
+  "H1 foF2 NG": {
+   "outcome": "no significant difference",
+   "counts": [
+    21,
+    18,
+    16
+   ],
+   "n": 48,
+   "k": 31
+  },
+  "H1 hmF2 D": {
+   "outcome": "larger in storms",
+   "counts": [
+    32,
+    28,
+    30
+   ],
+   "n": 44,
+   "k": 28
+  },
+  "H1 hmF2 NG": {
+   "outcome": "no significant difference",
+   "counts": [
+    26,
+    27,
+    24
+   ],
+   "n": 44,
+   "k": 28
+  },
+  "H2 foF2": {
+   "outcome": "holds",
+   "passes": 3,
+   "E005 rule vs rung 2 passes": 3
+  },
+  "H2 hmF2": {
+   "outcome": "holds",
+   "passes": 3,
+   "E005 rule vs rung 2 passes": 3
+  }
+ },
+ "bootstrap": {
+  "year seed 0 foF2 G1 D": {
+   "ci": [
+    0.2236330009928534,
+    0.43416085817781547
+   ],
+   "units": 21
+  },
+  "year seed 0 foF2 G1 NG": {
+   "ci": [
+    0.11919387154313221,
+    0.30027855055590924
+   ],
+   "units": 21
+  },
+  "year seed 0 foF2 quiet D": {
+   "ci": [
+    0.27762257774256016,
+    0.39337842116468463
+   ],
+   "units": 24
+  },
+  "year seed 0 foF2 quiet NG": {
+   "ci": [
+    0.17317088198000993,
+    0.3180626302560045
+   ],
+   "units": 24
+  },
+  "year seed 1 foF2 G1 D": {
+   "ci": [
+    0.2143417897689626,
+    0.4399905546122319
+   ],
+   "units": 21
+  },
+  "year seed 1 foF2 G1 NG": {
+   "ci": [
+    0.10765205969654708,
+    0.3020515765195148
+   ],
+   "units": 21
+  },
+  "year seed 1 foF2 quiet D": {
+   "ci": [
+    0.28869482486209763,
+    0.40683006534703947
+   ],
+   "units": 24
+  },
+  "year seed 1 foF2 quiet NG": {
+   "ci": [
+    0.1578039103263261,
+    0.33140938074428605
+   ],
+   "units": 24
+  },
+  "year seed 2 foF2 G1 D": {
+   "ci": [
+    0.21694137973243988,
+    0.44767099124448123
+   ],
+   "units": 21
+  },
+  "year seed 2 foF2 G1 NG": {
+   "ci": [
+    0.1629653502221197,
+    0.33737859941001325
+   ],
+   "units": 21
+  },
+  "year seed 2 foF2 quiet D": {
+   "ci": [
+    0.2927548647433323,
+    0.4086770343833525
+   ],
+   "units": 24
+  },
+  "year seed 2 foF2 quiet NG": {
+   "ci": [
+    0.22148029802372476,
+    0.3471581416663295
+   ],
+   "units": 24
+  },
+  "year seed 0 hmF2 G1 D": {
+   "ci": [
+    0.14524396146605006,
+    0.2056150408703784
+   ],
+   "units": 21
+  },
+  "year seed 0 hmF2 G1 NG": {
+   "ci": [
+    0.057493397934062676,
+    0.11904214852123428
+   ],
+   "units": 21
+  },
+  "year seed 0 hmF2 quiet D": {
+   "ci": [
+    0.10705177720223767,
+    0.14723919442938604
+   ],
+   "units": 24
+  },
+  "year seed 0 hmF2 quiet NG": {
+   "ci": [
+    0.06053886567105815,
+    0.09869395422506894
+   ],
+   "units": 24
+  },
+  "year seed 1 hmF2 G1 D": {
+   "ci": [
+    0.14407371034201788,
+    0.20455530006642184
+   ],
+   "units": 21
+  },
+  "year seed 1 hmF2 G1 NG": {
+   "ci": [
+    0.06532714588384382,
+    0.1231861856507193
+   ],
+   "units": 21
+  },
+  "year seed 1 hmF2 quiet D": {
+   "ci": [
+    0.11580876841021846,
+    0.15099926974479347
+   ],
+   "units": 24
+  },
+  "year seed 1 hmF2 quiet NG": {
+   "ci": [
+    0.06733175093912638,
+    0.09988569847792599
+   ],
+   "units": 24
+  },
+  "year seed 2 hmF2 G1 D": {
+   "ci": [
+    0.14280846978408587,
+    0.20389354873317958
+   ],
+   "units": 21
+  },
+  "year seed 2 hmF2 G1 NG": {
+   "ci": [
+    0.066447954906666,
+    0.12405594057867242
+   ],
+   "units": 21
+  },
+  "year seed 2 hmF2 quiet D": {
+   "ci": [
+    0.11190629483142325,
+    0.15020576705861655
+   ],
+   "units": 24
+  },
+  "year seed 2 hmF2 quiet NG": {
+   "ci": [
+    0.07241516590090107,
+    0.09808224311611292
+   ],
+   "units": 24
+  },
+  "storm seed 0 foF2 Dst D": {
+   "ci": [
+    0.24951886914250065,
+    0.4191175246709488
+   ],
+   "units": 8
+  },
+  "storm seed 0 foF2 Dst NG": {
+   "ci": [
+    -0.0772769948662935,
+    0.2866903513660234
+   ],
+   "units": 8
+  },
+  "storm seed 1 foF2 Dst D": {
+   "ci": [
+    0.21153216031716926,
+    0.4244912708104959
+   ],
+   "units": 8
+  },
+  "storm seed 1 foF2 Dst NG": {
+   "ci": [
+    -0.12445499114324081,
+    0.24057067576199778
+   ],
+   "units": 8
+  },
+  "storm seed 2 foF2 Dst D": {
+   "ci": [
+    0.19314711502856724,
+    0.43930705205919723
+   ],
+   "units": 8
+  },
+  "storm seed 2 foF2 Dst NG": {
+   "ci": [
+    -0.061775607663729415,
+    0.25674013353769154
+   ],
+   "units": 8
+  },
+  "storm seed 0 hmF2 Dst D": {
+   "ci": [
+    0.22425404649158717,
+    0.3610931196128139
+   ],
+   "units": 8
+  },
+  "storm seed 0 hmF2 Dst NG": {
+   "ci": [
+    0.07498513157360001,
+    0.2054639229684253
+   ],
+   "units": 8
+  },
+  "storm seed 1 hmF2 Dst D": {
+   "ci": [
+    0.21877388881608686,
+    0.39061436088131307
+   ],
+   "units": 8
+  },
+  "storm seed 1 hmF2 Dst NG": {
+   "ci": [
+    0.06903051823055613,
+    0.22024664282152895
+   ],
+   "units": 8
+  },
+  "storm seed 2 hmF2 Dst D": {
+   "ci": [
+    0.2131518170739499,
+    0.36935020851700184
+   ],
+   "units": 8
+  },
+  "storm seed 2 hmF2 Dst NG": {
+   "ci": [
+    0.060072471407695234,
+    0.2096291513920312
+   ],
+   "units": 8
+  }
+ },
+ "training": {
+  "year D 0": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.5210543870925903,
+   "minutes": 0.5344223856925965
+  },
+  "year D 1": {
+   "best_epoch": 13,
+   "epochs_run": 33,
+   "best_val": 1.5200245380401611,
+   "minutes": 0.5839140812555949
+  },
+  "year D 2": {
+   "best_epoch": 8,
+   "epochs_run": 28,
+   "best_val": 1.5266755819320679,
+   "minutes": 0.4831052660942078
+  },
+  "year NG 0": {
+   "best_epoch": 4,
+   "epochs_run": 24,
+   "best_val": 1.6367751359939575,
+   "minutes": 0.4012703021367391
+  },
+  "year NG 1": {
+   "best_epoch": 5,
+   "epochs_run": 25,
+   "best_val": 1.6359087228775024,
+   "minutes": 0.4221822778383891
+  },
+  "year NG 2": {
+   "best_epoch": 2,
+   "epochs_run": 22,
+   "best_val": 1.635145902633667,
+   "minutes": 0.38620663483937584
+  },
+  "storm D 0": {
+   "best_epoch": 6,
+   "epochs_run": 26,
+   "best_val": 1.8933621644973755,
+   "minutes": 0.6051356991132101
+  },
+  "storm D 1": {
+   "best_epoch": 10,
+   "epochs_run": 30,
+   "best_val": 1.9359315633773804,
+   "minutes": 0.6965387860933939
+  },
+  "storm D 2": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.9023222923278809,
+   "minutes": 0.61097598473231
+  },
+  "storm NG 0": {
+   "best_epoch": 2,
+   "epochs_run": 22,
+   "best_val": 2.288893699645996,
+   "minutes": 0.47710383335749307
+  },
+  "storm NG 1": {
+   "best_epoch": 3,
+   "epochs_run": 23,
+   "best_val": 2.314042091369629,
+   "minutes": 0.5179544488588969
+  },
+  "storm NG 2": {
+   "best_epoch": 2,
+   "epochs_run": 22,
+   "best_val": 2.2989039421081543,
+   "minutes": 0.5331524809201559
+  }
+ },
+ "smoke": false,
+ "g1_peaks": [
+  "2010-04-05 09:00:00",
+  "2010-04-12 00:00:00",
+  "2010-05-02 12:00:00",
+  "2010-05-29 06:00:00",
+  "2010-08-03 21:00:00",
+  "2010-10-23 12:00:00",
+  "2011-01-07 00:00:00",
+  "2011-02-04 21:00:00",
+  "2011-02-14 21:00:00",
+  "2011-02-18 06:00:00",
+  "2011-03-01 15:00:00",
+  "2011-03-11 21:00:00",
+  "2011-04-06 12:00:00",
+  "2011-04-12 12:00:00",
+  "2011-04-20 03:00:00",
+  "2011-04-29 21:00:00",
+  "2011-05-28 06:00:00",
+  "2011-06-05 00:00:00",
+  "2011-07-30 18:00:00",
+  "2011-08-05 21:00:00",
+  "2011-09-09 15:00:00",
+  "2011-09-17 09:00:00",
+  "2011-09-26 15:00:00",
+  "2011-10-25 00:00:00",
+  "2012-01-23 00:00:00",
+  "2012-02-15 03:00:00",
+  "2012-02-19 03:00:00",
+  "2012-02-27 18:00:00",
+  "2012-03-09 06:00:00",
+  "2012-03-12 09:00:00",
+  "2012-03-15 15:00:00",
+  "2012-03-27 21:00:00",
+  "2012-04-13 03:00:00",
+  "2012-04-24 00:00:00",
+  "2012-06-03 15:00:00",
+  "2012-06-11 21:00:00",
+  "2012-06-16 21:00:00",
+  "2012-07-09 12:00:00",
+  "2012-07-15 18:00:00",
+  "2012-08-02 15:00:00",
+  "2012-09-03 12:00:00",
+  "2012-10-01 00:00:00",
+  "2012-10-09 00:00:00",
+  "2012-10-13 06:00:00",
+  "2012-11-14 03:00:00",
+  "2013-03-01 09:00:00",
+  "2013-03-17 06:00:00",
+  "2013-03-29 15:00:00",
+  "2013-04-24 18:00:00",
+  "2013-05-01 18:00:00",
+  "2013-05-18 03:00:00",
+  "2013-05-24 18:00:00",
+  "2013-06-01 03:00:00",
+  "2013-06-07 03:00:00",
+  "2013-06-29 03:00:00",
+  "2013-07-15 00:00:00",
+  "2013-08-16 03:00:00",
+  "2013-08-27 18:00:00",
+  "2013-10-02 03:00:00",
+  "2013-10-08 21:00:00",
+  "2013-11-09 06:00:00",
+  "2013-12-08 00:00:00",
+  "2014-02-16 00:00:00",
+  "2014-02-19 06:00:00",
+  "2014-02-27 18:00:00",
+  "2014-04-20 12:00:00",
+  "2014-05-23 21:00:00",
+  "2014-06-08 06:00:00",
+  "2014-08-19 21:00:00",
+  "2014-09-12 21:00:00",
+  "2014-10-14 21:00:00",
+  "2014-10-20 15:00:00",
+  "2014-12-22 03:00:00",
+  "2015-01-07 09:00:00",
+  "2015-02-01 21:00:00",
+  "2015-02-17 21:00:00",
+  "2015-02-24 00:00:00",
+  "2015-03-01 06:00:00",
+  "2015-03-17 12:00:00",
+  "2015-03-22 06:00:00",
+  "2015-04-10 00:00:00",
+  "2015-04-16 21:00:00",
+  "2015-05-06 12:00:00",
+  "2015-05-13 03:00:00",
+  "2015-05-18 21:00:00",
+  "2015-06-08 06:00:00",
+  "2015-06-22 18:00:00",
+  "2015-07-04 18:00:00",
+  "2015-07-13 18:00:00",
+  "2015-07-23 06:00:00",
+  "2015-08-07 12:00:00",
+  "2015-08-15 09:00:00",
+  "2015-08-23 06:00:00",
+  "2015-08-27 03:00:00",
+  "2015-09-07 15:00:00",
+  "2015-09-11 06:00:00",
+  "2015-09-20 06:00:00",
+  "2015-10-07 18:00:00",
+  "2015-10-12 15:00:00",
+  "2015-11-07 03:00:00",
+  "2015-11-10 09:00:00",
+  "2015-11-18 21:00:00",
+  "2015-11-30 06:00:00",
+  "2015-12-10 03:00:00",
+  "2015-12-14 21:00:00",
+  "2015-12-20 18:00:00",
+  "2016-01-01 00:00:00",
+  "2016-01-21 03:00:00",
+  "2016-02-08 00:00:00",
+  "2016-02-17 21:00:00",
+  "2016-03-06 21:00:00",
+  "2016-03-11 12:00:00",
+  "2016-03-15 18:00:00",
+  "2016-04-02 15:00:00",
+  "2016-04-07 21:00:00",
+  "2016-04-12 21:00:00",
+  "2016-05-02 03:00:00",
+  "2016-05-08 03:00:00",
+  "2016-06-05 12:00:00",
+  "2016-06-14 18:00:00",
+  "2016-07-19 21:00:00",
+  "2016-08-02 21:00:00",
+  "2016-08-24 00:00:00",
+  "2016-09-02 00:00:00",
+  "2016-09-27 15:00:00",
+  "2016-09-30 18:00:00",
+  "2016-10-04 03:00:00",
+  "2016-10-13 15:00:00",
+  "2016-10-16 18:00:00",
+  "2016-10-25 12:00:00",
+  "2016-10-29 03:00:00",
+  "2016-11-25 03:00:00",
+  "2016-12-21 15:00:00",
+  "2017-02-01 15:00:00",
+  "2017-03-01 21:00:00",
+  "2017-03-06 18:00:00",
+  "2017-03-21 18:00:00",
+  "2017-03-27 18:00:00",
+  "2017-04-20 03:00:00",
+  "2017-04-23 06:00:00",
+  "2017-05-28 03:00:00",
+  "2017-06-11 15:00:00",
+  "2017-06-16 21:00:00",
+  "2017-07-09 09:00:00",
+  "2017-07-16 18:00:00",
+  "2017-08-20 03:00:00",
+  "2017-08-31 06:00:00",
+  "2017-09-08 12:00:00",
+  "2017-09-15 00:00:00",
+  "2017-09-28 06:00:00",
+  "2017-10-13 12:00:00",
+  "2017-11-07 18:00:00",
+  "2017-11-21 03:00:00",
+  "2017-12-05 12:00:00",
+  "2018-02-27 03:00:00",
+  "2018-03-18 21:00:00",
+  "2018-04-20 06:00:00",
+  "2018-05-05 21:00:00",
+  "2018-06-25 21:00:00",
+  "2018-08-26 06:00:00",
+  "2018-09-11 06:00:00",
+  "2018-10-07 15:00:00",
+  "2018-11-05 03:00:00",
+  "2019-01-05 00:00:00",
+  "2019-01-31 21:00:00",
+  "2019-05-11 00:00:00",
+  "2019-05-14 06:00:00",
+  "2019-06-08 18:00:00",
+  "2019-07-09 18:00:00",
+  "2019-08-05 09:00:00",
+  "2019-08-31 12:00:00",
+  "2019-09-27 18:00:00",
+  "2019-10-25 06:00:00",
+  "2020-09-24 06:00:00",
+  "2020-09-27 21:00:00"
+ ]
+}

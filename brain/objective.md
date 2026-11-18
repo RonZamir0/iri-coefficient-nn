@@ -158,11 +158,12 @@ Report the transfer radius curve, never a pooled RMSE, which is dominated by
 dense Europe and North America and inverts the conclusion. Report per-station
 metrics alongside, since coverage is 7.6x uneven.
 
-Storm results are conditioned, because storms are a few percent of the record:
-error against Kp bin as two curves, superposed epoch analysis aligned on the Dst
-minimum, and transfer radius on storm records only. Bootstrap over storms,
-roughly 30 to 50 in 11 years, not over records, and fix the storm list from Dst
-thresholds before looking at results.
+A storm is a Kp G1 event or larger (D14). Storm results are conditioned,
+because storms are a minority of the record, about a sixth of its hours:
+error against Kp bin as two curves, superposed epoch analysis aligned on the
+Kp peak, and transfer radius on storm records only. Bootstrap over storms,
+175 in 11 years, not over records, and fix the storm list from the Kp
+threshold before looking at results.
 
 Independent validation needs a different instrument, either Jason altimeter TEC
 or Madrigal GNSS TEC. The ionosonde TEC column comes from the station's own

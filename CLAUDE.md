@@ -31,10 +31,18 @@ the D8 fallback, so the main station result is leave-station-out. E004
 measured baselines 0 to 3 on the frozen splits; they are the bars a network
 must beat. E005 trained the first network on the year split and it beats
 rung 2 at 47 or 48 of 49 stations on foF2, so its hypothesis holds. All its
-test stations also trained, so this is not yet transfer; E008 measures that.
+test stations also trained, so this is not yet transfer; E010 measures that.
 E006 found most of that gain is driver skill, with a smaller seasonal term.
 E007 found a day of driver history helps and more adds little, so D12 sets
-a 1-day window, 61 inputs, for networks from E008 on.
+a 1-day window, 61 inputs, for networks from E008 on. E008 found the network
+removes the same share of PyIRI's foF2 error in G1 storms as in quiet time,
+and, trained on the storm split, beats PyIRI in major Dst storms at 45 of 47
+stations, with the geomagnetic indices carrying that storm skill. E009
+trained a network on a second storm split with Kp G1 events as the storms
+(`splits/g1_v1.json`, D13); it beats PyIRI on held-out G1 storms at all 49
+stations. D14 then made a G1 event or larger the project's definition of a
+storm from E010 on. Every trained network writes loss curves to
+`brain/experiments/training/`.
 `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and

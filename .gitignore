@@ -3,7 +3,8 @@
 # set is ~30 GB of transfer and the GAMBIT pull is rate-limited to 15 s per
 # request, so a stale copy in git is worse than none.
 # The leading slash matters: a bare "data/" would also match src/data/.
-/data/
+# /data/* rather than /data/ so the experiment outputs below can be let back in.
+/data/*
 *.parquet
 *.npz
 *.nc
@@ -44,3 +45,10 @@ env/
 .idea/
 *.swp
 *~
+
+# --- Experiment outputs ----------------------------------------------------
+# Small and kept in git (brain_info.md): data/eNNN/ summaries, per-station
+# tables, logs, curves and models, a few MB per record. Raw data above stays
+# out. These lines come last so they override *.pt and /data/*.
+!/data/e[0-9][0-9][0-9]*/
+!/data/e[0-9][0-9][0-9]*/*.pt
