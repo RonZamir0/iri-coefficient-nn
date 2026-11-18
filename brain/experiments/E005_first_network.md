@@ -267,3 +267,57 @@ Not verified, at drafting:
 - Whether 175 inputs against 69,720 training hours overfit, fewer once hours
   with missing inputs drop. Weight decay and early stopping are the only
   guards, and the hidden width stays 64.
+
+## Addendum 2026-11-18: re-run with training curves
+
+Why: the standing rule from 2026-11-18 says every trained network, re-runs
+included, logs pooled train, validation and test loss after each epoch and
+plots them. The original run logged pooled train loss only at epoch 0. This
+re-run repeats the frozen protocol with that logging added. Design,
+hyperparameters, seeds and the rule are unchanged, and `data/e005` is left
+as checked.
+
+Change: `main()` in `scripts/e005_first_network.py` now passes
+`monitor={"train": tr, "test": te}` to `train` (train only in a smoke run)
+and calls `plot_training` after the seeds. The monitor computes losses under
+`no_grad` and draws no random numbers, so it cannot change training or
+stopping. A smoke run into the scratchpad passed first.
+
+Run: 2026-11-18 16:14 MST, from 6ab5a33 plus that uncommitted edit, Claude
+Opus 5.5, Apple M3 CPU, Python 3.13.5, torch 2.14.0 (the original used an
+Apple M1 Pro, Python 3.11.18 and torch 2.14.1). `PYTHONPATH=src python3
+scripts/e005_first_network.py --out data/e005_rerun`, log in
+`data/e005_rerun/run.log`. Total 3.7 min, of which load 89 s.
+
+Check lines:
+
+```
+  foF2     max relative error 2.49e-15
+  B1       max relative error 4.49e-15
+  seed 0: stopped at epoch 41, best epoch 21, val 1.5130
+  seed 1: stopped at epoch 27, best epoch 7, val 1.5030
+  seed 2: stopped at epoch 33, best epoch 13, val 1.5001
+RULE foF2 seed 0: median 0.851 vs rung 2 1.060, beats rung 2 at 47 of 49 (need 31) -> pass; beats rung 3 at 46 of 49, median vs rung 3 1.021; beats rung 1 at 48 of 49
+RULE foF2 seed 1: median 0.839 vs rung 2 1.060, beats rung 2 at 48 of 49 (need 31) -> pass; beats rung 3 at 48 of 49, median vs rung 3 1.021; beats rung 1 at 48 of 49
+RULE foF2 seed 2: median 0.852 vs rung 2 1.060, beats rung 2 at 48 of 49 (need 31) -> pass; beats rung 3 at 48 of 49, median vs rung 3 1.021; beats rung 1 at 48 of 49
+HYPOTHESIS foF2: 3 of 3 seeds pass -> holds
+SECONDARY hmF2: 3 of 3 seeds pass -> holds
+```
+
+Match: every check, RULE, HYPOTHESIS and SECONDARY line is identical to
+`data/e005/run.log`, as are the best and stopping epochs. The operator check
+differs from the original, 2.49e-15 against 3.32e-15 on foF2, both far below
+1e-10. Below the printed precision the runs are not bit-identical: per-station
+RMSE and bias in `per_station.csv` differ by at most 1.1e-5, and validation
+loss by epoch by at most 4.8e-7. The cause, Python and torch builds or
+otherwise, was not tested.
+
+Training curves: `brain/experiments/training/E005_year.png`. Validation falls
+from 2.027 to about 1.57 in epoch 1 and reaches its minimum, 1.500 to 1.513,
+by epoch 7 to 21. After that it is flat to slowly rising: 0.010 to 0.030
+higher at the stopping epoch, while train loss keeps falling. At the best
+epoch pooled train loss is 1.33 to 1.38, validation 1.50 to 1.51 and test
+1.74 to 1.77, so test sits about 0.36 to 0.44 above train. The three sets are
+different years, and 2014's high flux is in test, so these gaps mix year
+difficulty with overfitting. Test loss bottoms at epochs 6 to 10 and is within
+0.035 of that minimum at the kept epoch; it is shown for inspection only.

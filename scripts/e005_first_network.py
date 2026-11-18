@@ -9,6 +9,10 @@ nothing else.
 
     PYTHONPATH=src python3 scripts/e005_first_network.py --out data/e005
     PYTHONPATH=src python3 scripts/e005_first_network.py --smoke   # no test readout
+
+Training curves go to brain/experiments/training/E005_year.png (the --out
+folder in a smoke run), drawn by scripts/training_plots.py. A smoke run logs no
+test loss.
 """
 from __future__ import annotations
 
@@ -29,6 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e001_gate as g                                    # noqa: E402
 import e004_baselines as e4                              # noqa: E402
 from iricoeff import splits as sp                        # noqa: E402
+from training_plots import plot_training                 # noqa: E402
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
@@ -183,15 +188,20 @@ def pooled_loss(net, X, F_of, Rt, rows, var):
     return float(((sq.sum((0, 2)) / m.sum((0, 2))) / var).sum())
 
 
-def train(seed, X, F_of, Rt, tr, va, var, scale, max_epochs, log):
+def train(seed, X, F_of, Rt, tr, va, var, scale, max_epochs, log, monitor=None):
+    """Train with early stopping on va. monitor maps a name to rows whose pooled
+    loss is logged after every epoch as "<name>_pooled"; it never affects
+    training or stopping."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     net = Net(X.shape[1], scale)
     opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+    watch = lambda: {f"{k}_pooled": pooled_loss(net, X, F_of, Rt, r, var)  # noqa: E731
+                     for k, r in (monitor or {}).items()}
     best = pooled_loss(net, X, F_of, Rt, va, var)
     best_state, best_epoch, curve = copy.deepcopy(net.state_dict()), 0, []
     curve.append({"epoch": 0, "train": pooled_loss(net, X, F_of, Rt, tr, var),
-                  "val": best})
+                  "val": best, **watch()})
     log(f"  seed {seed} epoch 0: train {curve[0]['train']:.4f} val {best:.4f}")
     for ep in range(1, max_epochs + 1):
         t0 = time.time()
@@ -207,7 +217,7 @@ def train(seed, X, F_of, Rt, tr, va, var, scale, max_epochs, log):
             tot, nb = tot + loss.item(), nb + 1
         net.eval()
         v = pooled_loss(net, X, F_of, Rt, va, var)
-        curve.append({"epoch": ep, "train_batch_mean": tot / nb, "val": v})
+        curve.append({"epoch": ep, "train_batch_mean": tot / nb, "val": v, **watch()})
         if v < best:
             best, best_state, best_epoch = v, copy.deepcopy(net.state_dict()), ep
         if ep % 5 == 0 or ep == 1:
@@ -232,8 +242,8 @@ def per_station_rmse(err, score):
     return np.sqrt(sse / np.maximum(n, 1)), n, bias / np.maximum(n, 1)
 
 
-def summarize(rmse: dict, n, ref_keys):
-    ok = n >= MIN_SCORED
+def summarize(rmse: dict, n, ref_keys, min_n=MIN_SCORED):
+    ok = n >= min_n
     out = {"scored": int(ok.sum())}
     for k, r in rmse.items():
         x = {"median": float(np.median(r[ok])), "mean": float(r[ok].mean()),
@@ -268,8 +278,11 @@ def main() -> None:
     ap.add_argument("--out", default="data/e005")
     ap.add_argument("--smoke", action="store_true",
                     help="one seed, 3 epochs, sanity checks only, no test readout")
+    ap.add_argument("--plots", default=None,
+                    help="training-curve folder; brain/experiments/training, or --out in a smoke run")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
+    plots = args.plots or (args.out if args.smoke else "brain/experiments/training")
     torch.set_num_threads(os.cpu_count() or 1)
     log = lambda s: print(s, flush=True)                            # noqa: E731
     t_start = time.time()
@@ -366,19 +379,28 @@ def main() -> None:
 
     seeds = SEEDS[:1] if args.smoke else SEEDS
     epochs = 3 if args.smoke else MAX_EPOCHS
-    nets, info = {}, {}
+    monitor = {"train": tr} if args.smoke else {"train": tr, "test": te}
+    nets, info, curves = {}, {}, {}
     for seed in seeds:
         t0 = time.time()
-        net, best_ep, curve = train(seed, Xt, F_of, Rt, tr, va, var, sd, epochs, log)
+        net, best_ep, curve = train(seed, Xt, F_of, Rt, tr, va, var, sd, epochs, log,
+                                    monitor=monitor)
         nets[seed] = net
         info[seed] = {"best_epoch": best_ep, "epochs_run": curve[-1]["epoch"],
                       "minutes": (time.time() - t0) / 60}
-        pd.DataFrame(curve).to_csv(os.path.join(args.out, f"curve_seed{seed}.csv"),
-                                   index=False)
+        curves[f"seed {seed}"] = pd.DataFrame(curve)
+        curves[f"seed {seed}"].to_csv(os.path.join(args.out, f"curve_seed{seed}.csv"),
+                                      index=False)
         torch.save({"state_dict": net.state_dict(), "input_stats": stats,
                     "groups": groups.tolist(), "codes": codes, "scale": sd.tolist()},
                    os.path.join(args.out, f"model_seed{seed}.pt"))
         log(f"  seed {seed}: {info[seed]['minutes']:.1f} min")
+    png = os.path.join(plots, "E005_year.png")
+    plot_training(curves, "E005, all drivers with 3 days of history "
+                  "(F10.7, Kp, Dst, AE, day of year)\n"
+                  "trained 8 years, tested on 2014 and 2019"
+                  + (" (smoke)" if args.smoke else ""), png)
+    log(f"wrote {png}")
     if args.smoke:
         log(f"smoke run done in {(time.time() - t_start) / 60:.1f} min; no test readout")
         return
