@@ -123,13 +123,14 @@ instruments kept together (D10 addendum). A second storm split,
 
 E010: transfer to held-out stations, the 5 station folds crossed with the
 year split. Its pre-registration is drafted in
-`experiments/E010_station_transfer.md` and not frozen. Three choices wait on
+`experiments/E010_station_transfer.md` and not frozen. Four choices wait on
 the user: early stopping on training stations only (recommended), whether
-to add a seen network trained on all 49 stations (recommended), and
+to add a seen network trained on all 49 stations (recommended), whether to
+read out the 21 G1 storms in the test years (possible since D14), and
 freezing the rule as drafted. It becomes decision D15 when frozen.
 
 1. Re-run the checks in the resume-work skill.
-2. Settle the three choices and freeze E010. Its reference median is
+2. Settle the four choices and freeze E010. Its reference median is
    rung 0 on the test years, 1.094 MHz, not 1.049, which is rung 0 over all
    hours of the folds; the rule compares per station either way.
 3. Write `scripts/e010_station_transfer.py` on E008's pattern, with
@@ -204,8 +205,6 @@ day-of-year as an input, is settled for E005 by the user's choice.
 
 ## Known errors
 
-- The Status section of `notes/method.md` is stale: it still names the gate as
-  next. Status belongs here; that section should go or point here.
-- The docstring of `src/iricoeff/fetch_drivers.py` says IRI keys its solar
-  interpolation on the 81-day mean. Under D1 this project feeds PyIRI the
-  daily F10.7.
+None open. On 2026-11-18 the Status section of `notes/method.md` was
+replaced by a pointer here, and the docstring of `fetch_drivers.py` no longer
+says IRI keys on the 81-day mean.
