@@ -189,15 +189,17 @@ def pooled_loss(net, X, F_of, Rt, rows, var):
 
 
 def train(seed, X, F_of, Rt, tr, va, var, scale, max_epochs, log, monitor=None):
-    """Train with early stopping on va. monitor maps a name to rows whose pooled
-    loss is logged after every epoch as "<name>_pooled"; it never affects
-    training or stopping."""
+    """Train with early stopping on va. monitor maps a name to rows, or to
+    (rows, labels) when that set is scored on other labels than Rt, whose
+    pooled loss is logged after every epoch as "<name>_pooled"; it never
+    affects training or stopping."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     net = Net(X.shape[1], scale)
     opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
-    watch = lambda: {f"{k}_pooled": pooled_loss(net, X, F_of, Rt, r, var)  # noqa: E731
-                     for k, r in (monitor or {}).items()}
+    watch = lambda: {f"{k}_pooled": pooled_loss(net, X, F_of, *(  # noqa: E731
+                         (v[1], v[0]) if isinstance(v, tuple) else (Rt, v)), var)
+                     for k, v in (monitor or {}).items()}
     best = pooled_loss(net, X, F_of, Rt, va, var)
     best_state, best_epoch, curve = copy.deepcopy(net.state_dict()), 0, []
     curve.append({"epoch": 0, "train": pooled_loss(net, X, F_of, Rt, tr, var),

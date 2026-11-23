@@ -90,6 +90,8 @@ PYTHONPATH=src python3 scripts/e008_activity_classes.py  # E008, about 8 min; --
 PYTHONPATH=src python3 scripts/e008_figure.py       # E008 figure into brain/experiments/
 PYTHONPATH=src python3 scripts/e009_g1_storms.py    # E009, about 5 min; --smoke reads val only
 PYTHONPATH=src python3 scripts/e009_figure.py       # E009 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e010_station_transfer.py  # E010, about 7 min; --smoke reads 2017 only
+PYTHONPATH=src python3 scripts/e010_figure.py       # E010 figure and station map; map needs cartopy
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files

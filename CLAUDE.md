@@ -41,8 +41,11 @@ stations, with the geomagnetic indices carrying that storm skill. E009
 trained a network on a second storm split with Kp G1 events as the storms
 (`splits/g1_v1.json`, D13); it beats PyIRI on held-out G1 storms at all 49
 stations. D14 then made a G1 event or larger the project's definition of a
-storm from E010 on. Every trained network writes loss curves to
-`brain/experiments/training/`.
+storm from E010 on. E010 (D15) trained one network per station fold and
+scored each station from the network that never saw it: it beats PyIRI on
+foF2 at 43 or 44 of 49 stations and keeps 0.86 of the seen network's gain,
+falling with distance; hmF2 transfers poorly. Every trained network writes
+loss curves to `brain/experiments/training/`.
 `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and

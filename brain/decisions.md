@@ -299,3 +299,25 @@ out major storms (Dst at or below -100 nT) on it when that is its question.
 The year split is unchanged; its storm-window rule still uses v1's Dst
 storms, because changing it would change every year-split result from E004
 on. D10's storm axis applies to records before E010.
+
+## D15: leave-station-out runs on the station folds crossed with the year split
+
+Decision: the transfer test (E010) trains one network per station fold of
+`splits/v1.json`, on the other 4 folds' stations in the year split's train
+years, early-stops on those same stations in 2017, and scores the held-out
+fold's stations in 2014 and 2019. Held-out stations enter no loss, scale or
+stopping decision. The bar is PyIRI as shipped (D7). A network on all 49
+stations, otherwise identical, is trained beside it to measure what holding a
+station out costs.
+
+Evidence: decided by the user on 2026-11-22. Crossing folds with years keeps
+test stations unseen in both place and time, so the network cannot learn a
+station's own error in other years and read it back, which E005 to E009
+could. Early stopping on training stations only is the setup a real use
+would have: at a site with no ionosonde there is no local data to tune on.
+The user chose it over stopping on the held-out stations in 2017, which
+would let test stations choose the kept epoch.
+
+Scope: the station-axis design for E010 and later transfer records. The
+year split and the folds are v1's, unchanged. Storm readouts inside it use
+D14's G1 windows.

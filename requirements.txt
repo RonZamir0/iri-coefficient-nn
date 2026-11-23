@@ -10,6 +10,7 @@ opt_einsum>=3.3        # PyIRI's contraction
 scipy>=1.11
 torch>=2.4
 matplotlib>=3.8     # experiment figures
+cartopy>=0.24       # map figures only (E010 station map)
 pytest>=8.0          # tests/
 
 # Station forward operator, robust outlier filter, Jason TEC validation.
