@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-22 20:55 PST.
+Updated 2026-11-22 21:19 PST.
 
 ## Baseline
 
@@ -140,24 +140,33 @@ instruments kept together (D10 addendum). A second storm split,
 
 ## Next action
 
-E010 is run and recorded; none of it is committed. Commit when the user
-asks: the record, D15, `scripts/e010_station_transfer.py`,
-`scripts/e010_figure.py`, E005's `monitor` change, `data/e010` (2.1 MB with
-models) and the figures.
+E010 is committed (5ab1023). E011, latitude regime against distance, is set
+up and ready to run, not yet run: `experiments/E011_latitude_regime.md`
+(revised with the user's answers, frozen when the user says to run) and
+`scripts/e011_latitude_regime.py`. Smoke-tested on 2026-11-22 (checks only:
+49 stations, distances match E010, bands mid 42, low 4, high 3), and its
+full path exercised on scrambled data. It is exploratory, since the bands
+were drawn after seeing E010, and reads `data/e010` only, in seconds. On
+the user's go: run into `data/e011`, write `scripts/e011_figure.py`, fill
+the record.
 
 Then, each its own record, in an order for the user to choose:
 
-1. Latitude regime against distance: regress E010's held-out share on
-   quasi-dipole latitude band as well as distance, from `data/e010` alone,
-   to see whether the far losers fail because they are far or because they
-   are polar, auroral or equatorial.
+1. E011, above.
 2. Why hmF2 does not transfer: its seen gain is mostly station-specific.
 3. A driver ablation on the G1 storm split (Kp against Dst against AE) to
    see which index carries the storm skill.
 4. Window length on the storm split, where E007 expects history to matter
    most.
 5. Why GA762 Gakona loses, seen (E005) and held out (E010).
-6. A model for use: trained on all stations, seeds averaged or chosen by
+6. Data task, queued by the user on 2026-11-22, not started: add
+   high-latitude ionosondes, so a held-out high-latitude station can have a
+   high-latitude training station nearby. E010 has 3 above 60 degrees QD
+   (Gakona, Tromso, Jang Bogo), none within 1,800 km of another. Candidates
+   are stations with fewer than 9 years of 2010 to 2020, and the 45 without
+   coordinates (open question 4). Check coverage first; it may need a new
+   data snapshot.
+7. A model for use: trained on all stations, seeds averaged or chosen by
    validation, with E010's held-out numbers as its expected error at a new
    site. It needs its own decision.
 
