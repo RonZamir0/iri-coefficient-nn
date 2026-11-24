@@ -96,6 +96,11 @@ size several-fold, so hold everything else fixed while sweeping it.
 pred = pyiri + einsum('tk,ktl->tl', net(drivers), F_SH)
 ```
 
+`notes/pipeline.png` draws this for one hour at one station, as trained from
+E008 on (61 inputs, MLP 61 -> 64 -> 64 -> 162, lmax 8). It marks which steps
+are learned, which are PyIRI's own code and which are fixed code written
+here. `scripts/pipeline_diagram.py` redraws it.
+
 Sequence models need dilated convolutions. Receptive field is
 `1 + 2 * sum(dilations)`, so dilations 1,2,4,8,16 reach 63 hours, matched to the
 storm timescale. Without dilation, five layers of kernel 3 reach only 11 hours.
