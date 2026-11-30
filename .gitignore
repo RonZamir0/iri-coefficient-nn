@@ -3,7 +3,10 @@
 # set is ~30 GB of transfer and the GAMBIT pull is rate-limited to 15 s per
 # request, so a stale copy in git is worse than none.
 # The leading slash matters: a bare "data/" would also match src/data/.
-/data/
+/data/*
+!/data/e[0-9][0-9][0-9]/
+!/data/e[0-9][0-9][0-9]/*.pt
+
 *.parquet
 *.npz
 *.nc
