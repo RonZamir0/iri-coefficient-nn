@@ -1,4 +1,4 @@
-"""E011: latitude regime against distance in E010's transfer. Exploratory.
+"""Draft, unnumbered: latitude regime against distance in E010's transfer. Exploratory.
 
 Reads E010's per-station table and trains nothing. Each station's held-out
 foF2 share (median of 3 seeds) is set against its distance to the nearest
@@ -6,11 +6,11 @@ training station, with stations banded by quasi-dipole latitude: low below
 20 degrees, high 60 or more, mid between. H1: within mid latitudes the share
 falls with distance (Spearman). H2: high-latitude stations fall below the
 95% prediction interval of the mid-latitude line g = a + b d. The protocol is
-in brain/experiments/E011_latitude_regime.md; this script implements that and
+in brain/experiments/draft_latitude_regime.md; this script implements that and
 nothing else.
 
-    PYTHONPATH=src python3 scripts/e011_latitude_regime.py --out data/e011
-    PYTHONPATH=src python3 scripts/e011_latitude_regime.py --smoke --out <scratch>
+    PYTHONPATH=src python3 scripts/draft_latitude_regime.py --out data/eNNN
+    PYTHONPATH=src python3 scripts/draft_latitude_regime.py --smoke --out <scratch>
 
 --smoke runs the sanity checks and prints the bands, then stops before any
 gain statistic.
@@ -169,7 +169,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--e010", default="data/e010")
     ap.add_argument("--stations", default="data/stations.json")
-    ap.add_argument("--out", default="data/e011")
+    ap.add_argument("--out", required=True, help="data/eNNN, the number it runs under")
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)

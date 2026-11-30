@@ -50,7 +50,8 @@ brain/experiments/training/  train, validation and test loss by epoch for
 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for 2015 and
 the station inventory, all gitignored. It also holds each record's outputs
 in `data/eNNN/`, which git tracks (see below). Commit 6ab5a33 added the E001
-to E007 outputs, without their models, which are not on this machine.
+to E007 outputs without their models. Those 24 models, 2.2 MB, are on the
+Python 3.11 machine that ran them, untracked as of 2026-11-30.
 `data/e005_rerun` is E005 repeated on 2026-11-18 with per-epoch train and
 test loss; its results match `data/e005`, which stays as originally checked.
 To get the raw data on a new machine, restore it from the archive in
@@ -95,7 +96,9 @@ PYTHONPATH=src python3 scripts/e009_g1_storms.py    # E009, about 5 min; --smoke
 PYTHONPATH=src python3 scripts/e009_figure.py       # E009 figure into brain/experiments/
 PYTHONPATH=src python3 scripts/e010_station_transfer.py  # E010, about 7 min; --smoke reads 2017 only
 PYTHONPATH=src python3 scripts/e010_figure.py       # E010 figure and station map; map needs cartopy
-PYTHONPATH=src python3 scripts/e011_latitude_regime.py  # E011, seconds, reads data/e010; --smoke checks only
+PYTHONPATH=src python3 scripts/e011_storm_window.py  # E011, about 30 min; --smoke reads val only
+PYTHONPATH=src python3 scripts/e011_figure.py       # E011 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/draft_latitude_regime.py --out data/eNNN  # unnumbered draft, seconds, reads data/e010
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files

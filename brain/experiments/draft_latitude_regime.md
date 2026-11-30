@@ -1,16 +1,20 @@
-# E011: latitude regime against distance in E010's transfer
+# Draft, unnumbered: latitude regime against distance in E010's transfer
 
 Pre-registration, drafted 2026-11-22 after E010's results were seen, and
-before any E011 statistic is computed. Revised the same day with the user's
+before any of its statistics is computed. Revised the same day with the user's
 answers to its open questions (listed at the end). It freezes when the user
 says to run. A change to anything below after that is a new experiment.
+
+Numbering: drafted as E011. On 2026-11-30 the user ran the storm-time
+driver window as E011 instead, so this draft is unnumbered. When it runs, it
+takes the next free number, and its files are renamed to match.
 
 Serves: E1, the transfer radius, as a follow-up to E010. Exploratory. It
 reads E010's outputs and trains nothing.
 
 Why exploratory: the latitude bands were drawn on E010's map after seeing
 which stations lost, and every number here has been looked at as a per-
-station gain. E011 can say which explanation fits better. It cannot confirm
+station gain. It can say which explanation fits better. It cannot confirm
 one.
 
 Question: E010's held-out network loses at 6 of 49 stations on foF2, and the
@@ -88,10 +92,10 @@ Sanity checks, printed before any result. A failed check stops the run.
 - d matches `data/e010/summary.json` to 1 km.
 - QD drift between the two epochs is reported, and the band counts printed.
 
-Outputs: `scripts/e011_latitude_regime.py` writes `data/e011/per_station.csv`
+Outputs: `scripts/draft_latitude_regime.py` writes `data/eNNN/per_station.csv`
 (param, class, station, band, qd, d, g by seed and median, g_seen),
-`data/e011/summary.json` and `data/e011/run.log`. The figure,
-`brain/experiments/E011_latitude_regime.png` from `scripts/e011_figure.py`,
+`data/eNNN/summary.json` and `data/eNNN/run.log`. The figure,
+`brain/experiments/ENNN_latitude_regime.png` from `scripts/eNNN_figure.py`,
 plots g against d coloured by band, with the mid-latitude line and its
 prediction interval. The figure script is written after the run.
 

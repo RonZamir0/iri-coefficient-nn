@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-22 21:19 PST.
+Updated 2026-11-30 14:24 MST.
 
 ## Baseline
 
@@ -23,15 +23,29 @@ its bar is rung 0 there (D7, D15).
 | E008 network, D12 inputs | by class only | 1.176, 31.664 | not measured |
 | E010 network, station held out | 0.900, 29.695 | not read out | not measured |
 
-The forward operator check passes on 2026-11-22: foF2 2.49e-15, worst of six
-parameters 4.49e-15 on B1, against a limit of 1e-10. All 14 tests pass. This
-machine runs Python 3.13.5 and torch 2.14.0; E005 to E007 ran on 3.11.18 and
-2.14.1, and the project's conda environment is not installed here.
+The forward operator check passes on 2026-11-30: foF2 3.32e-15, worst of six
+parameters 4.20e-15 on B1, against a limit of 1e-10. All 14 tests pass. Two
+machines have run this project. One runs Python 3.11.18 and torch 2.14.1 and
+ran E005 to E007; it holds their models. The other runs 3.13.5 and torch
+2.14.0, without the conda environment, and ran E008 to E010 and the E005
+re-run. The 2026-11-22 check there gave foF2 2.49e-15.
 
 On the G1 storm split (D13), E009's network has median 0.945 MHz and
 28.70 km against PyIRI's 1.190 and 33.95 on the 58 held-out G1 storms.
 
 ## Last result
+
+E011, run 2026-11-30: driver history during storms, by the user's request.
+Inconclusive. On the 58 held-out G1 storms, the 3-day network beats D12's
+1-day network on foF2 at 30, 20 and 37 of 49 stations (31 needed in 2 of 3
+seeds). One day beats the latest values alone at 40, 43 and 33. In the
+recovery phase, 24 to 72 h after the Kp peak, where longer history was
+expected to help, 3 days beats 1 at 29, 20 and 35, and 1 day's median
+share is the higher in 2 of 3 seeds. hmF2 is refuted overall and in every
+phase. Validation loss is lowest for 1 day. So D12 stands for storms too,
+and the final model keeps 61 inputs. Seed spread (up to 20 stations in a
+paired count) is as large as any window effect. See
+`experiments/E011_storm_window.md` and its figure.
 
 E010, run 2026-11-22: the correction transfers to stations held out of
 training. The hypothesis holds, 3 of 3 seeds. Trained on the other 4 station
@@ -140,35 +154,37 @@ instruments kept together (D10 addendum). A second storm split,
 
 ## Next action
 
-E010 is committed (5ab1023). E011, latitude regime against distance, is set
-up and ready to run, not yet run: `experiments/E011_latitude_regime.md`
-(revised with the user's answers, frozen when the user says to run) and
-`scripts/e011_latitude_regime.py`. Smoke-tested on 2026-11-22 (checks only:
-49 stations, distances match E010, bands mid 42, low 4, high 3), and its
-full path exercised on scrambled data. It is exploratory, since the bands
-were drawn after seeing E010, and reads `data/e010` only, in seconds. On
-the user's go: run into `data/e011`, write `scripts/e011_figure.py`, fill
-the record.
+E011 is done and not yet committed. The user said to pause after it.
+Their order for what follows, 2026-11-30:
 
-Then, each its own record, in an order for the user to choose:
+1. Which geomagnetic index carries the storm skill: a driver ablation on
+   the G1 storm split (Kp against Dst against AE), with D12's window. Not
+   drafted. E008 and E009 found that dropping all three together removes
+   most of the storm share; this asks which one.
+2. A final model for use: trained on all stations, seeds averaged or
+   chosen by validation, D12's window (E011 found no reason to lengthen
+   it), with E010's held-out numbers as its expected error at a new site.
+   It needs its own decision.
 
-1. E011, above.
-2. Why hmF2 does not transfer: its seen gain is mostly station-specific.
-3. A driver ablation on the G1 storm split (Kp against Dst against AE) to
-   see which index carries the storm skill.
-4. Window length on the storm split, where E007 expects history to matter
-   most.
-5. Why GA762 Gakona loses, seen (E005) and held out (E010).
-6. Data task, queued by the user on 2026-11-22, not started: add
-   high-latitude ionosondes, so a held-out high-latitude station can have a
-   high-latitude training station nearby. E010 has 3 above 60 degrees QD
-   (Gakona, Tromso, Jang Bogo), none within 1,800 km of another. Candidates
-   are stations with fewer than 9 years of 2010 to 2020, and the 45 without
-   coordinates (open question 4). Check coverage first; it may need a new
-   data snapshot.
-7. A model for use: trained on all stations, seeds averaged or chosen by
-   validation, with E010's held-out numbers as its expected error at a new
-   site. It needs its own decision.
+Queued, no order set:
+
+- The latitude-regime analysis, drafted as E011 and unnumbered on
+  2026-11-30: `experiments/draft_latitude_regime.md` and
+  `scripts/draft_latitude_regime.py`. Smoke-tested 2026-11-22. Reads
+  `data/e010` only, in seconds. It takes the next free number when run.
+- Why hmF2 does not transfer: its seen gain is mostly station-specific.
+- Why GA762 Gakona loses, seen (E005) and held out (E010).
+- Data task, queued by the user on 2026-11-22, not started: add
+  high-latitude ionosondes, so a held-out high-latitude station can have a
+  high-latitude training station nearby. E010 has 3 above 60 degrees QD
+  (Gakona, Tromso, Jang Bogo), none within 1,800 km of another. Candidates
+  are stations with fewer than 9 years of 2010 to 2020, and the 45 without
+  coordinates (open question 4). Check coverage first; it may need a new
+  data snapshot.
+
+Uncommitted on 2026-11-30: E011's record, script, figure, training curves
+and `data/e011`; the latitude draft's rename; the brain's machine fix; and
+the 24 E005 to E007 models, which the user's `.gitignore` change now admits.
 
 ## Known data traps
 

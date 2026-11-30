@@ -44,7 +44,9 @@ stations. D14 then made a G1 event or larger the project's definition of a
 storm from E010 on. E010 (D15) trained one network per station fold and
 scored each station from the network that never saw it: it beats PyIRI on
 foF2 at 43 or 44 of 49 stations and keeps 0.86 of the seen network's gain,
-falling with distance; hmF2 transfers poorly. Every trained network writes
+falling with distance; hmF2 transfers poorly. E011 swept the driver window
+on the G1 storm split: 3 days does not reliably beat 1 day during storms,
+even in recovery, so D12's window stands. Every trained network writes
 loss curves to `brain/experiments/training/`.
 `brain/state.md` has the current state and next action.
 
