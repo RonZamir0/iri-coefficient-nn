@@ -15,6 +15,7 @@ dependencies:
   - scipy>=1.11
   - pytorch>=2.4
   - matplotlib>=3.8        # experiment figures
+  - cartopy>=0.24          # map figures only (E010 station map)
   - pytest>=8.0            # tests/
   - scikit-learn>=1.4      # robust outlier filter
   - pip

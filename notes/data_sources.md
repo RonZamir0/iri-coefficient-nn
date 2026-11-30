@@ -50,8 +50,21 @@ https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_{YYYY}.dat
 Yields hourly `f107, f107_81, kp, ap, dst, ae`. Sanity check: the 2015 Dst
 minimum of -234 nT recovers the St Patrick's Day storm.
 
-Two notes:
+Notes:
 
+- Time convention, checked 2026-11-18 in the format document `omni2.text`
+  and OMNIWeb's `ow_data.html`. A row at hour H is the average from H:00 to
+  H+1:00. Kp is repeated over 3-hour blocks starting at 00, 03, 06 UT and so
+  on. F10.7 is measured near 20 UT and repeated over the whole UT day, from
+  00 UT. Both repetitions were confirmed in `data/drivers.parquet`: no Kp
+  block aligned on 00 UT and no UT day holds more than one value, 2009 to
+  2021. Kp is stored in tenths in the raw file (27, 30, 33 for 3-, 3, 3+);
+  the fetcher converts it.
+- OMNI2's F10.7 is "adjusted for 1 A.U", not the observed flux. The
+  adjustment removes a yearly swing of about 7% from the Earth-Sun distance.
+- AE for 1990 to 2020 is provisional, not final. Dst is final through 2020.
+  Both are quicklook for the most recent months.
+- Fill values in the raw file: Kp 99, Dst 99999, AE 9999, F10.7 999.9.
 - Fetch one extra year on each end of the range you want. `f107_81` is an
   81-day centred mean, so the first and last 40 days come back NaN.
 - Do not feed `f107_81` to a network. It is centered, so it uses 40 days of

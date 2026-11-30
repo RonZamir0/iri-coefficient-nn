@@ -46,6 +46,16 @@ say so and fix the brain rather than working around it.
 - One script per record, `scripts/eNNN_name.py`, writing to `data/eNNN/`.
   Figures go next to the record as `brain/experiments/ENNN_name.png`, made by
   `scripts/eNNN_figure.py`; load the dataviz skill first and look at the render.
+- Every network trained, including re-runs of old records, logs the pooled
+  train, validation and test loss after each epoch and draws them into
+  `brain/experiments/training/ENNN_<run>.png`. Pass
+  `monitor={"train": tr, "test": te}` to `e005_first_network.train` and call
+  `scripts/training_plots.plot_training`. Test loss is for watching the fit
+  only; it never drives early stopping or a rule. Smoke runs log no test
+  loss and keep their plots out of the brain.
+- Plot titles, legends and axis labels describe things in plain words
+  ("network, all drivers"), never record codes such as arm D, NG, W1, rung 3
+  or D6. Codes may stay in file names, logs and records.
 - New decisions go in `decisions.md` as Decision, Evidence and Scope. Edit
   `objective.md` only to fix inconsistencies or follow a decision. Status lives
   only in `state.md`.

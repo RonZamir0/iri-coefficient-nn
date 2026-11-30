@@ -172,7 +172,9 @@ and MA155 in validation with MO155, 2 km away, in training. Validation is
 therefore 5 sites, 6 stations. Grouping uses positions only, no labels.
 
 Scope: the objective expected 30 to 50 storms; at -100 nT there are 26, so storm
-statistics rest on 8 test storms. The validation year and folds are judgment
+statistics rest on 8 test storms. From E010 on, D14 makes Kp G1 events the
+storms and `splits/g1_v1.json` the storm split; this storm axis stays for
+earlier records and for major-storm readouts. The validation year and folds are judgment
 calls, and changing them means a new splits version, not an edit to v1.
 
 ## D11: the model is a nowcast, with inputs available in near real time
@@ -213,6 +215,15 @@ hour 3 floor(H / 3) - 3. Dst and AE are the OMNI2 row at hour H - 1. Chosen by
 the user before OMNI2's time convention was checked: if OMNI2 labels hours
 otherwise, these inputs are an hour stale but still causal. Rung 0 stays D1.
 
+Addendum, 2026-11-18: OMNI2's time convention is checked, and the inputs
+are neither ahead nor stale. Its format document says a row at hour H
+averages H:00 to H+1:00, so rows H - 1 end at H. Kp repeats over blocks
+starting at 00, 03, 06 UT, so row 3 floor(H / 3) - 3 is the last completed
+block. F10.7 is measured near 20 UT and repeated from 00 UT of its day, so
+the 21 UT switch is needed and sufficient. The convention is stated for the
+file as a whole, not for Kyoto's Dst and AE in particular. Details in
+`notes/data_sources.md`.
+
 ## D12: networks use a 1-day window of index history
 
 Decision: from E008 on, a network's driver inputs are E007's arm W1: the
@@ -239,3 +250,74 @@ a longer window when that comparison is its question. E005 to E007 stand as
 run with 3 days. Each new record fixes its own hour set and standardization in
 its pre-registration: hours missing any of the 61 inputs are dropped, so the
 hours may differ slightly from E005's, which required all 175.
+
+## D13: a second storm split, with Kp G1 events as the storms
+
+Decision: `splits/g1_v1.json`, written once by `scripts/make_splits_g1.py`,
+holds a storm split built by v1's rules with Kp G1 events in place of Dst
+storms. A G1 event is a run of 3-hour blocks with Kp of 5 or more, its peak
+the first hour of the highest block, peaks within 72 h merged. Its window is
+v1's, 24 h before the peak to 72 h after, with v1's 72 h gaps, and v1's own
+`storm_split` deals the 175 events of 2010 to 2020 into 87 train, 30
+validation and 58 test. Events are listed train, then validation, then test,
+so no training window overwrites a held-out one. It is read through
+`iricoeff.splits.time_labels(spec, "storm", hours)`, like v1.
+
+Evidence: decided by the user on 2026-11-18, who wants one network that
+treats G1 events as storms and one that treats Dst storms as storms, each
+judged in its own field (E009). E008 had read G1 windows only on the year
+split. Counted from Kp alone: 76,178 train hours, 2,865 validation, 5,626
+test and 11,763 gap, against v1's 93,299, 485, 776 and 1,872. No held-out
+window loses an hour.
+
+Scope: an addition, not a change to v1, which stays the Dst storm split.
+Results on the two storm splits are not comparable with each other: they
+differ in training hours as well as in the storm definition.
+
+## D14: a storm is a Kp G1 event or larger
+
+Decision: from E010 on, a storm is a G1 event as D13 defines it: a run of
+3-hour blocks with Kp of 5 or more, its peak the first hour of the highest
+block, peaks within 72 h merged, with a window from 24 h before the peak to
+72 h after. The storm split is `splits/g1_v1.json` (D13), whose rung 2 is the
+storm bar under D7. Storm readouts, storm-against-quiet comparisons and
+superposed epochs use G1 events and align on the Kp peak. Quiet time is
+outside every G1 window with Kp below 5, as E008 defined it.
+
+Evidence: decided by the user on 2026-11-18, after E009. There are 175 G1
+events in 2010 to 2020 against 26 storms with Dst at or below -100 nT, so the
+G1 split tests on 58 events rather than 8. On them E009's network beat PyIRI
+on foF2 at all 49 stations in every seed, and its 95% intervals stayed clear
+of zero for both arms, where the Dst split's F10.7 and day-of-year arm
+reached below zero (E008). E008 found that on foF2 the network's share of
+PyIRI's error is the same in G1 windows as in quiet hours.
+
+Scope: G1 windows cover 17% of hours, against 2.6% for v1's Dst windows, so
+most storms are now moderate ones. The v1 Dst split stays frozen and is not
+retired: E004's and E008's storm results stand on it, and a record may read
+out major storms (Dst at or below -100 nT) on it when that is its question.
+The year split is unchanged; its storm-window rule still uses v1's Dst
+storms, because changing it would change every year-split result from E004
+on. D10's storm axis applies to records before E010.
+
+## D15: leave-station-out runs on the station folds crossed with the year split
+
+Decision: the transfer test (E010) trains one network per station fold of
+`splits/v1.json`, on the other 4 folds' stations in the year split's train
+years, early-stops on those same stations in 2017, and scores the held-out
+fold's stations in 2014 and 2019. Held-out stations enter no loss, scale or
+stopping decision. The bar is PyIRI as shipped (D7). A network on all 49
+stations, otherwise identical, is trained beside it to measure what holding a
+station out costs.
+
+Evidence: decided by the user on 2026-11-22. Crossing folds with years keeps
+test stations unseen in both place and time, so the network cannot learn a
+station's own error in other years and read it back, which E005 to E009
+could. Early stopping on training stations only is the setup a real use
+would have: at a site with no ionosonde there is no local data to tune on.
+The user chose it over stopping on the held-out stations in 2017, which
+would let test stations choose the kept epoch.
+
+Scope: the station-axis design for E010 and later transfer records. The
+year split and the folds are v1's, unchanged. Storm readouts inside it use
+D14's G1 windows.

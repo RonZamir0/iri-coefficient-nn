@@ -1,13 +1,16 @@
 # State
 
-Updated 2026-11-17 11:35 MST.
+Updated 2026-11-22 21:19 PST.
 
 ## Baseline
 
-E004 measured rungs 0 to 3 on the frozen splits, and E005 trained the first
-network on the year split. These are medians of per-station RMSE, foF2 then
-hmF2; the network line is the median seed of 3. The bar for each split is
-marked.
+E004 measured rungs 0 to 3 on the frozen splits, E005 trained the first
+network on the year split, E008 the first on the storm split, and E010 the
+first scored at stations it never trained on. These are
+medians of per-station RMSE, foF2 then hmF2; the network line is the median
+seed of 3. The bar for each split is marked. E010's line is on the year
+test hours, each station scored by the fold network that never saw it, so
+its bar is rung 0 there (D7, D15).
 
 | Rung | Year test | Storm test | Station folds |
 |---|---|---|---|
@@ -17,12 +20,71 @@ marked.
 | 3 per station and local time | 1.022, 28.2 | 1.444, 39.0 | not fittable |
 | 4 IRTAM | not measured | not measured | not measured |
 | E005 network, variant D | 0.851, 27.281 | not read out | not measured |
+| E008 network, D12 inputs | by class only | 1.176, 31.664 | not measured |
+| E010 network, station held out | 0.900, 29.695 | not read out | not measured |
 
-The forward operator check passes on 2026-11-16: foF2 3.32e-15, worst of six
-parameters 4.20e-15 on B1, against a limit of 1e-10. The daily blend matches
-`IRI_density_1day` to 3.2e-15. All 14 tests pass.
+The forward operator check passes on 2026-11-22: foF2 2.49e-15, worst of six
+parameters 4.49e-15 on B1, against a limit of 1e-10. All 14 tests pass. This
+machine runs Python 3.13.5 and torch 2.14.0; E005 to E007 ran on 3.11.18 and
+2.14.1, and the project's conda environment is not installed here.
+
+On the G1 storm split (D13), E009's network has median 0.945 MHz and
+28.70 km against PyIRI's 1.190 and 33.95 on the 58 held-out G1 storms.
 
 ## Last result
+
+E010, run 2026-11-22: the correction transfers to stations held out of
+training. The hypothesis holds, 3 of 3 seeds. Trained on the other 4 station
+folds and scored on the held-out fold in 2014 and 2019, the network beats
+PyIRI on foF2 at 43 or 44 of 49 stations, median 0.895 to 0.900 against
+1.094 MHz, removing 0.28 to 0.30 of PyIRI's MSE at the median station. It
+keeps 0.86 of the gain of the same network trained on all 49. The gain
+falls with distance to the nearest training station (Spearman -0.56):
+median share 0.44 under 500 km, about 0.30 out to 2,000 km, 0.17 beyond,
+where only 5 of 9 stations gain. G1 storm hours pass too, 43 of 48. hmF2
+transfers poorly: inconclusive at 27 to 29 of 47 (30 needed), share 0.05
+against 0.13 when seen. The far losers are polar, auroral and equatorial
+sites, so distance and latitude regime are confounded (exploratory). The
+seen arm reproduced E008 exactly. See `experiments/E010_station_transfer.md`
+and its figure.
+
+E009, run 2026-11-18: a network that treats Kp G1 events as storms, by the
+user's request. A second storm split, `splits/g1_v1.json` (D13), holds out
+58 of 175 G1 events for test and 30 for validation, by v1's rules. The
+hypothesis holds, 3 of 3 seeds: on the held-out G1 storms the network beats
+PyIRI on foF2 at all 49 stations in every seed, median 0.94 to 0.96 against
+1.19 MHz, removing 0.31 to 0.33 of PyIRI's error, and beats every offset
+rung. hmF2 holds at 47 or 48 of 48. Without Kp, Dst and AE it removes 0.18
+to 0.19. E008's storm-split network is the Dst counterpart, removing 0.32
+to 0.35 on its 8 held-out Dst storms; the two are reported side by side,
+not compared, since their training hours differ. See
+`experiments/E009_g1_storms.md` and its figure.
+The user then decided D14: from E010 on, a storm is a Kp G1 event or
+larger, and the storm split is `splits/g1_v1.json`.
+
+E005 re-run, 2026-11-18, in a parallel session (commit afacded): the frozen
+E005 protocol repeated into `data/e005_rerun` with per-epoch loss curves.
+Every check, RULE and HYPOTHESIS line matches the original; per-station
+values differ by at most 1.1e-5 on Python 3.13.5 and torch 2.14.0. See the
+addendum to `experiments/E005_first_network.md` and
+`experiments/training/E005_year.png`.
+
+E008, run 2026-11-18: how much drivers help by activity class. The user
+asked for it, and it ran before the transfer experiment, now E010. On foF2
+the network removes the same share of PyIRI's error, about 0.35, in G1
+storm windows (Kp 5 or more) as in quiet hours: H1 found no significant
+difference, 25, 19 and 22 of 48 stations. On hmF2 the share is larger in G1
+windows, 0.17 against 0.13. H2 holds, 3 of 3 seeds: a network trained on
+the storm split beats PyIRI on foF2 during the 8 test storms with Dst at or
+below -100 nT at 45 or 46 of 47 stations, median 1.18 against 1.50 MHz, and
+beats rungs 2 and 3 too. The geomagnetic indices carry the storm skill:
+without Kp, Dst and AE the storm share falls from 0.34 to 0.08 to 0.14. In
+the year split, that network's test loss climbs steeply after its best
+epoch while validation barely moves. See
+`experiments/E008_activity_classes.md`, its figure, and
+`experiments/training/` for loss curves. Its addendum notes that it read G1
+and Dst storms from different networks, so it did not compare the two storm
+definitions on equal terms; E009 answers the user's question instead.
 
 E007, run 2026-11-17: driver history adds skill, 3 of 3 seeds. The 3-day
 window beats the latest values alone at 41, 47 and 46 of 49 stations on foF2.
@@ -73,31 +135,40 @@ PyIRI's foF2 error decorrelating with an e-folding length of 1,936 km.
 Data: labels for all 49 usable stations, 2010 to 2020, 479 station-years,
 255 MB. GAMBIT lists for 2015. Splits frozen in `splits/v1.json`: year test 2014
 and 2019, val 2017; 26 storms, 8 test and 5 val; 5 station folds, co-located
-instruments kept together (D10 addendum).
+instruments kept together (D10 addendum). A second storm split,
+`splits/g1_v1.json` (D13): 175 Kp G1 events, 58 test and 30 val.
 
 ## Next action
 
-E008: the same model on the 5 station folds crossed with the year split, for
-the transfer radius. Train on the other folds' stations in train years, test
-on the held-out fold's stations in the test years. The crossed design keeps
-the network from learning a correction at training stations and reading it
-out at test stations. It becomes decision D13 when E008 is pre-registered.
+E010 is committed (5ab1023). E011, latitude regime against distance, is set
+up and ready to run, not yet run: `experiments/E011_latitude_regime.md`
+(revised with the user's answers, frozen when the user says to run) and
+`scripts/e011_latitude_regime.py`. Smoke-tested on 2026-11-22 (checks only:
+49 stations, distances match E010, bands mid 42, low 4, high 3), and its
+full path exercised on scrambled data. It is exploratory, since the bands
+were drawn after seeing E010, and reads `data/e010` only, in seconds. On
+the user's go: run into `data/e011`, write `scripts/e011_figure.py`, fill
+the record.
 
-1. Re-run the checks in the resume-work skill.
-2. Pre-register E008 before writing code: hypothesis, the bar (rung 0 on the
-   station folds, 1.049 MHz, since rungs 2 and 3 cannot be fitted there),
-   the per-fold sign test and numeric cut points. Get the user's confirmation
-   and freeze it.
-3. Write `scripts/e008_*.py`, importing E005's functions as
-   `scripts/e006_season_drivers.py` does; smoke-test, then run. E005 took
-   3.4 min for 3 seeds, so 5 folds at 3 seeds each take about 17 min.
-   Use D12's 61 inputs, the 1-day window with day-of-year (E006 found
-   day-of-year adds significant skill).
+Then, each its own record, in an order for the user to choose:
 
-Follow-ups, each its own record: drop driver groups one at a time (F10.7
-against Kp, Dst and AE) to see which drivers carry E006's driver skill and
-E007's history skill; read out storms, where E007 expects history to matter
-most; and look at why GA762 Gakona loses in E005.
+1. E011, above.
+2. Why hmF2 does not transfer: its seen gain is mostly station-specific.
+3. A driver ablation on the G1 storm split (Kp against Dst against AE) to
+   see which index carries the storm skill.
+4. Window length on the storm split, where E007 expects history to matter
+   most.
+5. Why GA762 Gakona loses, seen (E005) and held out (E010).
+6. Data task, queued by the user on 2026-11-22, not started: add
+   high-latitude ionosondes, so a held-out high-latitude station can have a
+   high-latitude training station nearby. E010 has 3 above 60 degrees QD
+   (Gakona, Tromso, Jang Bogo), none within 1,800 km of another. Candidates
+   are stations with fewer than 9 years of 2010 to 2020, and the 45 without
+   coordinates (open question 4). Check coverage first; it may need a new
+   data snapshot.
+7. A model for use: trained on all stations, seeds averaged or chosen by
+   validation, with E010's held-out numbers as its expected error at a new
+   site. It needs its own decision.
 
 ## Known data traps
 
@@ -116,10 +187,11 @@ most; and look at why GA762 Gakona loses in E005.
 2. Where do storm effects show? They change sign with latitude and local time,
    so E001's global linear fit cannot see them. Per-station or per-latitude-band
    regressions on Dst and Kp would.
-3. The storm split is thin: 485 validation hours from 5 storms, and E004's
-   storm intervals overlap across all rungs. Early stopping on it may be noisy.
-   Why a station's own offset does worse than the global one during storms is
-   also open.
+3. The Dst storm split is thin: 485 validation hours from 5 storms, and
+   E004's storm intervals overlap across all rungs. Under D14 the storm split
+   is the G1 one, with 2,865 validation hours from 30 events and 58 test
+   events, which answers this for later records. Why a station's own offset
+   does worse than the global one during Dst storms is still open.
 4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
    reachable on 2026-11-02 and placed none of them, so re-running the inventory
    will not help.
@@ -140,11 +212,18 @@ most; and look at why GA762 Gakona loses in E005.
    by the user's choice on 2026-11-16; the sweep is a later record.
 7. Does short-range coherence hold at low latitudes? E002 has only 2 low-latitude
    pairs under 1,000 km.
-8. OMNI2's time convention. D11's addendum shifts the inputs conservatively,
-   so causality holds either way, but the format document was not checked.
+8. Which F10.7 does PyIRI expect? OMNI2's F10.7 is adjusted to 1 AU, not
+   observed, which removes a yearly swing of about 7%. D1 feeds that column
+   to PyIRI. Whether PyIRI was built on adjusted or observed flux is not
+   checked; `../PyIRI` and its references would say. The network matters
+   less here, since day-of-year can absorb a yearly pattern. (The old
+   question 8, OMNI2's time convention, was answered on 2026-11-18: D11's
+   timing is exact. See D11's second addendum.)
 9. How much does the model degrade on real-time indices? GFZ has archived
    nowcast Kp since 2019, a test year, so Kp skew is measurable. No archive of
-   real-time Dst or AE covers 2010 to 2020.
+   real-time Dst or AE covers 2010 to 2020. OMNI2's AE for 1990 to 2020 is
+   itself provisional, not final, so every training year of AE is
+   provisional; Dst is final through 2020.
 
 Open questions 1, 2, 3 and 5 in `notes/method.md` also stand. Its question 4,
 geomagnetic against solar, has a first answer in E001, and its question 5,
@@ -152,8 +231,6 @@ day-of-year as an input, is settled for E005 by the user's choice.
 
 ## Known errors
 
-- The Status section of `notes/method.md` is stale: it still names the gate as
-  next. Status belongs here; that section should go or point here.
-- The docstring of `src/iricoeff/fetch_drivers.py` says IRI keys its solar
-  interpolation on the 81-day mean. Under D1 this project feeds PyIRI the
-  daily F10.7.
+None open. On 2026-11-18 the Status section of `notes/method.md` was
+replaced by a pointer here, and the docstring of `fetch_drivers.py` no longer
+says IRI keys on the 81-day mean.

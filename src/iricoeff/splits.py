@@ -3,8 +3,10 @@
 The objective names three shift axes, and each is its own split rather than one
 nested split: holding out whole years leaves almost no test storms, and holding
 out storms says nothing about solar extrapolation. The frozen choices live in
-``splits/v1.json``; this module turns them into hour labels so that every
-training and evaluation script applies the same rule.
+``splits/v1.json``, and a second storm split with Kp G1 events as the storms
+in ``splits/g1_v1.json`` (D13, read with axis "storm"); this module turns them
+into hour labels so that every training and evaluation script applies the
+same rule.
 
 Two rules hold on every time axis:
 

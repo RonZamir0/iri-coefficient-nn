@@ -25,32 +25,51 @@ notes/method.md            reasoning behind the design
 notes/data_sources.md      data routes, measured costs, data traps
 notes/prior_art.md         positioning against Ji et al. and IRTAM
 notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
+notes/pipeline.png         diagram of the pipeline, drivers to corrected foF2
 src/iricoeff/basis.py      frozen forward operator, the technical crux
 src/iricoeff/stations.py   station inventory, spread selection, void measurement
 src/iricoeff/sources.py    endpoints and the curl fetch layer
 src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
 src/iricoeff/splits.py     applies splits/v1.json: hour labels, storms, sites
 splits/v1.json             frozen station, year and storm splits (D10), committed
+splits/g1_v1.json          a second storm split, Kp G1 events as storms (D13)
 tests/                     operator, GAMBIT parser and split-rule tests
 snapshot/                  data/ as of E004, a split archive; see README.md
 scripts/                   experiment entry points, one per record, plus
-                           fetch_labels.sh and make_splits.py
+                           fetch_labels.sh, make_splits.py,
+                           training_plots.py, the shared loss-curve figure,
+                           and pipeline_diagram.py, which draws
+                           notes/pipeline.png
+brain/experiments/training/  train, validation and test loss by epoch for
+                           every network trained from E008 on, and E005's
+                           re-run
 ../PyIRI                   reference checkout on tag v0.1.7, never edited
 ```
 
-`data/` is gitignored and holds labels for all 49 usable stations, 2010 to
-2020 (479 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for
-2015, the station inventory and the E001 to E007 outputs, including the
-trained models of E005 to E007. On a new machine, restore it from the
-archive in `snapshot/` rather than re-downloading; the commands are in
-`README.md`. The PyIRI that gets imported is the pip-installed copy, so its
-coefficient files live in site-packages.
+`data/` holds labels for all 49 usable stations, 2010 to 2020 (479
+station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for 2015 and
+the station inventory, all gitignored. It also holds each record's outputs
+in `data/eNNN/`, which git tracks (see below). Commit 6ab5a33 added the E001
+to E007 outputs, without their models, which are not on this machine.
+`data/e005_rerun` is E005 repeated on 2026-11-18 with per-epoch train and
+test loss; its results match `data/e005`, which stays as originally checked.
+To get the raw data on a new machine, restore it from the archive in
+`snapshot/` rather than re-downloading; the commands are in `README.md`. The
+PyIRI that gets imported is the pip-installed copy, so its coefficient files
+live in site-packages.
 
 Git keeps every snapshot forever, so each new one adds its full size to every
 clone. Make a new snapshot, `data-v2` and on, only when raw data that takes
 hours to download changes: new years or stations, IRTAM beyond 2015, or a
-re-fetch after a fetcher fix. Never snapshot experiment outputs; their scripts
-rebuild them in minutes.
+re-fetch after a fetcher fix. Never put experiment outputs into a snapshot.
+
+Experiment outputs are committed directly instead, as `data/eNNN/`: summary,
+per-station table, run log, training curves and models. They are small, about
+4 MB for E001 to E008, and they are the reference a re-run is compared with,
+since a rebuild on another Python or torch can differ in the last digit.
+`.gitignore` lets these folders in and keeps raw data out. Commit an output
+folder with the record it belongs to. If a folder grows past a few MB, leave
+its models out and say so in the record.
 
 ## Key commands
 
@@ -70,7 +89,15 @@ PYTHONPATH=src python3 scripts/e006_season_drivers.py  # E006, about 6 min; --sm
 PYTHONPATH=src python3 scripts/e006_figure.py       # E006 figure into brain/experiments/
 PYTHONPATH=src python3 scripts/e007_driver_window.py  # E007, about 7 min; --smoke reads val only
 PYTHONPATH=src python3 scripts/e007_figure.py       # E007 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e008_activity_classes.py  # E008, about 8 min; --smoke reads val only
+PYTHONPATH=src python3 scripts/e008_figure.py       # E008 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e009_g1_storms.py    # E009, about 5 min; --smoke reads val only
+PYTHONPATH=src python3 scripts/e009_figure.py       # E009 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e010_station_transfer.py  # E010, about 7 min; --smoke reads 2017 only
+PYTHONPATH=src python3 scripts/e010_figure.py       # E010 figure and station map; map needs cartopy
+PYTHONPATH=src python3 scripts/e011_latitude_regime.py  # E011, seconds, reads data/e010; --smoke checks only
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
+PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels

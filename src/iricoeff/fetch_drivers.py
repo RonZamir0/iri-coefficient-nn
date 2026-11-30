@@ -6,11 +6,12 @@ is 11 requests instead of a form-scraping loop.
 
     python -m iricoeff.fetch_drivers --years 2010-2020 --out data/drivers.parquet
 
-F10.7 arrives here as the daily value repeated across all 24 hours. F10.7_81
-(the 81-day centred mean, which is what IRI actually keys its solar
-interpolation on) is computed below, and needs 40 days of padding on each end
-of the requested range -- so the first and last 40 days come back NaN unless
-you fetch one extra year on each side.
+F10.7 arrives here as the daily value repeated across all 24 hours; this
+project feeds that daily value to PyIRI (D1). F10.7_81, the 81-day centred
+mean, is computed below for reference and needs 40 days of padding on each end
+of the requested range, so the first and last 40 days come back NaN unless you
+fetch one extra year on each side. It is centred, so it is never a network
+input (D11); scripts compute a trailing mean from the daily column instead.
 """
 from __future__ import annotations
 

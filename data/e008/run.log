@@ -1,0 +1,613 @@
+loading labels, PyIRI and the basis
+  loaded 2010
+  loaded 2011
+  loaded 2012
+  loaded 2013
+  loaded 2014
+  loaded 2015
+  loaded 2016
+  loaded 2017
+  loaded 2018
+  loaded 2019
+  loaded 2020
+stations 49, hours 96432, load 86 s
+check 2015 rung 0 foF2: n 271942, rmse 1.344 against E002 n 271942, rmse 1.344 -> match
+check 2015 rung 0 hmF2: n 192290, rmse 32.299 against E002 n 192290, rmse 32.299 -> match
+check E004 year rung 0 foF2: median 1.094 against 1.094 -> match
+check E004 year rung 2 foF2: median 1.060 against 1.060 -> match
+check E004 year rung 0 hmF2: median 30.559 against 30.559 -> match
+check E004 year rung 2 hmF2: median 30.090 against 30.090 -> match
+check E004 storm rung 0 foF2: median 1.499 against 1.499 -> match
+check E004 storm rung 2 foF2: median 1.480 against 1.480 -> match
+check E004 storm rung 0 hmF2: median 40.195 against 40.195 -> match
+check E004 storm rung 2 hmF2: median 39.824 against 39.824 -> match
+check F_SH mode 0: max |value - 1| 0.00e+00
+check G1 events 2010 to 2020: 175 against 175 -> match; Dst windows inside G1 windows 2390 of 2522 hours; hours with Kp >= 5 in no class 60
+check year test classes (hours, G1, G1 peaks, Dst, outside G1): (17520, 1999, 21, 97, 15521) against (17520, 1999, 21, 97, 15521) -> match
+check storm test classes (hours, G1, G1 peaks, Dst, outside G1): (776, 752, 8, 776, 24) against (776, 752, 8, 776, 24) -> match
+check arm D inputs: 61 against 61 -> match; groups f107 2, f107_81 1, kp 8, dst 24, log1p_ae 24, doy 2
+check arm NG inputs: 5 against 5 -> match; groups f107 2, f107_81 1, doy 2
+year train: 69720 hours, 207 dropped for missing inputs or PyIRI
+year val: 8760 hours, 0 dropped for missing inputs or PyIRI
+year test: 17520 hours, 0 dropped for missing inputs or PyIRI
+year D6 scale, PyIRI residual SD over train cells: foF2 1.164, hmF2 33.561
+check untrained year arm D: max |correction| on test hours 0.00e+00
+check untrained year arm NG: max |correction| on test hours 0.00e+00
+year arm D
+  seed 0 epoch 0: train 2.0249 val 2.0273
+  seed 0 epoch 1: train 1.6601 val 1.5764 best 1.5764 at 1 (1.1 s)
+  seed 0 epoch 5: train 1.4579 val 1.5270 best 1.5270 at 5 (1.0 s)
+  seed 0 epoch 10: train 1.4249 val 1.5268 best 1.5211 at 7 (1.1 s)
+  seed 0 epoch 15: train 1.4077 val 1.5396 best 1.5211 at 7 (1.2 s)
+  seed 0 epoch 20: train 1.3983 val 1.5305 best 1.5211 at 7 (1.2 s)
+  seed 0 epoch 25: train 1.3913 val 1.5401 best 1.5211 at 7 (1.0 s)
+  seed 0: stopped at epoch 27, best epoch 7, val 1.5211
+year arm D
+  seed 1 epoch 0: train 2.0249 val 2.0273
+  seed 1 epoch 1: train 1.6628 val 1.5850 best 1.5850 at 1 (1.1 s)
+  seed 1 epoch 5: train 1.4577 val 1.5271 best 1.5271 at 5 (1.2 s)
+  seed 1 epoch 10: train 1.4254 val 1.5229 best 1.5221 at 7 (1.0 s)
+  seed 1 epoch 15: train 1.4086 val 1.5279 best 1.5200 at 13 (1.0 s)
+  seed 1 epoch 20: train 1.3983 val 1.5223 best 1.5200 at 13 (1.0 s)
+  seed 1 epoch 25: train 1.3902 val 1.5339 best 1.5200 at 13 (1.2 s)
+  seed 1 epoch 30: train 1.3846 val 1.5446 best 1.5200 at 13 (1.0 s)
+  seed 1: stopped at epoch 33, best epoch 13, val 1.5200
+year arm D
+  seed 2 epoch 0: train 2.0249 val 2.0273
+  seed 2 epoch 1: train 1.6592 val 1.5946 best 1.5946 at 1 (1.1 s)
+  seed 2 epoch 5: train 1.4554 val 1.5299 best 1.5299 at 5 (1.1 s)
+  seed 2 epoch 10: train 1.4222 val 1.5292 best 1.5267 at 8 (1.1 s)
+  seed 2 epoch 15: train 1.4063 val 1.5276 best 1.5267 at 8 (1.0 s)
+  seed 2 epoch 20: train 1.3972 val 1.5389 best 1.5267 at 8 (1.0 s)
+  seed 2 epoch 25: train 1.3909 val 1.5402 best 1.5267 at 8 (1.0 s)
+  seed 2: stopped at epoch 28, best epoch 8, val 1.5267
+wrote brain/experiments/training/E008_year_D.png
+VAL year arm D: best validation loss by seed 1.5211, 1.5200, 1.5267; best epoch 7, 13, 8
+year arm NG
+  seed 0 epoch 0: train 2.0249 val 2.0273
+  seed 0 epoch 1: train 1.6908 val 1.6652 best 1.6652 at 1 (1.1 s)
+  seed 0 epoch 5: train 1.5935 val 1.6368 best 1.6368 at 4 (1.0 s)
+  seed 0 epoch 10: train 1.5733 val 1.6525 best 1.6368 at 4 (1.0 s)
+  seed 0 epoch 15: train 1.5597 val 1.6867 best 1.6368 at 4 (1.0 s)
+  seed 0 epoch 20: train 1.5526 val 1.7017 best 1.6368 at 4 (1.0 s)
+  seed 0: stopped at epoch 24, best epoch 4, val 1.6368
+year arm NG
+  seed 1 epoch 0: train 2.0249 val 2.0273
+  seed 1 epoch 1: train 1.6891 val 1.6610 best 1.6610 at 1 (1.1 s)
+  seed 1 epoch 5: train 1.5913 val 1.6359 best 1.6359 at 5 (1.0 s)
+  seed 1 epoch 10: train 1.5713 val 1.6597 best 1.6359 at 5 (1.0 s)
+  seed 1 epoch 15: train 1.5585 val 1.6786 best 1.6359 at 5 (1.0 s)
+  seed 1 epoch 20: train 1.5522 val 1.6767 best 1.6359 at 5 (1.0 s)
+  seed 1 epoch 25: train 1.5449 val 1.6982 best 1.6359 at 5 (1.1 s)
+  seed 1: stopped at epoch 25, best epoch 5, val 1.6359
+year arm NG
+  seed 2 epoch 0: train 2.0249 val 2.0273
+  seed 2 epoch 1: train 1.6908 val 1.6712 best 1.6712 at 1 (1.1 s)
+  seed 2 epoch 5: train 1.5884 val 1.6485 best 1.6351 at 2 (1.1 s)
+  seed 2 epoch 10: train 1.5714 val 1.6526 best 1.6351 at 2 (1.1 s)
+  seed 2 epoch 15: train 1.5612 val 1.6782 best 1.6351 at 2 (1.0 s)
+  seed 2 epoch 20: train 1.5535 val 1.7023 best 1.6351 at 2 (1.0 s)
+  seed 2: stopped at epoch 22, best epoch 2, val 1.6351
+wrote brain/experiments/training/E008_year_NG.png
+VAL year arm NG: best validation loss by seed 1.6368, 1.6359, 1.6351; best epoch 4, 5, 2
+year readout on test hours
+year seed 0 foF2 G1 all: 48 stations scored
+       0: median 1.173 MHz, mean 1.275, median share of rung-0 MSE removed +0.000, beats 1 at 6, beats 2 at 15, beats 3 at 5, beats D at 0, beats NG at 3
+       1: median 1.147 MHz, mean 1.241, median share of rung-0 MSE removed +0.060, beats 0 at 42, beats 2 at 25, beats 3 at 8, beats D at 2, beats NG at 7
+       2: median 1.133 MHz, mean 1.217, median share of rung-0 MSE removed +0.046, beats 0 at 33, beats 1 at 23, beats 3 at 5, beats D at 3, beats NG at 9
+       3: median 1.092 MHz, mean 1.184, median share of rung-0 MSE removed +0.111, beats 0 at 43, beats 1 at 40, beats 2 at 43, beats D at 3, beats NG at 12
+       D: median 0.922 MHz, mean 1.046, median share of rung-0 MSE removed +0.353, beats 0 at 48, beats 1 at 46, beats 2 at 45, beats 3 at 45, beats NG at 40
+      NG: median 0.993 MHz, mean 1.109, median share of rung-0 MSE removed +0.221, beats 0 at 45, beats 1 at 41, beats 2 at 39, beats 3 at 36, beats D at 8
+year seed 0 foF2 G1 2014: 37 stations scored
+       0: median 1.337 MHz, mean 1.472, median share of rung-0 MSE removed +0.000, beats 1 at 3, beats 2 at 10, beats 3 at 5, beats D at 1, beats NG at 3
+       1: median 1.254 MHz, mean 1.426, median share of rung-0 MSE removed +0.080, beats 0 at 34, beats 2 at 20, beats 3 at 13, beats D at 1, beats NG at 6
+       2: median 1.263 MHz, mean 1.413, median share of rung-0 MSE removed +0.043, beats 0 at 27, beats 1 at 17, beats 3 at 8, beats D at 2, beats NG at 7
+       3: median 1.264 MHz, mean 1.384, median share of rung-0 MSE removed +0.098, beats 0 at 32, beats 1 at 24, beats 2 at 29, beats D at 4, beats NG at 9
+       D: median 1.111 MHz, mean 1.215, median share of rung-0 MSE removed +0.296, beats 0 at 36, beats 1 at 36, beats 2 at 35, beats 3 at 33, beats NG at 32
+      NG: median 1.167 MHz, mean 1.303, median share of rung-0 MSE removed +0.190, beats 0 at 34, beats 1 at 31, beats 2 at 30, beats 3 at 28, beats D at 5
+year seed 0 foF2 G1 2019: 43 stations scored
+       0: median 0.981 MHz, mean 1.137, median share of rung-0 MSE removed +0.000, beats 1 at 12, beats 2 at 11, beats 3 at 6, beats D at 1, beats NG at 2
+       1: median 0.952 MHz, mean 1.118, median share of rung-0 MSE removed +0.045, beats 0 at 31, beats 2 at 19, beats 3 at 5, beats D at 4, beats NG at 6
+       2: median 0.945 MHz, mean 1.096, median share of rung-0 MSE removed +0.036, beats 0 at 32, beats 1 at 24, beats 3 at 8, beats D at 4, beats NG at 3
+       3: median 0.884 MHz, mean 1.064, median share of rung-0 MSE removed +0.129, beats 0 at 37, beats 1 at 38, beats 2 at 35, beats D at 4, beats NG at 8
+       D: median 0.802 MHz, mean 0.940, median share of rung-0 MSE removed +0.374, beats 0 at 42, beats 1 at 39, beats 2 at 39, beats 3 at 39, beats NG at 31
+      NG: median 0.857 MHz, mean 0.986, median share of rung-0 MSE removed +0.254, beats 0 at 41, beats 1 at 37, beats 2 at 40, beats 3 at 35, beats D at 12
+year seed 0 foF2 quiet all: 49 stations scored
+       0: median 1.096 MHz, mean 1.199, median share of rung-0 MSE removed +0.000, beats 1 at 14, beats 2 at 14, beats 3 at 1, beats D at 1, beats NG at 2
+       1: median 1.116 MHz, mean 1.178, median share of rung-0 MSE removed +0.029, beats 0 at 35, beats 2 at 18, beats 3 at 0, beats D at 1, beats NG at 2
+       2: median 1.056 MHz, mean 1.144, median share of rung-0 MSE removed +0.035, beats 0 at 35, beats 1 at 31, beats 3 at 2, beats D at 2, beats NG at 4
+       3: median 1.018 MHz, mean 1.103, median share of rung-0 MSE removed +0.123, beats 0 at 48, beats 1 at 49, beats 2 at 47, beats D at 4, beats NG at 8
+       D: median 0.859 MHz, mean 0.981, median share of rung-0 MSE removed +0.328, beats 0 at 48, beats 1 at 48, beats 2 at 47, beats 3 at 45, beats NG at 44
+      NG: median 0.912 MHz, mean 1.031, median share of rung-0 MSE removed +0.223, beats 0 at 47, beats 1 at 47, beats 2 at 45, beats 3 at 41, beats D at 5
+year seed 0 foF2 quiet 2014: 45 stations scored
+       0: median 1.299 MHz, mean 1.358, median share of rung-0 MSE removed +0.000, beats 1 at 11, beats 2 at 14, beats 3 at 6, beats D at 2, beats NG at 2
+       1: median 1.248 MHz, mean 1.330, median share of rung-0 MSE removed +0.038, beats 0 at 34, beats 2 at 24, beats 3 at 11, beats D at 3, beats NG at 4
+       2: median 1.191 MHz, mean 1.315, median share of rung-0 MSE removed +0.026, beats 0 at 31, beats 1 at 21, beats 3 at 5, beats D at 4, beats NG at 7
+       3: median 1.185 MHz, mean 1.280, median share of rung-0 MSE removed +0.099, beats 0 at 39, beats 1 at 34, beats 2 at 40, beats D at 5, beats NG at 8
+       D: median 0.970 MHz, mean 1.110, median share of rung-0 MSE removed +0.325, beats 0 at 43, beats 1 at 42, beats 2 at 41, beats 3 at 40, beats NG at 36
+      NG: median 1.043 MHz, mean 1.174, median share of rung-0 MSE removed +0.202, beats 0 at 43, beats 1 at 41, beats 2 at 38, beats 3 at 37, beats D at 9
+year seed 0 foF2 quiet 2019: 46 stations scored
+       0: median 0.849 MHz, mean 1.088, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 17, beats 3 at 8, beats D at 2, beats NG at 3
+       1: median 0.878 MHz, mean 1.077, median share of rung-0 MSE removed +0.032, beats 0 at 28, beats 2 at 15, beats 3 at 6, beats D at 4, beats NG at 4
+       2: median 0.849 MHz, mean 1.049, median share of rung-0 MSE removed +0.016, beats 0 at 29, beats 1 at 31, beats 3 at 3, beats D at 3, beats NG at 3
+       3: median 0.767 MHz, mean 0.993, median share of rung-0 MSE removed +0.154, beats 0 at 38, beats 1 at 40, beats 2 at 43, beats D at 5, beats NG at 11
+       D: median 0.695 MHz, mean 0.908, median share of rung-0 MSE removed +0.342, beats 0 at 44, beats 1 at 42, beats 2 at 43, beats 3 at 41, beats NG at 37
+      NG: median 0.740 MHz, mean 0.930, median share of rung-0 MSE removed +0.285, beats 0 at 43, beats 1 at 42, beats 2 at 43, beats 3 at 35, beats D at 9
+year seed 0 foF2 Dst all: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 0 foF2 Dst 2014: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 0 foF2 Dst 2019: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 1 foF2 G1 all: 48 stations scored
+       0: median 1.173 MHz, mean 1.275, median share of rung-0 MSE removed +0.000, beats 1 at 6, beats 2 at 15, beats 3 at 5, beats D at 1, beats NG at 3
+       1: median 1.147 MHz, mean 1.241, median share of rung-0 MSE removed +0.060, beats 0 at 42, beats 2 at 25, beats 3 at 8, beats D at 3, beats NG at 6
+       2: median 1.133 MHz, mean 1.217, median share of rung-0 MSE removed +0.046, beats 0 at 33, beats 1 at 23, beats 3 at 5, beats D at 3, beats NG at 8
+       3: median 1.092 MHz, mean 1.184, median share of rung-0 MSE removed +0.111, beats 0 at 43, beats 1 at 40, beats 2 at 43, beats D at 4, beats NG at 11
+       D: median 0.932 MHz, mean 1.047, median share of rung-0 MSE removed +0.346, beats 0 at 47, beats 1 at 45, beats 2 at 45, beats 3 at 44, beats NG at 42
+      NG: median 1.010 MHz, mean 1.121, median share of rung-0 MSE removed +0.204, beats 0 at 45, beats 1 at 42, beats 2 at 40, beats 3 at 37, beats D at 6
+year seed 1 foF2 G1 2014: 37 stations scored
+       0: median 1.337 MHz, mean 1.472, median share of rung-0 MSE removed +0.000, beats 1 at 3, beats 2 at 10, beats 3 at 5, beats D at 1, beats NG at 4
+       1: median 1.254 MHz, mean 1.426, median share of rung-0 MSE removed +0.080, beats 0 at 34, beats 2 at 20, beats 3 at 13, beats D at 1, beats NG at 8
+       2: median 1.263 MHz, mean 1.413, median share of rung-0 MSE removed +0.043, beats 0 at 27, beats 1 at 17, beats 3 at 8, beats D at 3, beats NG at 9
+       3: median 1.264 MHz, mean 1.384, median share of rung-0 MSE removed +0.098, beats 0 at 32, beats 1 at 24, beats 2 at 29, beats D at 5, beats NG at 10
+       D: median 1.116 MHz, mean 1.217, median share of rung-0 MSE removed +0.311, beats 0 at 36, beats 1 at 36, beats 2 at 34, beats 3 at 32, beats NG at 33
+      NG: median 1.179 MHz, mean 1.328, median share of rung-0 MSE removed +0.175, beats 0 at 33, beats 1 at 29, beats 2 at 28, beats 3 at 27, beats D at 4
+year seed 1 foF2 G1 2019: 43 stations scored
+       0: median 0.981 MHz, mean 1.137, median share of rung-0 MSE removed +0.000, beats 1 at 12, beats 2 at 11, beats 3 at 6, beats D at 2, beats NG at 2
+       1: median 0.952 MHz, mean 1.118, median share of rung-0 MSE removed +0.045, beats 0 at 31, beats 2 at 19, beats 3 at 5, beats D at 5, beats NG at 4
+       2: median 0.945 MHz, mean 1.096, median share of rung-0 MSE removed +0.036, beats 0 at 32, beats 1 at 24, beats 3 at 8, beats D at 4, beats NG at 3
+       3: median 0.884 MHz, mean 1.064, median share of rung-0 MSE removed +0.129, beats 0 at 37, beats 1 at 38, beats 2 at 35, beats D at 4, beats NG at 7
+       D: median 0.802 MHz, mean 0.942, median share of rung-0 MSE removed +0.380, beats 0 at 41, beats 1 at 38, beats 2 at 39, beats 3 at 39, beats NG at 34
+      NG: median 0.851 MHz, mean 0.979, median share of rung-0 MSE removed +0.283, beats 0 at 41, beats 1 at 39, beats 2 at 40, beats 3 at 36, beats D at 9
+year seed 1 foF2 quiet all: 49 stations scored
+       0: median 1.096 MHz, mean 1.199, median share of rung-0 MSE removed +0.000, beats 1 at 14, beats 2 at 14, beats 3 at 1, beats D at 1, beats NG at 2
+       1: median 1.116 MHz, mean 1.178, median share of rung-0 MSE removed +0.029, beats 0 at 35, beats 2 at 18, beats 3 at 0, beats D at 1, beats NG at 3
+       2: median 1.056 MHz, mean 1.144, median share of rung-0 MSE removed +0.035, beats 0 at 35, beats 1 at 31, beats 3 at 2, beats D at 1, beats NG at 5
+       3: median 1.018 MHz, mean 1.103, median share of rung-0 MSE removed +0.123, beats 0 at 48, beats 1 at 49, beats 2 at 47, beats D at 1, beats NG at 9
+       D: median 0.850 MHz, mean 0.969, median share of rung-0 MSE removed +0.350, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 48, beats NG at 46
+      NG: median 0.927 MHz, mean 1.035, median share of rung-0 MSE removed +0.229, beats 0 at 47, beats 1 at 46, beats 2 at 44, beats 3 at 40, beats D at 3
+year seed 1 foF2 quiet 2014: 45 stations scored
+       0: median 1.299 MHz, mean 1.358, median share of rung-0 MSE removed +0.000, beats 1 at 11, beats 2 at 14, beats 3 at 6, beats D at 1, beats NG at 3
+       1: median 1.248 MHz, mean 1.330, median share of rung-0 MSE removed +0.038, beats 0 at 34, beats 2 at 24, beats 3 at 11, beats D at 1, beats NG at 5
+       2: median 1.191 MHz, mean 1.315, median share of rung-0 MSE removed +0.026, beats 0 at 31, beats 1 at 21, beats 3 at 5, beats D at 1, beats NG at 7
+       3: median 1.185 MHz, mean 1.280, median share of rung-0 MSE removed +0.099, beats 0 at 39, beats 1 at 34, beats 2 at 40, beats D at 2, beats NG at 8
+       D: median 0.932 MHz, mean 1.091, median share of rung-0 MSE removed +0.371, beats 0 at 44, beats 1 at 44, beats 2 at 44, beats 3 at 43, beats NG at 39
+      NG: median 1.030 MHz, mean 1.182, median share of rung-0 MSE removed +0.193, beats 0 at 42, beats 1 at 40, beats 2 at 38, beats 3 at 37, beats D at 6
+year seed 1 foF2 quiet 2019: 46 stations scored
+       0: median 0.849 MHz, mean 1.088, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 17, beats 3 at 8, beats D at 3, beats NG at 4
+       1: median 0.878 MHz, mean 1.077, median share of rung-0 MSE removed +0.032, beats 0 at 28, beats 2 at 15, beats 3 at 6, beats D at 3, beats NG at 3
+       2: median 0.849 MHz, mean 1.049, median share of rung-0 MSE removed +0.016, beats 0 at 29, beats 1 at 31, beats 3 at 3, beats D at 2, beats NG at 3
+       3: median 0.767 MHz, mean 0.993, median share of rung-0 MSE removed +0.154, beats 0 at 38, beats 1 at 40, beats 2 at 43, beats D at 6, beats NG at 9
+       D: median 0.691 MHz, mean 0.907, median share of rung-0 MSE removed +0.344, beats 0 at 43, beats 1 at 43, beats 2 at 44, beats 3 at 40, beats NG at 31
+      NG: median 0.733 MHz, mean 0.925, median share of rung-0 MSE removed +0.294, beats 0 at 42, beats 1 at 43, beats 2 at 43, beats 3 at 37, beats D at 15
+year seed 1 foF2 Dst all: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 1 foF2 Dst 2014: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 1 foF2 Dst 2019: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 2 foF2 G1 all: 48 stations scored
+       0: median 1.173 MHz, mean 1.275, median share of rung-0 MSE removed +0.000, beats 1 at 6, beats 2 at 15, beats 3 at 5, beats D at 0, beats NG at 2
+       1: median 1.147 MHz, mean 1.241, median share of rung-0 MSE removed +0.060, beats 0 at 42, beats 2 at 25, beats 3 at 8, beats D at 1, beats NG at 5
+       2: median 1.133 MHz, mean 1.217, median share of rung-0 MSE removed +0.046, beats 0 at 33, beats 1 at 23, beats 3 at 5, beats D at 4, beats NG at 6
+       3: median 1.092 MHz, mean 1.184, median share of rung-0 MSE removed +0.111, beats 0 at 43, beats 1 at 40, beats 2 at 43, beats D at 4, beats NG at 11
+       D: median 0.921 MHz, mean 1.041, median share of rung-0 MSE removed +0.347, beats 0 at 48, beats 1 at 47, beats 2 at 44, beats 3 at 44, beats NG at 36
+      NG: median 0.974 MHz, mean 1.089, median share of rung-0 MSE removed +0.270, beats 0 at 46, beats 1 at 43, beats 2 at 42, beats 3 at 37, beats D at 12
+year seed 2 foF2 G1 2014: 37 stations scored
+       0: median 1.337 MHz, mean 1.472, median share of rung-0 MSE removed +0.000, beats 1 at 3, beats 2 at 10, beats 3 at 5, beats D at 1, beats NG at 2
+       1: median 1.254 MHz, mean 1.426, median share of rung-0 MSE removed +0.080, beats 0 at 34, beats 2 at 20, beats 3 at 13, beats D at 1, beats NG at 3
+       2: median 1.263 MHz, mean 1.413, median share of rung-0 MSE removed +0.043, beats 0 at 27, beats 1 at 17, beats 3 at 8, beats D at 2, beats NG at 5
+       3: median 1.264 MHz, mean 1.384, median share of rung-0 MSE removed +0.098, beats 0 at 32, beats 1 at 24, beats 2 at 29, beats D at 3, beats NG at 7
+       D: median 1.090 MHz, mean 1.202, median share of rung-0 MSE removed +0.336, beats 0 at 36, beats 1 at 36, beats 2 at 35, beats 3 at 34, beats NG at 30
+      NG: median 1.156 MHz, mean 1.265, median share of rung-0 MSE removed +0.251, beats 0 at 35, beats 1 at 34, beats 2 at 32, beats 3 at 30, beats D at 7
+year seed 2 foF2 G1 2019: 43 stations scored
+       0: median 0.981 MHz, mean 1.137, median share of rung-0 MSE removed +0.000, beats 1 at 12, beats 2 at 11, beats 3 at 6, beats D at 1, beats NG at 3
+       1: median 0.952 MHz, mean 1.118, median share of rung-0 MSE removed +0.045, beats 0 at 31, beats 2 at 19, beats 3 at 5, beats D at 4, beats NG at 6
+       2: median 0.945 MHz, mean 1.096, median share of rung-0 MSE removed +0.036, beats 0 at 32, beats 1 at 24, beats 3 at 8, beats D at 4, beats NG at 5
+       3: median 0.884 MHz, mean 1.064, median share of rung-0 MSE removed +0.129, beats 0 at 37, beats 1 at 38, beats 2 at 35, beats D at 5, beats NG at 9
+       D: median 0.803 MHz, mean 0.947, median share of rung-0 MSE removed +0.362, beats 0 at 42, beats 1 at 39, beats 2 at 39, beats 3 at 38, beats NG at 31
+      NG: median 0.855 MHz, mean 0.984, median share of rung-0 MSE removed +0.246, beats 0 at 40, beats 1 at 37, beats 2 at 38, beats 3 at 34, beats D at 12
+year seed 2 foF2 quiet all: 49 stations scored
+       0: median 1.096 MHz, mean 1.199, median share of rung-0 MSE removed +0.000, beats 1 at 14, beats 2 at 14, beats 3 at 1, beats D at 1, beats NG at 1
+       1: median 1.116 MHz, mean 1.178, median share of rung-0 MSE removed +0.029, beats 0 at 35, beats 2 at 18, beats 3 at 0, beats D at 1, beats NG at 1
+       2: median 1.056 MHz, mean 1.144, median share of rung-0 MSE removed +0.035, beats 0 at 35, beats 1 at 31, beats 3 at 2, beats D at 1, beats NG at 2
+       3: median 1.018 MHz, mean 1.103, median share of rung-0 MSE removed +0.123, beats 0 at 48, beats 1 at 49, beats 2 at 47, beats D at 1, beats NG at 4
+       D: median 0.854 MHz, mean 0.970, median share of rung-0 MSE removed +0.352, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 48, beats NG at 40
+      NG: median 0.882 MHz, mean 1.004, median share of rung-0 MSE removed +0.291, beats 0 at 48, beats 1 at 48, beats 2 at 47, beats 3 at 45, beats D at 9
+year seed 2 foF2 quiet 2014: 45 stations scored
+       0: median 1.299 MHz, mean 1.358, median share of rung-0 MSE removed +0.000, beats 1 at 11, beats 2 at 14, beats 3 at 6, beats D at 2, beats NG at 0
+       1: median 1.248 MHz, mean 1.330, median share of rung-0 MSE removed +0.038, beats 0 at 34, beats 2 at 24, beats 3 at 11, beats D at 1, beats NG at 1
+       2: median 1.191 MHz, mean 1.315, median share of rung-0 MSE removed +0.026, beats 0 at 31, beats 1 at 21, beats 3 at 5, beats D at 1, beats NG at 1
+       3: median 1.185 MHz, mean 1.280, median share of rung-0 MSE removed +0.099, beats 0 at 39, beats 1 at 34, beats 2 at 40, beats D at 4, beats NG at 2
+       D: median 0.965 MHz, mean 1.095, median share of rung-0 MSE removed +0.366, beats 0 at 43, beats 1 at 44, beats 2 at 44, beats 3 at 41, beats NG at 31
+      NG: median 0.983 MHz, mean 1.129, median share of rung-0 MSE removed +0.282, beats 0 at 45, beats 1 at 44, beats 2 at 44, beats 3 at 43, beats D at 14
+year seed 2 foF2 quiet 2019: 46 stations scored
+       0: median 0.849 MHz, mean 1.088, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 17, beats 3 at 8, beats D at 2, beats NG at 2
+       1: median 0.878 MHz, mean 1.077, median share of rung-0 MSE removed +0.032, beats 0 at 28, beats 2 at 15, beats 3 at 6, beats D at 3, beats NG at 4
+       2: median 0.849 MHz, mean 1.049, median share of rung-0 MSE removed +0.016, beats 0 at 29, beats 1 at 31, beats 3 at 3, beats D at 2, beats NG at 5
+       3: median 0.767 MHz, mean 0.993, median share of rung-0 MSE removed +0.154, beats 0 at 38, beats 1 at 40, beats 2 at 43, beats D at 4, beats NG at 11
+       D: median 0.687 MHz, mean 0.904, median share of rung-0 MSE removed +0.352, beats 0 at 44, beats 1 at 43, beats 2 at 44, beats 3 at 42, beats NG at 39
+      NG: median 0.740 MHz, mean 0.932, median share of rung-0 MSE removed +0.284, beats 0 at 44, beats 1 at 42, beats 2 at 41, beats 3 at 35, beats D at 7
+year seed 2 foF2 Dst all: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 2 foF2 Dst 2014: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 2 foF2 Dst 2019: 0 stations scored
+       0: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan MHz, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 0 hmF2 G1 all: 44 stations scored
+       0: median 32.252 km, mean 37.549, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 13, beats 3 at 3, beats D at 2, beats NG at 7
+       1: median 32.357 km, mean 37.385, median share of rung-0 MSE removed +0.009, beats 0 at 26, beats 2 at 21, beats 3 at 3, beats D at 2, beats NG at 9
+       2: median 32.078 km, mean 36.088, median share of rung-0 MSE removed +0.015, beats 0 at 31, beats 1 at 23, beats 3 at 2, beats D at 5, beats NG at 10
+       3: median 30.821 km, mean 34.956, median share of rung-0 MSE removed +0.091, beats 0 at 41, beats 1 at 41, beats 2 at 42, beats D at 9, beats NG at 20
+       D: median 29.239 km, mean 33.368, median share of rung-0 MSE removed +0.166, beats 0 at 42, beats 1 at 42, beats 2 at 39, beats 3 at 35, beats NG at 42
+      NG: median 31.396 km, mean 35.236, median share of rung-0 MSE removed +0.088, beats 0 at 37, beats 1 at 35, beats 2 at 34, beats 3 at 24, beats D at 2
+year seed 0 hmF2 G1 2014: 27 stations scored
+       0: median 30.522 km, mean 33.531, median share of rung-0 MSE removed +0.000, beats 1 at 13, beats 2 at 8, beats 3 at 5, beats D at 6, beats NG at 6
+       1: median 30.847 km, mean 33.518, median share of rung-0 MSE removed +0.000, beats 0 at 14, beats 2 at 11, beats 3 at 3, beats D at 3, beats NG at 6
+       2: median 31.141 km, mean 32.971, median share of rung-0 MSE removed +0.028, beats 0 at 19, beats 1 at 16, beats 3 at 3, beats D at 5, beats NG at 10
+       3: median 29.970 km, mean 31.680, median share of rung-0 MSE removed +0.095, beats 0 at 22, beats 1 at 24, beats 2 at 24, beats D at 8, beats NG at 12
+       D: median 28.028 km, mean 30.382, median share of rung-0 MSE removed +0.218, beats 0 at 21, beats 1 at 24, beats 2 at 22, beats 3 at 19, beats NG at 23
+      NG: median 30.119 km, mean 32.496, median share of rung-0 MSE removed +0.117, beats 0 at 21, beats 1 at 21, beats 2 at 17, beats 3 at 15, beats D at 4
+year seed 0 hmF2 G1 2019: 39 stations scored
+       0: median 32.501 km, mean 38.704, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 16, beats 3 at 3, beats D at 1, beats NG at 5
+       1: median 32.209 km, mean 38.587, median share of rung-0 MSE removed +0.006, beats 0 at 21, beats 2 at 16, beats 3 at 4, beats D at 1, beats NG at 8
+       2: median 32.838 km, mean 37.383, median share of rung-0 MSE removed +0.012, beats 0 at 23, beats 1 at 23, beats 3 at 4, beats D at 2, beats NG at 10
+       3: median 31.407 km, mean 36.248, median share of rung-0 MSE removed +0.097, beats 0 at 36, beats 1 at 35, beats 2 at 35, beats D at 7, beats NG at 14
+       D: median 29.783 km, mean 34.411, median share of rung-0 MSE removed +0.148, beats 0 at 38, beats 1 at 38, beats 2 at 37, beats 3 at 32, beats NG at 36
+      NG: median 30.802 km, mean 35.906, median share of rung-0 MSE removed +0.105, beats 0 at 34, beats 1 at 31, beats 2 at 29, beats 3 at 25, beats D at 3
+year seed 0 hmF2 quiet all: 47 stations scored
+       0: median 30.066 km, mean 34.733, median share of rung-0 MSE removed +0.000, beats 1 at 27, beats 2 at 15, beats 3 at 4, beats D at 2, beats NG at 10
+       1: median 31.178 km, mean 34.846, median share of rung-0 MSE removed -0.016, beats 0 at 20, beats 2 at 14, beats 3 at 3, beats D at 1, beats NG at 9
+       2: median 29.907 km, mean 33.434, median share of rung-0 MSE removed +0.016, beats 0 at 32, beats 1 at 33, beats 3 at 3, beats D at 5, beats NG at 13
+       3: median 27.791 km, mean 32.312, median share of rung-0 MSE removed +0.079, beats 0 at 43, beats 1 at 44, beats 2 at 44, beats D at 11, beats NG at 23
+       D: median 27.337 km, mean 31.607, median share of rung-0 MSE removed +0.121, beats 0 at 45, beats 1 at 46, beats 2 at 42, beats 3 at 36, beats NG at 42
+      NG: median 29.228 km, mean 32.868, median share of rung-0 MSE removed +0.080, beats 0 at 37, beats 1 at 38, beats 2 at 34, beats 3 at 24, beats D at 5
+year seed 0 hmF2 quiet 2014: 33 stations scored
+       0: median 29.486 km, mean 31.850, median share of rung-0 MSE removed +0.000, beats 1 at 15, beats 2 at 10, beats 3 at 6, beats D at 9, beats NG at 14
+       1: median 28.801 km, mean 31.802, median share of rung-0 MSE removed +0.013, beats 0 at 18, beats 2 at 12, beats 3 at 6, beats D at 6, beats NG at 12
+       2: median 28.605 km, mean 31.198, median share of rung-0 MSE removed +0.023, beats 0 at 23, beats 1 at 21, beats 3 at 10, beats D at 11, beats NG at 15
+       3: median 27.237 km, mean 30.440, median share of rung-0 MSE removed +0.052, beats 0 at 27, beats 1 at 27, beats 2 at 23, beats D at 10, beats NG at 17
+       D: median 27.174 km, mean 29.965, median share of rung-0 MSE removed +0.149, beats 0 at 24, beats 1 at 27, beats 2 at 22, beats 3 at 23, beats NG at 28
+      NG: median 28.322 km, mean 31.529, median share of rung-0 MSE removed +0.068, beats 0 at 19, beats 1 at 21, beats 2 at 18, beats 3 at 16, beats D at 5
+year seed 0 hmF2 quiet 2019: 44 stations scored
+       0: median 30.283 km, mean 35.231, median share of rung-0 MSE removed +0.000, beats 1 at 33, beats 2 at 18, beats 3 at 7, beats D at 5, beats NG at 7
+       1: median 31.634 km, mean 35.658, median share of rung-0 MSE removed -0.036, beats 0 at 11, beats 2 at 12, beats 3 at 6, beats D at 1, beats NG at 6
+       2: median 30.082 km, mean 34.243, median share of rung-0 MSE removed +0.012, beats 0 at 26, beats 1 at 32, beats 3 at 2, beats D at 4, beats NG at 11
+       3: median 29.080 km, mean 32.894, median share of rung-0 MSE removed +0.094, beats 0 at 37, beats 1 at 38, beats 2 at 42, beats D at 14, beats NG at 21
+       D: median 27.916 km, mean 32.144, median share of rung-0 MSE removed +0.133, beats 0 at 39, beats 1 at 43, beats 2 at 40, beats 3 at 30, beats NG at 37
+      NG: median 28.983 km, mean 32.903, median share of rung-0 MSE removed +0.096, beats 0 at 37, beats 1 at 38, beats 2 at 33, beats 3 at 23, beats D at 7
+year seed 0 hmF2 Dst all: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 0 hmF2 Dst 2014: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 0 hmF2 Dst 2019: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 1 hmF2 G1 all: 44 stations scored
+       0: median 32.252 km, mean 37.549, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 13, beats 3 at 3, beats D at 1, beats NG at 7
+       1: median 32.357 km, mean 37.385, median share of rung-0 MSE removed +0.009, beats 0 at 26, beats 2 at 21, beats 3 at 3, beats D at 1, beats NG at 8
+       2: median 32.078 km, mean 36.088, median share of rung-0 MSE removed +0.015, beats 0 at 31, beats 1 at 23, beats 3 at 2, beats D at 5, beats NG at 10
+       3: median 30.821 km, mean 34.956, median share of rung-0 MSE removed +0.091, beats 0 at 41, beats 1 at 41, beats 2 at 42, beats D at 7, beats NG at 18
+       D: median 29.264 km, mean 33.215, median share of rung-0 MSE removed +0.175, beats 0 at 43, beats 1 at 43, beats 2 at 39, beats 3 at 37, beats NG at 39
+      NG: median 31.047 km, mean 35.126, median share of rung-0 MSE removed +0.092, beats 0 at 37, beats 1 at 36, beats 2 at 34, beats 3 at 26, beats D at 5
+year seed 1 hmF2 G1 2014: 27 stations scored
+       0: median 30.522 km, mean 33.531, median share of rung-0 MSE removed +0.000, beats 1 at 13, beats 2 at 8, beats 3 at 5, beats D at 6, beats NG at 7
+       1: median 30.847 km, mean 33.518, median share of rung-0 MSE removed +0.000, beats 0 at 14, beats 2 at 11, beats 3 at 3, beats D at 3, beats NG at 5
+       2: median 31.141 km, mean 32.971, median share of rung-0 MSE removed +0.028, beats 0 at 19, beats 1 at 16, beats 3 at 3, beats D at 6, beats NG at 7
+       3: median 29.970 km, mean 31.680, median share of rung-0 MSE removed +0.095, beats 0 at 22, beats 1 at 24, beats 2 at 24, beats D at 10, beats NG at 13
+       D: median 27.618 km, mean 29.954, median share of rung-0 MSE removed +0.228, beats 0 at 21, beats 1 at 24, beats 2 at 21, beats 3 at 17, beats NG at 22
+      NG: median 30.562 km, mean 32.284, median share of rung-0 MSE removed +0.099, beats 0 at 20, beats 1 at 22, beats 2 at 20, beats 3 at 14, beats D at 5
+year seed 1 hmF2 G1 2019: 39 stations scored
+       0: median 32.501 km, mean 38.704, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 16, beats 3 at 3, beats D at 1, beats NG at 5
+       1: median 32.209 km, mean 38.587, median share of rung-0 MSE removed +0.006, beats 0 at 21, beats 2 at 16, beats 3 at 4, beats D at 1, beats NG at 7
+       2: median 32.838 km, mean 37.383, median share of rung-0 MSE removed +0.012, beats 0 at 23, beats 1 at 23, beats 3 at 4, beats D at 2, beats NG at 10
+       3: median 31.407 km, mean 36.248, median share of rung-0 MSE removed +0.097, beats 0 at 36, beats 1 at 35, beats 2 at 35, beats D at 8, beats NG at 13
+       D: median 30.155 km, mean 34.479, median share of rung-0 MSE removed +0.157, beats 0 at 38, beats 1 at 38, beats 2 at 37, beats 3 at 31, beats NG at 32
+      NG: median 31.028 km, mean 35.889, median share of rung-0 MSE removed +0.086, beats 0 at 34, beats 1 at 32, beats 2 at 29, beats 3 at 26, beats D at 7
+year seed 1 hmF2 quiet all: 47 stations scored
+       0: median 30.066 km, mean 34.733, median share of rung-0 MSE removed +0.000, beats 1 at 27, beats 2 at 15, beats 3 at 4, beats D at 2, beats NG at 9
+       1: median 31.178 km, mean 34.846, median share of rung-0 MSE removed -0.016, beats 0 at 20, beats 2 at 14, beats 3 at 3, beats D at 2, beats NG at 7
+       2: median 29.907 km, mean 33.434, median share of rung-0 MSE removed +0.016, beats 0 at 32, beats 1 at 33, beats 3 at 3, beats D at 4, beats NG at 11
+       3: median 27.791 km, mean 32.312, median share of rung-0 MSE removed +0.079, beats 0 at 43, beats 1 at 44, beats 2 at 44, beats D at 14, beats NG at 22
+       D: median 27.786 km, mean 31.510, median share of rung-0 MSE removed +0.133, beats 0 at 45, beats 1 at 45, beats 2 at 43, beats 3 at 33, beats NG at 42
+      NG: median 29.808 km, mean 32.763, median share of rung-0 MSE removed +0.084, beats 0 at 38, beats 1 at 40, beats 2 at 36, beats 3 at 25, beats D at 5
+year seed 1 hmF2 quiet 2014: 33 stations scored
+       0: median 29.486 km, mean 31.850, median share of rung-0 MSE removed +0.000, beats 1 at 15, beats 2 at 10, beats 3 at 6, beats D at 9, beats NG at 10
+       1: median 28.801 km, mean 31.802, median share of rung-0 MSE removed +0.013, beats 0 at 18, beats 2 at 12, beats 3 at 6, beats D at 6, beats NG at 10
+       2: median 28.605 km, mean 31.198, median share of rung-0 MSE removed +0.023, beats 0 at 23, beats 1 at 21, beats 3 at 10, beats D at 11, beats NG at 14
+       3: median 27.237 km, mean 30.440, median share of rung-0 MSE removed +0.052, beats 0 at 27, beats 1 at 27, beats 2 at 23, beats D at 12, beats NG at 17
+       D: median 26.790 km, mean 29.684, median share of rung-0 MSE removed +0.147, beats 0 at 24, beats 1 at 27, beats 2 at 22, beats 3 at 21, beats NG at 28
+      NG: median 28.415 km, mean 31.179, median share of rung-0 MSE removed +0.082, beats 0 at 23, beats 1 at 23, beats 2 at 19, beats 3 at 16, beats D at 5
+year seed 1 hmF2 quiet 2019: 44 stations scored
+       0: median 30.283 km, mean 35.231, median share of rung-0 MSE removed +0.000, beats 1 at 33, beats 2 at 18, beats 3 at 7, beats D at 5, beats NG at 6
+       1: median 31.634 km, mean 35.658, median share of rung-0 MSE removed -0.036, beats 0 at 11, beats 2 at 12, beats 3 at 6, beats D at 2, beats NG at 6
+       2: median 30.082 km, mean 34.243, median share of rung-0 MSE removed +0.012, beats 0 at 26, beats 1 at 32, beats 3 at 2, beats D at 4, beats NG at 9
+       3: median 29.080 km, mean 32.894, median share of rung-0 MSE removed +0.094, beats 0 at 37, beats 1 at 38, beats 2 at 42, beats D at 16, beats NG at 22
+       D: median 28.244 km, mean 32.099, median share of rung-0 MSE removed +0.143, beats 0 at 39, beats 1 at 42, beats 2 at 40, beats 3 at 28, beats NG at 37
+      NG: median 29.230 km, mean 32.999, median share of rung-0 MSE removed +0.091, beats 0 at 38, beats 1 at 38, beats 2 at 35, beats 3 at 22, beats D at 7
+year seed 1 hmF2 Dst all: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 1 hmF2 Dst 2014: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 1 hmF2 Dst 2019: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 2 hmF2 G1 all: 44 stations scored
+       0: median 32.252 km, mean 37.549, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 13, beats 3 at 3, beats D at 1, beats NG at 6
+       1: median 32.357 km, mean 37.385, median share of rung-0 MSE removed +0.009, beats 0 at 26, beats 2 at 21, beats 3 at 3, beats D at 0, beats NG at 9
+       2: median 32.078 km, mean 36.088, median share of rung-0 MSE removed +0.015, beats 0 at 31, beats 1 at 23, beats 3 at 2, beats D at 2, beats NG at 12
+       3: median 30.821 km, mean 34.956, median share of rung-0 MSE removed +0.091, beats 0 at 41, beats 1 at 41, beats 2 at 42, beats D at 8, beats NG at 21
+       D: median 29.064 km, mean 33.258, median share of rung-0 MSE removed +0.168, beats 0 at 43, beats 1 at 44, beats 2 at 42, beats 3 at 36, beats NG at 41
+      NG: median 31.132 km, mean 35.046, median share of rung-0 MSE removed +0.096, beats 0 at 38, beats 1 at 35, beats 2 at 32, beats 3 at 23, beats D at 3
+year seed 2 hmF2 G1 2014: 27 stations scored
+       0: median 30.522 km, mean 33.531, median share of rung-0 MSE removed +0.000, beats 1 at 13, beats 2 at 8, beats 3 at 5, beats D at 7, beats NG at 7
+       1: median 30.847 km, mean 33.518, median share of rung-0 MSE removed +0.000, beats 0 at 14, beats 2 at 11, beats 3 at 3, beats D at 4, beats NG at 6
+       2: median 31.141 km, mean 32.971, median share of rung-0 MSE removed +0.028, beats 0 at 19, beats 1 at 16, beats 3 at 3, beats D at 7, beats NG at 10
+       3: median 29.970 km, mean 31.680, median share of rung-0 MSE removed +0.095, beats 0 at 22, beats 1 at 24, beats 2 at 24, beats D at 8, beats NG at 12
+       D: median 28.480 km, mean 30.006, median share of rung-0 MSE removed +0.252, beats 0 at 20, beats 1 at 23, beats 2 at 20, beats 3 at 19, beats NG at 25
+      NG: median 29.761 km, mean 31.974, median share of rung-0 MSE removed +0.134, beats 0 at 20, beats 1 at 21, beats 2 at 17, beats 3 at 15, beats D at 2
+year seed 2 hmF2 G1 2019: 39 stations scored
+       0: median 32.501 km, mean 38.704, median share of rung-0 MSE removed +0.000, beats 1 at 18, beats 2 at 16, beats 3 at 3, beats D at 1, beats NG at 4
+       1: median 32.209 km, mean 38.587, median share of rung-0 MSE removed +0.006, beats 0 at 21, beats 2 at 16, beats 3 at 4, beats D at 1, beats NG at 9
+       2: median 32.838 km, mean 37.383, median share of rung-0 MSE removed +0.012, beats 0 at 23, beats 1 at 23, beats 3 at 4, beats D at 1, beats NG at 12
+       3: median 31.407 km, mean 36.248, median share of rung-0 MSE removed +0.097, beats 0 at 36, beats 1 at 35, beats 2 at 35, beats D at 10, beats NG at 16
+       D: median 29.886 km, mean 34.494, median share of rung-0 MSE removed +0.153, beats 0 at 38, beats 1 at 38, beats 2 at 38, beats 3 at 29, beats NG at 34
+      NG: median 31.154 km, mean 35.974, median share of rung-0 MSE removed +0.091, beats 0 at 35, beats 1 at 30, beats 2 at 27, beats 3 at 23, beats D at 5
+year seed 2 hmF2 quiet all: 47 stations scored
+       0: median 30.066 km, mean 34.733, median share of rung-0 MSE removed +0.000, beats 1 at 27, beats 2 at 15, beats 3 at 4, beats D at 1, beats NG at 6
+       1: median 31.178 km, mean 34.846, median share of rung-0 MSE removed -0.016, beats 0 at 20, beats 2 at 14, beats 3 at 3, beats D at 1, beats NG at 6
+       2: median 29.907 km, mean 33.434, median share of rung-0 MSE removed +0.016, beats 0 at 32, beats 1 at 33, beats 3 at 3, beats D at 3, beats NG at 13
+       3: median 27.791 km, mean 32.312, median share of rung-0 MSE removed +0.079, beats 0 at 43, beats 1 at 44, beats 2 at 44, beats D at 13, beats NG at 22
+       D: median 27.247 km, mean 31.516, median share of rung-0 MSE removed +0.132, beats 0 at 46, beats 1 at 46, beats 2 at 44, beats 3 at 34, beats NG at 46
+      NG: median 29.560 km, mean 32.622, median share of rung-0 MSE removed +0.084, beats 0 at 41, beats 1 at 41, beats 2 at 34, beats 3 at 25, beats D at 1
+year seed 2 hmF2 quiet 2014: 33 stations scored
+       0: median 29.486 km, mean 31.850, median share of rung-0 MSE removed +0.000, beats 1 at 15, beats 2 at 10, beats 3 at 6, beats D at 7, beats NG at 12
+       1: median 28.801 km, mean 31.802, median share of rung-0 MSE removed +0.013, beats 0 at 18, beats 2 at 12, beats 3 at 6, beats D at 5, beats NG at 9
+       2: median 28.605 km, mean 31.198, median share of rung-0 MSE removed +0.023, beats 0 at 23, beats 1 at 21, beats 3 at 10, beats D at 8, beats NG at 14
+       3: median 27.237 km, mean 30.440, median share of rung-0 MSE removed +0.052, beats 0 at 27, beats 1 at 27, beats 2 at 23, beats D at 11, beats NG at 16
+       D: median 26.192 km, mean 29.751, median share of rung-0 MSE removed +0.130, beats 0 at 26, beats 1 at 28, beats 2 at 25, beats 3 at 22, beats NG at 29
+      NG: median 28.538 km, mean 30.920, median share of rung-0 MSE removed +0.122, beats 0 at 21, beats 1 at 24, beats 2 at 19, beats 3 at 17, beats D at 4
+year seed 2 hmF2 quiet 2019: 44 stations scored
+       0: median 30.283 km, mean 35.231, median share of rung-0 MSE removed +0.000, beats 1 at 33, beats 2 at 18, beats 3 at 7, beats D at 5, beats NG at 6
+       1: median 31.634 km, mean 35.658, median share of rung-0 MSE removed -0.036, beats 0 at 11, beats 2 at 12, beats 3 at 6, beats D at 2, beats NG at 5
+       2: median 30.082 km, mean 34.243, median share of rung-0 MSE removed +0.012, beats 0 at 26, beats 1 at 32, beats 3 at 2, beats D at 4, beats NG at 10
+       3: median 29.080 km, mean 32.894, median share of rung-0 MSE removed +0.094, beats 0 at 37, beats 1 at 38, beats 2 at 42, beats D at 16, beats NG at 22
+       D: median 28.035 km, mean 32.100, median share of rung-0 MSE removed +0.147, beats 0 at 39, beats 1 at 42, beats 2 at 40, beats 3 at 28, beats NG at 41
+      NG: median 29.104 km, mean 32.924, median share of rung-0 MSE removed +0.087, beats 0 at 38, beats 1 at 39, beats 2 at 34, beats 3 at 22, beats D at 3
+year seed 2 hmF2 Dst all: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 2 hmF2 Dst 2014: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+year seed 2 hmF2 Dst 2019: 0 stations scored
+       0: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       1: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 2 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       2: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 3 at 0, beats D at 0, beats NG at 0
+       3: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats D at 0, beats NG at 0
+       D: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats NG at 0
+      NG: median nan km, mean nan, median share of rung-0 MSE removed +nan, beats 0 at 0, beats 1 at 0, beats 2 at 0, beats 3 at 0, beats D at 0
+storm train: 93299 hours, 207 dropped for missing inputs or PyIRI
+storm val: 485 hours, 0 dropped for missing inputs or PyIRI
+storm test: 776 hours, 0 dropped for missing inputs or PyIRI
+storm D6 scale, PyIRI residual SD over train cells: foF2 1.179, hmF2 34.070
+check untrained storm arm D: max |correction| on test hours 0.00e+00
+check untrained storm arm NG: max |correction| on test hours 0.00e+00
+storm arm D
+  seed 0 epoch 0: train 2.0228 val 2.8993
+  seed 0 epoch 1: train 1.6255 val 1.9982 best 1.9982 at 1 (1.3 s)
+  seed 0 epoch 5: train 1.4512 val 1.9386 best 1.9320 at 4 (1.3 s)
+  seed 0 epoch 10: train 1.4219 val 1.9388 best 1.8934 at 6 (1.4 s)
+  seed 0 epoch 15: train 1.4083 val 1.9660 best 1.8934 at 6 (1.8 s)
+  seed 0 epoch 20: train 1.4003 val 1.9595 best 1.8934 at 6 (1.3 s)
+  seed 0 epoch 25: train 1.3948 val 1.9452 best 1.8934 at 6 (1.3 s)
+  seed 0: stopped at epoch 26, best epoch 6, val 1.8934
+storm arm D
+  seed 1 epoch 0: train 2.0228 val 2.8993
+  seed 1 epoch 1: train 1.6270 val 2.0113 best 2.0113 at 1 (1.4 s)
+  seed 1 epoch 5: train 1.4501 val 1.9537 best 1.9387 at 3 (1.3 s)
+  seed 1 epoch 10: train 1.4199 val 1.9359 best 1.9359 at 10 (1.3 s)
+  seed 1 epoch 15: train 1.4075 val 1.9761 best 1.9359 at 10 (1.3 s)
+  seed 1 epoch 20: train 1.3988 val 2.0310 best 1.9359 at 10 (1.3 s)
+  seed 1 epoch 25: train 1.3934 val 2.0553 best 1.9359 at 10 (1.5 s)
+  seed 1 epoch 30: train 1.3897 val 1.9948 best 1.9359 at 10 (1.4 s)
+  seed 1: stopped at epoch 30, best epoch 10, val 1.9359
+storm arm D
+  seed 2 epoch 0: train 2.0228 val 2.8993
+  seed 2 epoch 1: train 1.6256 val 2.0654 best 2.0654 at 1 (1.5 s)
+  seed 2 epoch 5: train 1.4462 val 1.9419 best 1.9381 at 4 (1.4 s)
+  seed 2 epoch 10: train 1.4195 val 1.9664 best 1.9023 at 7 (1.3 s)
+  seed 2 epoch 15: train 1.4078 val 1.9945 best 1.9023 at 7 (1.3 s)
+  seed 2 epoch 20: train 1.4002 val 2.0161 best 1.9023 at 7 (1.3 s)
+  seed 2 epoch 25: train 1.3951 val 2.0032 best 1.9023 at 7 (1.3 s)
+  seed 2: stopped at epoch 27, best epoch 7, val 1.9023
+wrote brain/experiments/training/E008_storm_D.png
+VAL storm arm D: best validation loss by seed 1.8934, 1.9359, 1.9023; best epoch 6, 10, 7
+storm arm NG
+  seed 0 epoch 0: train 2.0228 val 2.8993
+  seed 0 epoch 1: train 1.6635 val 2.3071 best 2.3071 at 1 (1.4 s)
+  seed 0 epoch 5: train 1.5770 val 2.3064 best 2.2889 at 2 (1.3 s)
+  seed 0 epoch 10: train 1.5607 val 2.3870 best 2.2889 at 2 (1.2 s)
+  seed 0 epoch 15: train 1.5524 val 2.4139 best 2.2889 at 2 (1.3 s)
+  seed 0 epoch 20: train 1.5469 val 2.4273 best 2.2889 at 2 (1.2 s)
+  seed 0: stopped at epoch 22, best epoch 2, val 2.2889
+storm arm NG
+  seed 1 epoch 0: train 2.0228 val 2.8993
+  seed 1 epoch 1: train 1.6600 val 2.3395 best 2.3395 at 1 (1.3 s)
+  seed 1 epoch 5: train 1.5728 val 2.3645 best 2.3140 at 3 (1.3 s)
+  seed 1 epoch 10: train 1.5573 val 2.3929 best 2.3140 at 3 (1.3 s)
+  seed 1 epoch 15: train 1.5499 val 2.3829 best 2.3140 at 3 (1.3 s)
+  seed 1 epoch 20: train 1.5442 val 2.4243 best 2.3140 at 3 (1.3 s)
+  seed 1: stopped at epoch 23, best epoch 3, val 2.3140
+storm arm NG
+  seed 2 epoch 0: train 2.0228 val 2.8993
+  seed 2 epoch 1: train 1.6616 val 2.3332 best 2.3332 at 1 (1.5 s)
+  seed 2 epoch 5: train 1.5732 val 2.3624 best 2.2989 at 2 (1.4 s)
+  seed 2 epoch 10: train 1.5596 val 2.3852 best 2.2989 at 2 (1.3 s)
+  seed 2 epoch 15: train 1.5513 val 2.3906 best 2.2989 at 2 (2.3 s)
+  seed 2 epoch 20: train 1.5458 val 2.4421 best 2.2989 at 2 (1.5 s)
+  seed 2: stopped at epoch 22, best epoch 2, val 2.2989
+wrote brain/experiments/training/E008_storm_NG.png
+VAL storm arm NG: best validation loss by seed 2.2889, 2.3140, 2.2989; best epoch 2, 3, 2
+storm readout on test hours
+storm seed 0 foF2 Dst all: 47 stations scored
+       0: median 1.499 MHz, mean 1.534, median share of rung-0 MSE removed +0.000, beats 1 at 6, beats 2 at 19, beats 3 at 12, beats D at 1, beats NG at 11
+       1: median 1.441 MHz, mean 1.494, median share of rung-0 MSE removed +0.058, beats 0 at 41, beats 2 at 30, beats 3 at 23, beats D at 1, beats NG at 13
+       2: median 1.480 MHz, mean 1.514, median share of rung-0 MSE removed +0.021, beats 0 at 28, beats 1 at 17, beats 3 at 17, beats D at 1, beats NG at 17
+       3: median 1.444 MHz, mean 1.489, median share of rung-0 MSE removed +0.045, beats 0 at 35, beats 1 at 24, beats 2 at 30, beats D at 3, beats NG at 16
+       D: median 1.179 MHz, mean 1.256, median share of rung-0 MSE removed +0.337, beats 0 at 46, beats 1 at 46, beats 2 at 46, beats 3 at 44, beats NG at 39
+      NG: median 1.355 MHz, mean 1.435, median share of rung-0 MSE removed +0.141, beats 0 at 36, beats 1 at 34, beats 2 at 30, beats 3 at 31, beats D at 8
+storm seed 1 foF2 Dst all: 47 stations scored
+       0: median 1.499 MHz, mean 1.534, median share of rung-0 MSE removed +0.000, beats 1 at 6, beats 2 at 19, beats 3 at 12, beats D at 2, beats NG at 12
+       1: median 1.441 MHz, mean 1.494, median share of rung-0 MSE removed +0.058, beats 0 at 41, beats 2 at 30, beats 3 at 23, beats D at 2, beats NG at 22
+       2: median 1.480 MHz, mean 1.514, median share of rung-0 MSE removed +0.021, beats 0 at 28, beats 1 at 17, beats 3 at 17, beats D at 3, beats NG at 20
+       3: median 1.444 MHz, mean 1.489, median share of rung-0 MSE removed +0.045, beats 0 at 35, beats 1 at 24, beats 2 at 30, beats D at 4, beats NG at 21
+       D: median 1.176 MHz, mean 1.255, median share of rung-0 MSE removed +0.315, beats 0 at 45, beats 1 at 45, beats 2 at 44, beats 3 at 43, beats NG at 41
+      NG: median 1.399 MHz, mean 1.462, median share of rung-0 MSE removed +0.083, beats 0 at 35, beats 1 at 25, beats 2 at 27, beats 3 at 26, beats D at 6
+storm seed 2 foF2 Dst all: 47 stations scored
+       0: median 1.499 MHz, mean 1.534, median share of rung-0 MSE removed +0.000, beats 1 at 6, beats 2 at 19, beats 3 at 12, beats D at 1, beats NG at 11
+       1: median 1.441 MHz, mean 1.494, median share of rung-0 MSE removed +0.058, beats 0 at 41, beats 2 at 30, beats 3 at 23, beats D at 2, beats NG at 15
+       2: median 1.480 MHz, mean 1.514, median share of rung-0 MSE removed +0.021, beats 0 at 28, beats 1 at 17, beats 3 at 17, beats D at 1, beats NG at 17
+       3: median 1.444 MHz, mean 1.489, median share of rung-0 MSE removed +0.045, beats 0 at 35, beats 1 at 24, beats 2 at 30, beats D at 3, beats NG at 18
+       D: median 1.169 MHz, mean 1.249, median share of rung-0 MSE removed +0.348, beats 0 at 46, beats 1 at 45, beats 2 at 46, beats 3 at 44, beats NG at 40
+      NG: median 1.372 MHz, mean 1.440, median share of rung-0 MSE removed +0.124, beats 0 at 36, beats 1 at 32, beats 2 at 30, beats 3 at 29, beats D at 7
+storm seed 0 hmF2 Dst all: 37 stations scored
+       0: median 40.195 km, mean 42.398, median share of rung-0 MSE removed +0.000, beats 1 at 7, beats 2 at 14, beats 3 at 6, beats D at 2, beats NG at 2
+       1: median 39.450 km, mean 41.738, median share of rung-0 MSE removed +0.033, beats 0 at 30, beats 2 at 21, beats 3 at 9, beats D at 2, beats NG at 3
+       2: median 39.825 km, mean 41.209, median share of rung-0 MSE removed +0.019, beats 0 at 23, beats 1 at 16, beats 3 at 5, beats D at 4, beats NG at 7
+       3: median 38.961 km, mean 40.268, median share of rung-0 MSE removed +0.058, beats 0 at 31, beats 1 at 28, beats 2 at 32, beats D at 5, beats NG at 8
+       D: median 32.601 km, mean 35.816, median share of rung-0 MSE removed +0.286, beats 0 at 35, beats 1 at 35, beats 2 at 33, beats 3 at 32, beats NG at 35
+      NG: median 34.973 km, mean 39.198, median share of rung-0 MSE removed +0.149, beats 0 at 35, beats 1 at 34, beats 2 at 30, beats 3 at 29, beats D at 2
+storm seed 1 hmF2 Dst all: 37 stations scored
+       0: median 40.195 km, mean 42.398, median share of rung-0 MSE removed +0.000, beats 1 at 7, beats 2 at 14, beats 3 at 6, beats D at 1, beats NG at 2
+       1: median 39.450 km, mean 41.738, median share of rung-0 MSE removed +0.033, beats 0 at 30, beats 2 at 21, beats 3 at 9, beats D at 1, beats NG at 3
+       2: median 39.825 km, mean 41.209, median share of rung-0 MSE removed +0.019, beats 0 at 23, beats 1 at 16, beats 3 at 5, beats D at 4, beats NG at 6
+       3: median 38.961 km, mean 40.268, median share of rung-0 MSE removed +0.058, beats 0 at 31, beats 1 at 28, beats 2 at 32, beats D at 5, beats NG at 7
+       D: median 31.453 km, mean 35.489, median share of rung-0 MSE removed +0.318, beats 0 at 36, beats 1 at 36, beats 2 at 33, beats 3 at 32, beats NG at 35
+      NG: median 35.521 km, mean 39.100, median share of rung-0 MSE removed +0.139, beats 0 at 35, beats 1 at 34, beats 2 at 31, beats 3 at 30, beats D at 2
+storm seed 2 hmF2 Dst all: 37 stations scored
+       0: median 40.195 km, mean 42.398, median share of rung-0 MSE removed +0.000, beats 1 at 7, beats 2 at 14, beats 3 at 6, beats D at 1, beats NG at 2
+       1: median 39.450 km, mean 41.738, median share of rung-0 MSE removed +0.033, beats 0 at 30, beats 2 at 21, beats 3 at 9, beats D at 1, beats NG at 3
+       2: median 39.825 km, mean 41.209, median share of rung-0 MSE removed +0.019, beats 0 at 23, beats 1 at 16, beats 3 at 5, beats D at 3, beats NG at 7
+       3: median 38.961 km, mean 40.268, median share of rung-0 MSE removed +0.058, beats 0 at 31, beats 1 at 28, beats 2 at 32, beats D at 4, beats NG at 7
+       D: median 31.664 km, mean 35.712, median share of rung-0 MSE removed +0.301, beats 0 at 36, beats 1 at 36, beats 2 at 34, beats 3 at 33, beats NG at 36
+      NG: median 35.553 km, mean 39.220, median share of rung-0 MSE removed +0.131, beats 0 at 35, beats 1 at 34, beats 2 at 30, beats 3 at 30, beats D at 1
+CLASS year foF2 G1 seed 0: 48 stations; rung 0 median 1.173 MHz; D share +0.353 [+0.224, +0.434] over 21 units, reduction 0.224 MHz; NG share +0.221 [+0.119, +0.300] over 21 units, reduction 0.139 MHz; D beats NG at 40, median share_D - share_NG +0.095; D beats rung 0, 1, 2, 3 at 48, 46, 45, 45
+CLASS year foF2 G1 seed 1: 48 stations; rung 0 median 1.173 MHz; D share +0.346 [+0.214, +0.440] over 21 units, reduction 0.220 MHz; NG share +0.204 [+0.108, +0.302] over 21 units, reduction 0.119 MHz; D beats NG at 42, median share_D - share_NG +0.099; D beats rung 0, 1, 2, 3 at 47, 45, 45, 44
+CLASS year foF2 G1 seed 2: 48 stations; rung 0 median 1.173 MHz; D share +0.347 [+0.217, +0.448] over 21 units, reduction 0.226 MHz; NG share +0.270 [+0.163, +0.337] over 21 units, reduction 0.168 MHz; D beats NG at 36, median share_D - share_NG +0.056; D beats rung 0, 1, 2, 3 at 48, 47, 44, 44
+CLASS year foF2 quiet seed 0: 49 stations; rung 0 median 1.096 MHz; D share +0.328 [+0.278, +0.393] over 24 units, reduction 0.209 MHz; NG share +0.223 [+0.173, +0.318] over 24 units, reduction 0.142 MHz; D beats NG at 44, median share_D - share_NG +0.067; D beats rung 0, 1, 2, 3 at 48, 48, 47, 45
+CLASS year foF2 quiet seed 1: 49 stations; rung 0 median 1.096 MHz; D share +0.350 [+0.289, +0.407] over 24 units, reduction 0.211 MHz; NG share +0.229 [+0.158, +0.331] over 24 units, reduction 0.137 MHz; D beats NG at 46, median share_D - share_NG +0.099; D beats rung 0, 1, 2, 3 at 48, 48, 48, 48
+CLASS year foF2 quiet seed 2: 49 stations; rung 0 median 1.096 MHz; D share +0.352 [+0.293, +0.409] over 24 units, reduction 0.216 MHz; NG share +0.291 [+0.221, +0.347] over 24 units, reduction 0.174 MHz; D beats NG at 40, median share_D - share_NG +0.052; D beats rung 0, 1, 2, 3 at 48, 48, 48, 48
+CLASS year foF2 Dst seed 0: 0 stations; rung 0 median nan MHz; D share +nan, reduction nan MHz; NG share +nan, reduction nan MHz; D beats NG at 0, median share_D - share_NG +nan; D beats rung 0, 1, 2, 3 at 0, 0, 0, 0
+CLASS year foF2 Dst seed 1: 0 stations; rung 0 median nan MHz; D share +nan, reduction nan MHz; NG share +nan, reduction nan MHz; D beats NG at 0, median share_D - share_NG +nan; D beats rung 0, 1, 2, 3 at 0, 0, 0, 0
+CLASS year foF2 Dst seed 2: 0 stations; rung 0 median nan MHz; D share +nan, reduction nan MHz; NG share +nan, reduction nan MHz; D beats NG at 0, median share_D - share_NG +nan; D beats rung 0, 1, 2, 3 at 0, 0, 0, 0
+CLASS year hmF2 G1 seed 0: 44 stations; rung 0 median 32.252 km; D share +0.166 [+0.145, +0.206] over 21 units, reduction 3.023 km; NG share +0.088 [+0.057, +0.119] over 21 units, reduction 1.462 km; D beats NG at 42, median share_D - share_NG +0.087; D beats rung 0, 1, 2, 3 at 42, 42, 39, 35
+CLASS year hmF2 G1 seed 1: 44 stations; rung 0 median 32.252 km; D share +0.175 [+0.144, +0.205] over 21 units, reduction 3.078 km; NG share +0.092 [+0.065, +0.123] over 21 units, reduction 1.490 km; D beats NG at 39, median share_D - share_NG +0.088; D beats rung 0, 1, 2, 3 at 43, 43, 39, 37
+CLASS year hmF2 G1 seed 2: 44 stations; rung 0 median 32.252 km; D share +0.168 [+0.143, +0.204] over 21 units, reduction 3.019 km; NG share +0.096 [+0.066, +0.124] over 21 units, reduction 1.338 km; D beats NG at 41, median share_D - share_NG +0.084; D beats rung 0, 1, 2, 3 at 43, 44, 42, 36
+CLASS year hmF2 quiet seed 0: 47 stations; rung 0 median 30.066 km; D share +0.121 [+0.107, +0.147] over 24 units, reduction 2.071 km; NG share +0.080 [+0.061, +0.099] over 24 units, reduction 1.277 km; D beats NG at 42, median share_D - share_NG +0.059; D beats rung 0, 1, 2, 3 at 45, 46, 42, 36
+CLASS year hmF2 quiet seed 1: 47 stations; rung 0 median 30.066 km; D share +0.133 [+0.116, +0.151] over 24 units, reduction 2.396 km; NG share +0.084 [+0.067, +0.100] over 24 units, reduction 1.381 km; D beats NG at 42, median share_D - share_NG +0.058; D beats rung 0, 1, 2, 3 at 45, 45, 43, 33
+CLASS year hmF2 quiet seed 2: 47 stations; rung 0 median 30.066 km; D share +0.132 [+0.112, +0.150] over 24 units, reduction 2.278 km; NG share +0.084 [+0.072, +0.098] over 24 units, reduction 1.280 km; D beats NG at 46, median share_D - share_NG +0.042; D beats rung 0, 1, 2, 3 at 46, 46, 44, 34
+CLASS year hmF2 Dst seed 0: 0 stations; rung 0 median nan km; D share +nan, reduction nan km; NG share +nan, reduction nan km; D beats NG at 0, median share_D - share_NG +nan; D beats rung 0, 1, 2, 3 at 0, 0, 0, 0
+CLASS year hmF2 Dst seed 1: 0 stations; rung 0 median nan km; D share +nan, reduction nan km; NG share +nan, reduction nan km; D beats NG at 0, median share_D - share_NG +nan; D beats rung 0, 1, 2, 3 at 0, 0, 0, 0
+CLASS year hmF2 Dst seed 2: 0 stations; rung 0 median nan km; D share +nan, reduction nan km; NG share +nan, reduction nan km; D beats NG at 0, median share_D - share_NG +nan; D beats rung 0, 1, 2, 3 at 0, 0, 0, 0
+CLASS storm foF2 Dst seed 0: 47 stations; rung 0 median 1.499 MHz; D share +0.337 [+0.250, +0.419] over 8 units, reduction 0.254 MHz; NG share +0.141 [-0.077, +0.287] over 8 units, reduction 0.107 MHz; D beats NG at 39, median share_D - share_NG +0.226; D beats rung 0, 1, 2, 3 at 46, 46, 46, 44
+CLASS storm foF2 Dst seed 1: 47 stations; rung 0 median 1.499 MHz; D share +0.315 [+0.212, +0.424] over 8 units, reduction 0.269 MHz; NG share +0.083 [-0.124, +0.241] over 8 units, reduction 0.068 MHz; D beats NG at 41, median share_D - share_NG +0.275; D beats rung 0, 1, 2, 3 at 45, 45, 44, 43
+CLASS storm foF2 Dst seed 2: 47 stations; rung 0 median 1.499 MHz; D share +0.348 [+0.193, +0.439] over 8 units, reduction 0.263 MHz; NG share +0.124 [-0.062, +0.257] over 8 units, reduction 0.099 MHz; D beats NG at 40, median share_D - share_NG +0.224; D beats rung 0, 1, 2, 3 at 46, 45, 46, 44
+CLASS storm hmF2 Dst seed 0: 37 stations; rung 0 median 40.195 km; D share +0.286 [+0.224, +0.361] over 8 units, reduction 6.538 km; NG share +0.149 [+0.075, +0.205] over 8 units, reduction 2.947 km; D beats NG at 35, median share_D - share_NG +0.138; D beats rung 0, 1, 2, 3 at 35, 35, 33, 32
+CLASS storm hmF2 Dst seed 1: 37 stations; rung 0 median 40.195 km; D share +0.318 [+0.219, +0.391] over 8 units, reduction 6.592 km; NG share +0.139 [+0.069, +0.220] over 8 units, reduction 2.923 km; D beats NG at 35, median share_D - share_NG +0.154; D beats rung 0, 1, 2, 3 at 36, 36, 33, 32
+CLASS storm hmF2 Dst seed 2: 37 stations; rung 0 median 40.195 km; D share +0.301 [+0.213, +0.369] over 8 units, reduction 6.430 km; NG share +0.131 [+0.060, +0.210] over 8 units, reduction 2.889 km; D beats NG at 36, median share_D - share_NG +0.139; D beats rung 0, 1, 2, 3 at 36, 36, 34, 33
+HYPOTHESIS H1 foF2 arm D: share in G1 windows exceeds share in quiet hours at [25, 19, 22] of 48 stations (need 31, or 17 or fewer for quiet) -> no significant difference
+SECONDARY H1 foF2 arm NG: share in G1 windows exceeds share in quiet hours at [21, 18, 16] of 48 stations (need 31, or 17 or fewer for quiet) -> no significant difference
+SECONDARY H1 hmF2 arm D: share in G1 windows exceeds share in quiet hours at [32, 28, 30] of 44 stations (need 28, or 16 or fewer for quiet) -> larger in storms
+SECONDARY H1 hmF2 arm NG: share in G1 windows exceeds share in quiet hours at [26, 27, 24] of 44 stations (need 28, or 16 or fewer for quiet) -> no significant difference
+RULE H2 foF2 seed 0: D median 1.179 vs rung 0 1.499, beats rung 0 at 46 of 47 (need 30) -> pass; vs rung 2 median 1.480, beats it at 46; beats rung 1 at 46, rung 3 at 44
+RULE H2 foF2 seed 1: D median 1.176 vs rung 0 1.499, beats rung 0 at 45 of 47 (need 30) -> pass; vs rung 2 median 1.480, beats it at 44; beats rung 1 at 45, rung 3 at 43
+RULE H2 foF2 seed 2: D median 1.169 vs rung 0 1.499, beats rung 0 at 46 of 47 (need 30) -> pass; vs rung 2 median 1.480, beats it at 46; beats rung 1 at 45, rung 3 at 44
+HYPOTHESIS H2 foF2: 3 of 3 seeds pass -> holds; E005's rule against rung 2 passes in 3 of 3
+RULE H2 hmF2 seed 0: D median 32.601 vs rung 0 40.195, beats rung 0 at 35 of 37 (need 24) -> pass; vs rung 2 median 39.825, beats it at 33; beats rung 1 at 35, rung 3 at 32
+RULE H2 hmF2 seed 1: D median 31.453 vs rung 0 40.195, beats rung 0 at 36 of 37 (need 24) -> pass; vs rung 2 median 39.825, beats it at 33; beats rung 1 at 36, rung 3 at 32
+RULE H2 hmF2 seed 2: D median 31.664 vs rung 0 40.195, beats rung 0 at 36 of 37 (need 24) -> pass; vs rung 2 median 39.825, beats it at 34; beats rung 1 at 36, rung 3 at 33
+SECONDARY H2 hmF2: 3 of 3 seeds pass -> holds; E005's rule against rung 2 passes in 3 of 3
+wrote data/e008/per_station.csv and summary.json; total 8.0 min

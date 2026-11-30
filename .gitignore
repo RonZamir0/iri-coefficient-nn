@@ -47,3 +47,10 @@ env/
 .idea/
 *.swp
 *~
+
+# --- Experiment outputs ----------------------------------------------------
+# Small and kept in git (brain_info.md): data/eNNN/ summaries, per-station
+# tables, logs, curves and models, a few MB per record. Raw data above stays
+# out. These lines come last so they override *.pt and /data/*.
+!/data/e[0-9][0-9][0-9]*/
+!/data/e[0-9][0-9][0-9]*/*.pt

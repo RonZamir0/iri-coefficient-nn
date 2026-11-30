@@ -96,6 +96,11 @@ size several-fold, so hold everything else fixed while sweeping it.
 pred = pyiri + einsum('tk,ktl->tl', net(drivers), F_SH)
 ```
 
+`notes/pipeline.png` draws this for one hour at one station, as trained from
+E008 on (61 inputs, MLP 61 -> 64 -> 64 -> 162, lmax 8). It marks which steps
+are learned, which are PyIRI's own code and which are fixed code written
+here. `scripts/pipeline_diagram.py` redraws it.
+
 Sequence models need dilated convolutions. Receptive field is
 `1 + 2 * sum(dilations)`, so dilations 1,2,4,8,16 reach 63 hours, matched to the
 storm timescale. Without dilation, five layers of kernel 3 reach only 11 hours.
@@ -185,12 +190,13 @@ global fixed effect plus per-station random effect. The offsets absorb
 instrument quirks so the global correction is not contorting to fit every
 calibrations.
 
-Storm metrics, since storms are a few percent of the record and pooled RMSE
-averages them away:
+Storm metrics, since storms are a minority of the record and pooled RMSE
+averages them away. A storm is a Kp G1 event or larger (D14), about a sixth
+of all hours:
 
 1. Error against Kp bin, two curves. PyIRI's should climb since it has no
    mechanism to respond; ours should stay flatter.
-2. Superposed epoch analysis. Align storms on the Dst minimum and plot error
+2. Superposed epoch analysis. Align storms on the Kp peak and plot error
    against hours from t=0. PyIRI should show a signature it cannot remove.
 3. Storm-time transfer radius, which should be the best case for a global
    correction since storms are planetary-scale.
@@ -205,13 +211,7 @@ unweighted average measures a few well-instrumented mid-latitude sites.
 
 ## Status
 
-Done: forward operator verified to 2.5e-15; truncation confirmed to be a
-contiguous slice; all three data sources working with measured costs; station
-inventory with spread selection and void measurement; prior art surveyed.
-
-Next: the gate, then PyIRI baseline evaluation at stations
-(4.19 s per simulated day, roughly 4.7 h for 11 years, parallel across days),
-then freeze the splits, then the baseline ladder, then E1.
+Status lives in `brain/state.md`, not here.
 
 ## Open questions
 

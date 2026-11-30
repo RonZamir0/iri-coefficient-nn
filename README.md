@@ -53,8 +53,9 @@ PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/dr
 PYTHONPATH=src python3 -m iricoeff.fetch_irtam --start 2015-03-15 --end 2015-03-25 --cadence 60 --out data/irtam
 ```
 
-`data/` is gitignored. Re-running the label fetcher skips station-years already
-written, so it is safe to interrupt.
+Raw data in `data/` is gitignored; each experiment's outputs in `data/eNNN/`
+are committed (`brain/brain_info.md`). Re-running the label fetcher skips
+station-years already written, so it is safe to interrupt.
 
 To skip the downloads on a new machine, restore the snapshot in `snapshot/`:
 labels for the 49 usable stations 2010 to 2020, drivers, the station inventory,
