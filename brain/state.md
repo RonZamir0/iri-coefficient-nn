@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-30 14:24 MST.
+Updated 2026-11-30 17:05 MST.
 
 ## Baseline
 
@@ -34,6 +34,48 @@ On the G1 storm split (D13), E009's network has median 0.945 MHz and
 28.70 km against PyIRI's 1.190 and 33.95 on the 58 held-out G1 storms.
 
 ## Last result
+
+E014, run 2026-11-30: transfer to high latitudes once nearby high-latitude
+stations train, on D16's `splits/v2.json` (59 stations). The hypothesis
+holds in every seed. Held out, Gakona's foF2 share rises from about -0.34
+to +0.15 (Eielson at 273 km now trains) and Tromso's from about -0.38 to
++0.21 (Kiruna at 197 km); both now beat PyIRI and sit inside E012's
+mid-latitude interval. Added stations with a neighbour within 300 km
+(Eielson, Murmansk, Sodankyla) transfer at 0.28 to 0.32. The polar cap
+stays poor: Thule 0.09, Jang Bogo -0.29. Mid latitudes are unharmed
+(median delta +0.002). The control, Jang Bogo, also moved (foF2 +0.33,
+hmF2 -0.52), so part of the gain may be a general high-latitude change
+rather than proximity. V1 reproduced E010 to 2e-14. So E012's shortfall
+is mostly coverage. See `experiments/E014_highlat_transfer.md` and its
+figure.
+
+E013, run 2026-11-30: which geomagnetic index carries the storm skill, on
+the 58 held-out G1 storms, by the user's request. Symmetric rule, the
+user's choice. Result mixed: any one index alone keeps most of what the
+three add together on foF2 (Kp 0.76, Dst 0.77, AE 0.83), yet each is
+needed, since dropping any one costs about a tenth of the skill at 31 to
+44 of 49 stations in every seed. By phase (reported): Kp or AE alone carry
+the first day after the peak, where Dst is not needed, and Dst matters most
+in recovery. On hmF2 AE matters most. Validation loss is lowest without
+Dst, which disagrees with test. So D12's inputs stand; a Kp and Dst
+network without AE keeps about 0.89 of the foF2 storm skill and 0.74 of
+hmF2's. Arms D and NG reproduced E009 exactly. See
+`experiments/E013_index_ablation.md` and its figure.
+
+E012, run 2026-11-30: latitude regime against distance in E010's
+transfer, by the user's request. Exploratory; it reads `data/e010` and
+trains nothing. Both hypotheses hold. H1: within the 42 mid-latitude
+stations the held-out foF2 share falls with distance, Spearman -0.395,
+p 0.0096, and in each seed. H2, weak: all 3 high-latitude stations
+(Gakona, Tromso, Jang Bogo) fall below the mid-latitude line's 95%
+prediction interval, in every seed, 0.57 below the line by a bootstrap fit.
+The network trained on all 49 does not fall below there, so the shortfall
+is about transfer, not stations it cannot correct. The low band is
+consistent with distance; only Hainan falls below. Eastern Australia and
+New Zealand gain little held out (median 0.08 against 0.31) partly because
+PyIRI is already better there. So E010's 2,000 km reach is a mid-latitude
+result, and at a new high-latitude site the network is worse than PyIRI.
+See `experiments/E012_latitude_regime.md` and its figure.
 
 E011, run 2026-11-30: driver history during storms, by the user's request.
 Inconclusive. On the 58 held-out G1 storms, the 3-day network beats D12's
@@ -154,40 +196,86 @@ instruments kept together (D10 addendum). A second storm split,
 
 ## Next action
 
-E011 is done and not yet committed. The user said to pause after it.
-Their order for what follows, 2026-11-30:
+Not committed: E012 (latitude regime), E013 (index ablation), D16 with
+`splits/v2.json`, `scripts/place_from_sao.py`, `scripts/make_splits_v2.py`,
+`snapshot/data-v2.tar.gz`, E014's record and script, and the notes on the
+rate-limit trap. E014's outputs in `data/e014` are also uncommitted.
 
-1. Which geomagnetic index carries the storm skill: a driver ablation on
-   the G1 storm split (Kp against Dst against AE), with D12's window. Not
-   drafted. E008 and E009 found that dropping all three together removes
-   most of the storm share; this asks which one.
-2. A final model for use: trained on all stations, seeds averaged or
-   chosen by validation, D12's window (E011 found no reason to lengthen
-   it), with E010's held-out numbers as its expected error at a new site.
-   It needs its own decision.
+The user's plan for the final model, recorded 2026-11-30. Each step needs
+its own go-ahead and, where marked, a decision in `decisions.md`.
+
+1. Lock a final test set first, before any new data is fetched or looked
+   at (decision, like D10). 2014 and 2019 are used up: every record read
+   them, and D12 was chosen after E007's test numbers. Candidates: cycle
+   25's maximum, for example 2023 and 2024, at all stations, plus some
+   newly placed stations kept out of all training. Scored once per final
+   version, never used for a choice.
+2. Build the final dataset in one clean fetch (decision, new snapshot):
+   - Fix the fetcher so an HTTP 429 is retried, not saved as a missing
+     day, and check every station-year against NOAA's day listings.
+   - Refetch the 17% of days missing from `data/labels` (Known data
+     traps).
+   - Extend the years to 2000 to 2024, which adds cycle 23's and cycle
+     25's maxima and the 2003 and May 2024 storms. The mirror holds 39 to
+     86 stations a year from 2000 to 2021, 46 to 61 in 2022 to 2024. Needs
+     the drivers extended past 2021, the loaders' 2010 to 2020 range
+     widened, and a check that OMNI2 has AE for those years; if not, E013's
+     Kp and Dst fallback.
+   - Add stations: v2's 10 high-latitude ones, unplaced ones placed from
+     SAO headers (16 have 9 or more years), and placed ones with fewer than
+     9 years admitted by data volume as in D16. Co-located codes fold
+     together by D10's 20 km rule.
+   - Re-baseline: rerun E004 on the new data and pin the new check numbers.
+     Earlier records stay valid as run on data-v1; new records name their
+     data version.
+3. Settle the model (decision):
+   - Inputs: Kp, Dst and AE (E013), F10.7, the trailing 81-day mean and
+     day of year. Without AE it keeps about 0.89 of the foF2 storm skill.
+   - History: D12's 1-day window (E007, E011).
+   - Architecture: the MLP, unless the CNN and storm-stage experiment
+     beats it. That is E3's untried rungs, hand-built stage features and a
+     dilated 1-D CNN over 72 h, on the G1 split, by phase, with 5 seeds.
+     Proposed, not yet ordered; it would run before the final model.
+   - Seeds averaged, or chosen by validation loss.
+   - High latitudes: E014 found nearby high-latitude stations fix the
+     held-out loss in the auroral zone. A PyIRI fallback, if any, is for
+     the polar cap and for high-latitude sites far from any training
+     station, not all of QD 60 degrees and above.
+   - Truncation stays lmax 8 unless the sweep (open question 6) runs.
+4. Re-check the close results on the new data: E011 (inconclusive) and
+   E013 (Dst needed at exactly 31 of 49 in one seed).
+5. Score the final model once on the locked test set: median per-station
+   RMSE and share of PyIRI's MSE removed, foF2 and hmF2, with bias;
+   against PyIRI, the best offset rung and IRTAM where it did not
+   assimilate the station; by quiet and storm, storm phase, solar
+   activity, latitude band, day and night, seen stations and new sites
+   (leave-station-out). Versions compared by paired station counts and
+   bootstrap intervals over storms, 3 or more seeds. A second score with
+   real-time indices (GFZ nowcast Kp from 2019) gives the operational loss.
+
+Order: 1, then 2, then the CNN experiment and the re-checks if wanted,
+then train the final model, then 5.
 
 Queued, no order set:
 
-- The latitude-regime analysis, drafted as E011 and unnumbered on
-  2026-11-30: `experiments/draft_latitude_regime.md` and
-  `scripts/draft_latitude_regime.py`. Smoke-tested 2026-11-22. Reads
-  `data/e010` only, in seconds. It takes the next free number when run.
 - Why hmF2 does not transfer: its seen gain is mostly station-specific.
 - Why GA762 Gakona loses, seen (E005) and held out (E010).
-- Data task, queued by the user on 2026-11-22, not started: add
-  high-latitude ionosondes, so a held-out high-latitude station can have a
-  high-latitude training station nearby. E010 has 3 above 60 degrees QD
-  (Gakona, Tromso, Jang Bogo), none within 1,800 km of another. Candidates
-  are stations with fewer than 9 years of 2010 to 2020, and the 45 without
-  coordinates (open question 4). Check coverage first; it may need a new
-  data snapshot.
-
-Uncommitted on 2026-11-30: E011's record, script, figure, training curves
-and `data/e011`; the latitude draft's rename; the brain's machine fix; and
-the 24 E005 to E007 models, which the user's `.gitignore` change now admits.
+- More inputs: OMNI2's solar wind speed and IMF Bz lead Dst by about an
+  hour and are near real time; not fetched.
+- COSMIC radio occultation as a second label source, from 2006, global and
+  over oceans. A different instrument, so it needs a decision on mixing
+  label sources.
 
 ## Known data traps
 
+- `data/labels` is missing about 17% of the days NOAA lists: 21,309 of
+  123,995, in 117 of 479 station-years at 40 stations, measured 2026-11-30.
+  The fetch dropped days NOAA throttled with HTTP 429 and then skipped
+  those years as cached; 20 of 20 sampled missing days exist on NOAA. All
+  records E001 to E014 used the labels as they stand, so they agree with
+  each other, but on about 83% of the available days. Refetching would
+  change the numbers every check is pinned to (E002's n, E004's medians),
+  so it needs a decision. Details in trap 5 of `notes/data_sources.md`.
 - The stored `f107_81` in `data/drivers.parquet` uses `min_periods=81`, so each
   missing F10.7 day blanks 81 days: 5,832 hours in 2010 to 2020. It is also
   centered, which D11 rules out as an input. Compute the trailing mean from

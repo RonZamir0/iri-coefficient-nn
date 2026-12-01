@@ -44,7 +44,17 @@ stations. D14 then made a G1 event or larger the project's definition of a
 storm from E010 on. E010 (D15) trained one network per station fold and
 scored each station from the network that never saw it: it beats PyIRI on
 foF2 at 43 or 44 of 49 stations and keeps 0.86 of the seen network's gain,
-falling with distance; hmF2 transfers poorly. E011 swept the driver window
+falling with distance; hmF2 transfers poorly. E012 (exploratory) found
+that within mid latitudes the held-out gain falls with distance, and that
+the 3 high-latitude stations fall below that trend when held out but not
+when seen, so the 2,000 km reach is a mid-latitude result. E013 found
+the storm skill mostly shared between Kp, Dst and AE: any one alone keeps
+most of it, but each is needed, so D12's inputs stand. D16 added 10
+high-latitude stations (`splits/v2.json`); E014 found that with a
+high-latitude neighbour within 300 km, held-out Gakona and Tromso now beat
+PyIRI, so the high-latitude loss is mostly coverage. `data/labels` misses
+about 17% of NOAA's days to a rate-limited fetch (`notes/data_sources.md`,
+trap 5). E011 swept the driver window
 on the G1 storm split: 3 days does not reliably beat 1 day during storms,
 even in recovery, so D12's window stands. Every trained network writes
 loss curves to `brain/experiments/training/`.

@@ -33,6 +33,7 @@ src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
 src/iricoeff/splits.py     applies splits/v1.json: hour labels, storms, sites
 splits/v1.json             frozen station, year and storm splits (D10), committed
 splits/g1_v1.json          a second storm split, Kp G1 events as storms (D13)
+splits/v2.json             v1 plus 10 high-latitude stations in the folds (D16)
 tests/                     operator, GAMBIT parser and split-rule tests
 snapshot/                  data/ as of E004, a split archive; see README.md
 scripts/                   experiment entry points, one per record, plus
@@ -48,10 +49,12 @@ brain/experiments/training/  train, validation and test loss by epoch for
 
 `data/` holds labels for all 49 usable stations, 2010 to 2020 (479
 station-years, 255 MB), drivers for 2009 to 2021, GAMBIT lists for 2015 and
-the station inventory, all gitignored. It also holds each record's outputs
+the station inventory, all gitignored. `data/labels_highlat` holds the
+10 high-latitude stations of v2 and `data/sao_coords.json` the positions
+read from SAO headers; `snapshot/data-v2.tar.gz` restores both. It also holds each record's outputs
 in `data/eNNN/`, which git tracks (see below). Commit 6ab5a33 added the E001
-to E007 outputs without their models. Those 24 models, 2.2 MB, are on the
-Python 3.11 machine that ran them, untracked as of 2026-11-30.
+to E007 outputs without their models. Those 24 models, 2.2 MB, were added in
+fc6c0ee on 2026-11-30.
 `data/e005_rerun` is E005 repeated on 2026-11-18 with per-epoch train and
 test loss; its results match `data/e005`, which stays as originally checked.
 To get the raw data on a new machine, restore it from the archive in
@@ -98,7 +101,14 @@ PYTHONPATH=src python3 scripts/e010_station_transfer.py  # E010, about 7 min; --
 PYTHONPATH=src python3 scripts/e010_figure.py       # E010 figure and station map; map needs cartopy
 PYTHONPATH=src python3 scripts/e011_storm_window.py  # E011, about 30 min; --smoke reads val only
 PYTHONPATH=src python3 scripts/e011_figure.py       # E011 figure into brain/experiments/
-PYTHONPATH=src python3 scripts/draft_latitude_regime.py --out data/eNNN  # unnumbered draft, seconds, reads data/e010
+PYTHONPATH=src python3 scripts/e012_latitude_regime.py --out data/e012  # E012, seconds, reads data/e010
+PYTHONPATH=src python3 scripts/e012_figure.py       # E012 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/e013_index_ablation.py --tag E013 --out data/e013  # E013, about 20 min; --smoke reads val only
+PYTHONPATH=src python3 scripts/e013_figure.py       # E013 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/place_from_sao.py --labels data/labels_highlat --out data/sao_coords.json SO166:2014:200 MM168:2013:200 LO168:2015:200  # done; fills coordinates
+PYTHONPATH=src python3 scripts/make_splits_v2.py    # rewrites splits/v2.json (D16); do not rerun
+PYTHONPATH=src python3 scripts/e014_highlat_transfer.py --out data/e014  # E014, about 23 min; --smoke reads 2017 only
+PYTHONPATH=src python3 scripts/e014_figure.py       # E014 figure into brain/experiments/
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files

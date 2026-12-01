@@ -1,0 +1,475 @@
+loading labels, PyIRI and the basis
+  loaded 2010
+  loaded 2011
+  loaded 2012
+  loaded 2013
+  loaded 2014
+  loaded 2015
+  loaded 2016
+  loaded 2017
+  loaded 2018
+  loaded 2019
+  loaded 2020
+stations 49, hours 96432, load 86 s
+check 2015 rung 0 foF2: n 271942, rmse 1.344 against E002 n 271942, rmse 1.344 -> match
+check 2015 rung 0 hmF2: n 192290, rmse 32.299 against E002 n 192290, rmse 32.299 -> match
+check E004 year rung 0 foF2: median 1.094 against 1.094 -> match
+check E004 year rung 2 foF2: median 1.060 against 1.060 -> match
+check E004 year rung 0 hmF2: median 30.559 against 30.559 -> match
+check E004 year rung 2 hmF2: median 30.090 against 30.090 -> match
+check E004 storm rung 0 foF2: median 1.499 against 1.499 -> match
+check E004 storm rung 2 foF2: median 1.480 against 1.480 -> match
+check E004 storm rung 0 hmF2: median 40.195 against 40.195 -> match
+check E004 storm rung 2 hmF2: median 39.824 against 39.824 -> match
+check F_SH mode 0: max |value - 1| 0.00e+00
+check G1 split events: {'events': 175, 'train': 87, 'val': 30, 'test': 58} against {'events': 175, 'train': 87, 'val': 30, 'test': 58}, peaks recomputed from Kp equal -> match
+check G1 split hours: {'train': 76178, 'val': 2865, 'test': 5626, 'gap': 11763} against {'train': 76178, 'val': 2865, 'test': 5626, 'gap': 11763} -> match
+G1 train: 76178 hours, 186 dropped for missing inputs or PyIRI
+G1 val: 2865 hours, 0 dropped for missing inputs or PyIRI
+G1 test: 5626 hours, 0 dropped for missing inputs or PyIRI
+G1 D6 scale, PyIRI residual SD over train cells: foF2 1.161, hmF2 34.160
+check arm D inputs: 61 against 61, groups ['doy', 'dst', 'f107', 'f107_81', 'kp', 'log1p_ae'] -> match
+check untrained arm D: max |correction| on test hours 0.00e+00
+check arm noKp inputs: 53 against 53, groups ['doy', 'dst', 'f107', 'f107_81', 'log1p_ae'] -> match
+check untrained arm noKp: max |correction| on test hours 0.00e+00
+check arm noDst inputs: 37 against 37, groups ['doy', 'f107', 'f107_81', 'kp', 'log1p_ae'] -> match
+check untrained arm noDst: max |correction| on test hours 0.00e+00
+check arm noAE inputs: 37 against 37, groups ['doy', 'dst', 'f107', 'f107_81', 'kp'] -> match
+check untrained arm noAE: max |correction| on test hours 0.00e+00
+check arm Kp inputs: 13 against 13, groups ['doy', 'f107', 'f107_81', 'kp'] -> match
+check untrained arm Kp: max |correction| on test hours 0.00e+00
+check arm Dst inputs: 29 against 29, groups ['doy', 'dst', 'f107', 'f107_81'] -> match
+check untrained arm Dst: max |correction| on test hours 0.00e+00
+check arm AE inputs: 29 against 29, groups ['doy', 'f107', 'f107_81', 'log1p_ae'] -> match
+check untrained arm AE: max |correction| on test hours 0.00e+00
+check arm NG inputs: 5 against 5, groups ['doy', 'f107', 'f107_81'] -> match
+check untrained arm NG: max |correction| on test hours 0.00e+00
+arm D
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6444 val 1.9033 best 1.9033 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4531 val 1.8483 best 1.8380 at 4 (1.2 s)
+  seed 0 epoch 10: train 1.4221 val 1.8270 best 1.8127 at 9 (1.2 s)
+  seed 0 epoch 15: train 1.4076 val 1.8098 best 1.8056 at 14 (1.5 s)
+  seed 0 epoch 20: train 1.3988 val 1.8084 best 1.8056 at 14 (1.7 s)
+  seed 0 epoch 25: train 1.3926 val 1.8140 best 1.8056 at 14 (1.2 s)
+  seed 0 epoch 30: train 1.3873 val 1.8099 best 1.8056 at 14 (1.5 s)
+  seed 0: stopped at epoch 34, best epoch 14, val 1.8056
+arm D
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6462 val 1.9012 best 1.9012 at 1 (1.1 s)
+  seed 1 epoch 5: train 1.4532 val 1.8299 best 1.8280 at 4 (1.2 s)
+  seed 1 epoch 10: train 1.4236 val 1.8048 best 1.8048 at 10 (1.3 s)
+  seed 1 epoch 15: train 1.4088 val 1.8081 best 1.8047 at 13 (1.2 s)
+  seed 1 epoch 20: train 1.3999 val 1.8109 best 1.8047 at 13 (1.4 s)
+  seed 1 epoch 25: train 1.3939 val 1.8043 best 1.8043 at 25 (1.2 s)
+  seed 1 epoch 30: train 1.3889 val 1.8092 best 1.8043 at 25 (1.2 s)
+  seed 1 epoch 35: train 1.3850 val 1.8214 best 1.8043 at 25 (1.1 s)
+  seed 1 epoch 40: train 1.3818 val 1.8232 best 1.8043 at 25 (1.2 s)
+  seed 1 epoch 45: train 1.3792 val 1.8236 best 1.8043 at 25 (1.3 s)
+  seed 1: stopped at epoch 45, best epoch 25, val 1.8043
+arm D
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6479 val 1.9060 best 1.9060 at 1 (1.1 s)
+  seed 2 epoch 5: train 1.4521 val 1.8175 best 1.8175 at 5 (1.5 s)
+  seed 2 epoch 10: train 1.4233 val 1.8273 best 1.8070 at 8 (1.1 s)
+  seed 2 epoch 15: train 1.4098 val 1.8079 best 1.8021 at 13 (1.1 s)
+  seed 2 epoch 20: train 1.4007 val 1.8150 best 1.8021 at 13 (1.1 s)
+  seed 2 epoch 25: train 1.3945 val 1.8344 best 1.8021 at 13 (1.4 s)
+  seed 2 epoch 30: train 1.3895 val 1.8084 best 1.8021 at 13 (1.1 s)
+  seed 2: stopped at epoch 33, best epoch 13, val 1.8021
+wrote brain/experiments/training/E013_D.png
+arm noKp
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6514 val 1.9063 best 1.9063 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4776 val 1.8408 best 1.8408 at 5 (1.3 s)
+  seed 0 epoch 10: train 1.4504 val 1.8321 best 1.8178 at 9 (1.3 s)
+  seed 0 epoch 15: train 1.4370 val 1.8107 best 1.8093 at 14 (1.2 s)
+  seed 0 epoch 20: train 1.4288 val 1.8052 best 1.8052 at 20 (1.5 s)
+  seed 0 epoch 25: train 1.4231 val 1.8200 best 1.8052 at 20 (1.4 s)
+  seed 0 epoch 30: train 1.4180 val 1.8124 best 1.8052 at 20 (1.7 s)
+  seed 0 epoch 35: train 1.4144 val 1.8446 best 1.8052 at 20 (1.2 s)
+  seed 0 epoch 40: train 1.4119 val 1.8204 best 1.8052 at 20 (1.1 s)
+  seed 0: stopped at epoch 40, best epoch 20, val 1.8052
+arm noKp
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6444 val 1.9045 best 1.9045 at 1 (1.6 s)
+  seed 1 epoch 5: train 1.4753 val 1.8259 best 1.8259 at 5 (1.3 s)
+  seed 1 epoch 10: train 1.4487 val 1.8116 best 1.8116 at 10 (1.2 s)
+  seed 1 epoch 15: train 1.4354 val 1.8069 best 1.8069 at 15 (1.3 s)
+  seed 1 epoch 20: train 1.4274 val 1.8113 best 1.8069 at 15 (1.1 s)
+  seed 1 epoch 25: train 1.4222 val 1.8090 best 1.8069 at 15 (1.1 s)
+  seed 1 epoch 30: train 1.4178 val 1.8092 best 1.8069 at 15 (1.2 s)
+  seed 1 epoch 35: train 1.4143 val 1.8248 best 1.8069 at 15 (1.3 s)
+  seed 1: stopped at epoch 35, best epoch 15, val 1.8069
+arm noKp
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6513 val 1.9132 best 1.9132 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4743 val 1.8283 best 1.8283 at 5 (1.2 s)
+  seed 2 epoch 10: train 1.4475 val 1.8291 best 1.8127 at 8 (1.2 s)
+  seed 2 epoch 15: train 1.4350 val 1.8127 best 1.8101 at 13 (1.1 s)
+  seed 2 epoch 20: train 1.4271 val 1.8192 best 1.8101 at 13 (1.1 s)
+  seed 2 epoch 25: train 1.4220 val 1.8259 best 1.8066 at 21 (1.1 s)
+  seed 2 epoch 30: train 1.4178 val 1.8086 best 1.8066 at 21 (1.1 s)
+  seed 2 epoch 35: train 1.4146 val 1.8253 best 1.8066 at 21 (1.2 s)
+  seed 2 epoch 40: train 1.4115 val 1.8134 best 1.8066 at 21 (1.2 s)
+  seed 2: stopped at epoch 41, best epoch 21, val 1.8066
+wrote brain/experiments/training/E013_noKp.png
+arm noDst
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6405 val 1.9024 best 1.9024 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4627 val 1.8415 best 1.8415 at 5 (1.1 s)
+  seed 0 epoch 10: train 1.4333 val 1.8319 best 1.8161 at 8 (1.1 s)
+  seed 0 epoch 15: train 1.4196 val 1.8248 best 1.8150 at 11 (1.1 s)
+  seed 0 epoch 20: train 1.4115 val 1.8248 best 1.7971 at 19 (1.1 s)
+  seed 0 epoch 25: train 1.4060 val 1.8261 best 1.7971 at 19 (1.1 s)
+  seed 0 epoch 30: train 1.4010 val 1.8158 best 1.7971 at 19 (1.4 s)
+  seed 0 epoch 35: train 1.3972 val 1.8172 best 1.7971 at 19 (1.1 s)
+  seed 0: stopped at epoch 39, best epoch 19, val 1.7971
+arm noDst
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6415 val 1.9074 best 1.9074 at 1 (1.4 s)
+  seed 1 epoch 5: train 1.4637 val 1.8320 best 1.8320 at 5 (1.2 s)
+  seed 1 epoch 10: train 1.4345 val 1.8139 best 1.8139 at 10 (1.4 s)
+  seed 1 epoch 15: train 1.4203 val 1.8065 best 1.8065 at 15 (1.2 s)
+  seed 1 epoch 20: train 1.4120 val 1.8052 best 1.8015 at 16 (1.2 s)
+  seed 1 epoch 25: train 1.4061 val 1.8033 best 1.7925 at 24 (1.2 s)
+  seed 1 epoch 30: train 1.4011 val 1.7957 best 1.7925 at 24 (1.5 s)
+  seed 1 epoch 35: train 1.3973 val 1.8008 best 1.7925 at 24 (1.1 s)
+  seed 1 epoch 40: train 1.3947 val 1.8008 best 1.7871 at 37 (1.1 s)
+  seed 1 epoch 45: train 1.3919 val 1.8246 best 1.7871 at 37 (1.3 s)
+  seed 1 epoch 50: train 1.3899 val 1.8025 best 1.7871 at 37 (1.2 s)
+  seed 1 epoch 55: train 1.3884 val 1.8086 best 1.7871 at 37 (1.2 s)
+  seed 1: stopped at epoch 57, best epoch 37, val 1.7871
+arm noDst
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6365 val 1.9056 best 1.9056 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4622 val 1.8338 best 1.8338 at 5 (1.2 s)
+  seed 2 epoch 10: train 1.4344 val 1.8401 best 1.8101 at 9 (1.2 s)
+  seed 2 epoch 15: train 1.4214 val 1.8242 best 1.8029 at 11 (1.2 s)
+  seed 2 epoch 20: train 1.4129 val 1.8141 best 1.8029 at 11 (1.1 s)
+  seed 2 epoch 25: train 1.4074 val 1.8106 best 1.7907 at 24 (1.2 s)
+  seed 2 epoch 30: train 1.4029 val 1.7989 best 1.7907 at 24 (1.2 s)
+  seed 2 epoch 35: train 1.3994 val 1.7965 best 1.7907 at 24 (1.1 s)
+  seed 2 epoch 40: train 1.3965 val 1.7919 best 1.7907 at 24 (1.1 s)
+  seed 2: stopped at epoch 44, best epoch 24, val 1.7907
+wrote brain/experiments/training/E013_noDst.png
+arm noAE
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6554 val 1.9199 best 1.9199 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4965 val 1.8636 best 1.8636 at 5 (1.1 s)
+  seed 0 epoch 10: train 1.4721 val 1.8654 best 1.8497 at 7 (1.1 s)
+  seed 0 epoch 15: train 1.4600 val 1.8628 best 1.8497 at 7 (1.1 s)
+  seed 0 epoch 20: train 1.4530 val 1.8613 best 1.8497 at 7 (1.1 s)
+  seed 0 epoch 25: train 1.4477 val 1.8764 best 1.8497 at 7 (1.1 s)
+  seed 0: stopped at epoch 27, best epoch 7, val 1.8497
+arm noAE
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6536 val 1.9116 best 1.9116 at 1 (1.2 s)
+  seed 1 epoch 5: train 1.4971 val 1.8676 best 1.8630 at 4 (1.1 s)
+  seed 1 epoch 10: train 1.4731 val 1.8656 best 1.8549 at 6 (1.2 s)
+  seed 1 epoch 15: train 1.4610 val 1.8404 best 1.8404 at 15 (1.2 s)
+  seed 1 epoch 20: train 1.4535 val 1.8430 best 1.8404 at 15 (1.3 s)
+  seed 1 epoch 25: train 1.4484 val 1.8470 best 1.8394 at 24 (1.2 s)
+  seed 1 epoch 30: train 1.4448 val 1.8442 best 1.8394 at 24 (1.1 s)
+  seed 1 epoch 35: train 1.4411 val 1.8613 best 1.8394 at 24 (1.2 s)
+  seed 1 epoch 40: train 1.4389 val 1.8486 best 1.8356 at 37 (1.1 s)
+  seed 1 epoch 45: train 1.4365 val 1.8629 best 1.8356 at 37 (1.1 s)
+  seed 1 epoch 50: train 1.4345 val 1.8556 best 1.8356 at 37 (1.1 s)
+  seed 1 epoch 55: train 1.4327 val 1.8557 best 1.8356 at 37 (1.1 s)
+  seed 1: stopped at epoch 57, best epoch 37, val 1.8356
+arm noAE
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6534 val 1.9173 best 1.9173 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4956 val 1.8693 best 1.8534 at 4 (1.1 s)
+  seed 2 epoch 10: train 1.4719 val 1.8547 best 1.8338 at 9 (1.1 s)
+  seed 2 epoch 15: train 1.4599 val 1.8346 best 1.8338 at 9 (1.1 s)
+  seed 2 epoch 20: train 1.4523 val 1.8450 best 1.8338 at 9 (1.3 s)
+  seed 2 epoch 25: train 1.4470 val 1.8429 best 1.8338 at 9 (1.1 s)
+  seed 2: stopped at epoch 29, best epoch 9, val 1.8338
+wrote brain/experiments/training/E013_noAE.png
+arm Kp
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6385 val 1.9312 best 1.9312 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.5060 val 1.8709 best 1.8626 at 4 (1.1 s)
+  seed 0 epoch 10: train 1.4864 val 1.8568 best 1.8456 at 8 (1.1 s)
+  seed 0 epoch 15: train 1.4765 val 1.8491 best 1.8456 at 8 (1.1 s)
+  seed 0 epoch 20: train 1.4703 val 1.8525 best 1.8456 at 8 (1.2 s)
+  seed 0 epoch 25: train 1.4662 val 1.8509 best 1.8441 at 22 (1.1 s)
+  seed 0 epoch 30: train 1.4621 val 1.8534 best 1.8441 at 22 (1.1 s)
+  seed 0 epoch 35: train 1.4589 val 1.8618 best 1.8441 at 22 (1.1 s)
+  seed 0 epoch 40: train 1.4563 val 1.8573 best 1.8441 at 22 (1.2 s)
+  seed 0: stopped at epoch 42, best epoch 22, val 1.8441
+arm Kp
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6455 val 1.9219 best 1.9219 at 1 (1.2 s)
+  seed 1 epoch 5: train 1.5069 val 1.8679 best 1.8616 at 4 (1.1 s)
+  seed 1 epoch 10: train 1.4871 val 1.8510 best 1.8510 at 10 (1.1 s)
+  seed 1 epoch 15: train 1.4774 val 1.8533 best 1.8510 at 10 (1.2 s)
+  seed 1 epoch 20: train 1.4707 val 1.8699 best 1.8510 at 10 (1.1 s)
+  seed 1 epoch 25: train 1.4660 val 1.8609 best 1.8510 at 10 (1.2 s)
+  seed 1 epoch 30: train 1.4622 val 1.8636 best 1.8510 at 10 (1.1 s)
+  seed 1: stopped at epoch 30, best epoch 10, val 1.8510
+arm Kp
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6430 val 1.9236 best 1.9236 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.5065 val 1.8667 best 1.8610 at 4 (1.2 s)
+  seed 2 epoch 10: train 1.4876 val 1.8662 best 1.8497 at 9 (1.1 s)
+  seed 2 epoch 15: train 1.4784 val 1.8680 best 1.8497 at 9 (1.2 s)
+  seed 2 epoch 20: train 1.4724 val 1.8535 best 1.8472 at 19 (1.2 s)
+  seed 2 epoch 25: train 1.4684 val 1.8483 best 1.8472 at 19 (1.2 s)
+  seed 2 epoch 30: train 1.4645 val 1.8572 best 1.8472 at 19 (1.1 s)
+  seed 2 epoch 35: train 1.4617 val 1.8547 best 1.8472 at 19 (1.1 s)
+  seed 2: stopped at epoch 39, best epoch 19, val 1.8472
+wrote brain/experiments/training/E013_Kp.png
+arm Dst
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6625 val 1.9712 best 1.9712 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.5138 val 1.8903 best 1.8889 at 4 (1.1 s)
+  seed 0 epoch 10: train 1.4890 val 1.8682 best 1.8561 at 9 (1.1 s)
+  seed 0 epoch 15: train 1.4780 val 1.8745 best 1.8561 at 9 (1.1 s)
+  seed 0 epoch 20: train 1.4712 val 1.8658 best 1.8561 at 9 (1.1 s)
+  seed 0 epoch 25: train 1.4664 val 1.9033 best 1.8559 at 22 (1.1 s)
+  seed 0 epoch 30: train 1.4626 val 1.8710 best 1.8559 at 22 (1.1 s)
+  seed 0 epoch 35: train 1.4590 val 1.9064 best 1.8559 at 22 (1.1 s)
+  seed 0 epoch 40: train 1.4566 val 1.8947 best 1.8559 at 22 (1.1 s)
+  seed 0: stopped at epoch 42, best epoch 22, val 1.8559
+arm Dst
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6669 val 1.9578 best 1.9578 at 1 (1.2 s)
+  seed 1 epoch 5: train 1.5130 val 1.8793 best 1.8793 at 5 (1.1 s)
+  seed 1 epoch 10: train 1.4911 val 1.8813 best 1.8792 at 8 (1.1 s)
+  seed 1 epoch 15: train 1.4791 val 1.8777 best 1.8724 at 12 (1.1 s)
+  seed 1 epoch 20: train 1.4720 val 1.8752 best 1.8724 at 12 (1.1 s)
+  seed 1 epoch 25: train 1.4667 val 1.8728 best 1.8724 at 12 (1.2 s)
+  seed 1 epoch 30: train 1.4626 val 1.8797 best 1.8724 at 12 (1.1 s)
+  seed 1: stopped at epoch 32, best epoch 12, val 1.8724
+arm Dst
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6658 val 1.9599 best 1.9599 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.5124 val 1.8830 best 1.8743 at 4 (1.1 s)
+  seed 2 epoch 10: train 1.4887 val 1.8784 best 1.8652 at 9 (1.1 s)
+  seed 2 epoch 15: train 1.4774 val 1.8720 best 1.8600 at 13 (1.1 s)
+  seed 2 epoch 20: train 1.4701 val 1.8740 best 1.8600 at 13 (1.1 s)
+  seed 2 epoch 25: train 1.4650 val 1.8807 best 1.8600 at 13 (1.2 s)
+  seed 2 epoch 30: train 1.4614 val 1.8796 best 1.8600 at 13 (1.2 s)
+  seed 2: stopped at epoch 33, best epoch 13, val 1.8600
+wrote brain/experiments/training/E013_Dst.png
+arm AE
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6416 val 1.9231 best 1.9231 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4877 val 1.8539 best 1.8539 at 5 (1.1 s)
+  seed 0 epoch 10: train 1.4626 val 1.8423 best 1.8334 at 9 (1.2 s)
+  seed 0 epoch 15: train 1.4505 val 1.8323 best 1.8251 at 12 (1.1 s)
+  seed 0 epoch 20: train 1.4434 val 1.8388 best 1.8116 at 19 (1.2 s)
+  seed 0 epoch 25: train 1.4387 val 1.8278 best 1.8116 at 19 (1.2 s)
+  seed 0 epoch 30: train 1.4344 val 1.8289 best 1.8116 at 19 (1.1 s)
+  seed 0 epoch 35: train 1.4308 val 1.8268 best 1.8116 at 19 (1.1 s)
+  seed 0: stopped at epoch 39, best epoch 19, val 1.8116
+arm AE
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6415 val 1.9205 best 1.9205 at 1 (1.1 s)
+  seed 1 epoch 5: train 1.4859 val 1.8444 best 1.8444 at 5 (1.1 s)
+  seed 1 epoch 10: train 1.4627 val 1.8191 best 1.8191 at 10 (1.2 s)
+  seed 1 epoch 15: train 1.4509 val 1.8178 best 1.8178 at 15 (1.1 s)
+  seed 1 epoch 20: train 1.4441 val 1.8202 best 1.8134 at 16 (1.1 s)
+  seed 1 epoch 25: train 1.4396 val 1.8204 best 1.8126 at 21 (1.1 s)
+  seed 1 epoch 30: train 1.4354 val 1.8183 best 1.8126 at 21 (1.3 s)
+  seed 1 epoch 35: train 1.4323 val 1.8254 best 1.8126 at 21 (1.3 s)
+  seed 1 epoch 40: train 1.4296 val 1.8234 best 1.8126 at 21 (1.2 s)
+  seed 1: stopped at epoch 41, best epoch 21, val 1.8126
+arm AE
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6421 val 1.9220 best 1.9220 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4855 val 1.8525 best 1.8525 at 5 (1.7 s)
+  seed 2 epoch 10: train 1.4608 val 1.8312 best 1.8230 at 9 (1.1 s)
+  seed 2 epoch 15: train 1.4491 val 1.8239 best 1.8086 at 13 (1.2 s)
+  seed 2 epoch 20: train 1.4420 val 1.8231 best 1.8086 at 13 (1.1 s)
+  seed 2 epoch 25: train 1.4370 val 1.8153 best 1.8086 at 13 (1.2 s)
+  seed 2 epoch 30: train 1.4335 val 1.8225 best 1.8071 at 26 (1.1 s)
+  seed 2 epoch 35: train 1.4303 val 1.8171 best 1.8071 at 26 (1.1 s)
+  seed 2 epoch 40: train 1.4279 val 1.8216 best 1.8071 at 26 (1.2 s)
+  seed 2 epoch 45: train 1.4254 val 1.8277 best 1.8071 at 26 (1.2 s)
+  seed 2: stopped at epoch 46, best epoch 26, val 1.8071
+wrote brain/experiments/training/E013_AE.png
+arm NG
+  seed 0 epoch 0: train 2.0177 val 2.4995
+  seed 0 epoch 1: train 1.6629 val 2.1447 best 2.1447 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.5691 val 2.1267 best 2.1258 at 2 (1.2 s)
+  seed 0 epoch 10: train 1.5522 val 2.1414 best 2.1246 at 8 (1.3 s)
+  seed 0 epoch 15: train 1.5435 val 2.1235 best 2.1232 at 14 (1.1 s)
+  seed 0 epoch 20: train 1.5385 val 2.1257 best 2.1210 at 16 (1.1 s)
+  seed 0 epoch 25: train 1.5350 val 2.1369 best 2.1210 at 16 (1.2 s)
+  seed 0 epoch 30: train 1.5311 val 2.1362 best 2.1210 at 16 (1.1 s)
+  seed 0 epoch 35: train 1.5280 val 2.1456 best 2.1210 at 16 (1.2 s)
+  seed 0: stopped at epoch 36, best epoch 16, val 2.1210
+arm NG
+  seed 1 epoch 0: train 2.0177 val 2.4995
+  seed 1 epoch 1: train 1.6625 val 2.1352 best 2.1352 at 1 (1.2 s)
+  seed 1 epoch 5: train 1.5651 val 2.1285 best 2.1285 at 5 (1.1 s)
+  seed 1 epoch 10: train 1.5494 val 2.1115 best 2.1115 at 10 (1.1 s)
+  seed 1 epoch 15: train 1.5418 val 2.1311 best 2.1115 at 10 (1.2 s)
+  seed 1 epoch 20: train 1.5364 val 2.1432 best 2.1115 at 10 (1.2 s)
+  seed 1 epoch 25: train 1.5323 val 2.1238 best 2.1115 at 10 (1.1 s)
+  seed 1 epoch 30: train 1.5286 val 2.1236 best 2.1115 at 10 (1.1 s)
+  seed 1: stopped at epoch 30, best epoch 10, val 2.1115
+arm NG
+  seed 2 epoch 0: train 2.0177 val 2.4995
+  seed 2 epoch 1: train 1.6630 val 2.1385 best 2.1385 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.5666 val 2.1240 best 2.1192 at 2 (1.1 s)
+  seed 2 epoch 10: train 1.5505 val 2.1470 best 2.1173 at 7 (1.1 s)
+  seed 2 epoch 15: train 1.5409 val 2.1349 best 2.1173 at 7 (1.1 s)
+  seed 2 epoch 20: train 1.5345 val 2.1361 best 2.1173 at 7 (1.1 s)
+  seed 2 epoch 25: train 1.5309 val 2.1286 best 2.1173 at 7 (1.1 s)
+  seed 2: stopped at epoch 27, best epoch 7, val 2.1173
+wrote brain/experiments/training/E013_NG.png
+VAL arm D: best validation loss by seed 1.8056, 1.8043, 1.8021; best epoch 14, 25, 13
+VAL arm noKp: best validation loss by seed 1.8052, 1.8069, 1.8066; best epoch 20, 15, 21
+VAL arm noDst: best validation loss by seed 1.7971, 1.7871, 1.7907; best epoch 19, 37, 24
+VAL arm noAE: best validation loss by seed 1.8497, 1.8356, 1.8338; best epoch 7, 37, 9
+VAL arm Kp: best validation loss by seed 1.8441, 1.8510, 1.8472; best epoch 22, 10, 19
+VAL arm Dst: best validation loss by seed 1.8559, 1.8724, 1.8600; best epoch 22, 12, 13
+VAL arm AE: best validation loss by seed 1.8116, 1.8126, 1.8071; best epoch 19, 21, 26
+VAL arm NG: best validation loss by seed 2.1210, 2.1115, 2.1173; best epoch 16, 10, 7
+readout on test storms
+readout hours by phase: all 5626, before 1392, day1 1392, recovery 2842; rows without a containing peak 0
+seed 0 foF2 all: 49 stations scored
+       0: median 1.190 MHz, mean 1.328, median share of rung-0 MSE removed +0.000, beats 1 at 10, beats 2 at 16, beats 3 at 9, beats D at 0, beats noKp at 1, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 0
+       1: median 1.184 MHz, mean 1.305, median share of rung-0 MSE removed +0.039, beats 0 at 39, beats 2 at 25, beats 3 at 14, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 0
+       2: median 1.141 MHz, mean 1.295, median share of rung-0 MSE removed +0.022, beats 0 at 33, beats 1 at 24, beats 3 at 9, beats D at 0, beats noKp at 1, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 2
+       3: median 1.138 MHz, mean 1.269, median share of rung-0 MSE removed +0.070, beats 0 at 40, beats 1 at 35, beats 2 at 40, beats D at 0, beats noKp at 1, beats noDst at 0, beats noAE at 4, beats Kp at 1, beats Dst at 2, beats AE at 0, beats NG at 8
+       D: median 0.956 MHz, mean 1.116, median share of rung-0 MSE removed +0.310, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats noKp at 37, beats noDst at 31, beats noAE at 35, beats Kp at 33, beats Dst at 38, beats AE at 33, beats NG at 49
+    noKp: median 0.972 MHz, mean 1.129, median share of rung-0 MSE removed +0.314, beats 0 at 48, beats 1 at 49, beats 2 at 48, beats 3 at 48, beats D at 12, beats noDst at 17, beats noAE at 26, beats Kp at 21, beats Dst at 27, beats AE at 21, beats NG at 47
+   noDst: median 0.963 MHz, mean 1.123, median share of rung-0 MSE removed +0.322, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats D at 18, beats noKp at 32, beats noAE at 31, beats Kp at 28, beats Dst at 30, beats AE at 30, beats NG at 46
+    noAE: median 0.979 MHz, mean 1.133, median share of rung-0 MSE removed +0.312, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 45, beats D at 14, beats noKp at 23, beats noDst at 18, beats Kp at 19, beats Dst at 20, beats AE at 14, beats NG at 42
+      Kp: median 0.978 MHz, mean 1.126, median share of rung-0 MSE removed +0.296, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 48, beats D at 16, beats noKp at 28, beats noDst at 21, beats noAE at 30, beats Dst at 27, beats AE at 25, beats NG at 49
+     Dst: median 0.967 MHz, mean 1.129, median share of rung-0 MSE removed +0.299, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 47, beats D at 11, beats noKp at 22, beats noDst at 19, beats noAE at 29, beats Kp at 22, beats AE at 25, beats NG at 47
+      AE: median 0.967 MHz, mean 1.125, median share of rung-0 MSE removed +0.288, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats D at 16, beats noKp at 28, beats noDst at 19, beats noAE at 35, beats Kp at 24, beats Dst at 24, beats NG at 48
+      NG: median 1.056 MHz, mean 1.207, median share of rung-0 MSE removed +0.179, beats 0 at 49, beats 1 at 49, beats 2 at 47, beats 3 at 41, beats D at 0, beats noKp at 2, beats noDst at 3, beats noAE at 7, beats Kp at 0, beats Dst at 2, beats AE at 1
+seed 1 foF2 all: 49 stations scored
+       0: median 1.190 MHz, mean 1.328, median share of rung-0 MSE removed +0.000, beats 1 at 10, beats 2 at 16, beats 3 at 9, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 1, beats AE at 0, beats NG at 1
+       1: median 1.184 MHz, mean 1.305, median share of rung-0 MSE removed +0.039, beats 0 at 39, beats 2 at 25, beats 3 at 14, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 1, beats AE at 0, beats NG at 1
+       2: median 1.141 MHz, mean 1.295, median share of rung-0 MSE removed +0.022, beats 0 at 33, beats 1 at 24, beats 3 at 9, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 1, beats Kp at 1, beats Dst at 1, beats AE at 0, beats NG at 3
+       3: median 1.138 MHz, mean 1.269, median share of rung-0 MSE removed +0.070, beats 0 at 40, beats 1 at 35, beats 2 at 40, beats D at 0, beats noKp at 1, beats noDst at 0, beats noAE at 1, beats Kp at 2, beats Dst at 2, beats AE at 3, beats NG at 9
+       D: median 0.945 MHz, mean 1.100, median share of rung-0 MSE removed +0.334, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats noKp at 39, beats noDst at 35, beats noAE at 38, beats Kp at 47, beats Dst at 47, beats AE at 45, beats NG at 48
+    noKp: median 0.949 MHz, mean 1.117, median share of rung-0 MSE removed +0.322, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 48, beats D at 10, beats noDst at 18, beats noAE at 31, beats Kp at 39, beats Dst at 41, beats AE at 34, beats NG at 49
+   noDst: median 0.960 MHz, mean 1.106, median share of rung-0 MSE removed +0.317, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats D at 14, beats noKp at 31, beats noAE at 32, beats Kp at 44, beats Dst at 40, beats AE at 44, beats NG at 48
+    noAE: median 0.979 MHz, mean 1.121, median share of rung-0 MSE removed +0.299, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 48, beats D at 11, beats noKp at 18, beats noDst at 17, beats Kp at 38, beats Dst at 34, beats AE at 35, beats NG at 46
+      Kp: median 0.982 MHz, mean 1.138, median share of rung-0 MSE removed +0.286, beats 0 at 49, beats 1 at 49, beats 2 at 48, beats 3 at 47, beats D at 2, beats noKp at 10, beats noDst at 5, beats noAE at 11, beats Dst at 24, beats AE at 26, beats NG at 46
+     Dst: median 0.997 MHz, mean 1.140, median share of rung-0 MSE removed +0.291, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 47, beats D at 2, beats noKp at 8, beats noDst at 9, beats noAE at 15, beats Kp at 25, beats AE at 21, beats NG at 44
+      AE: median 0.982 MHz, mean 1.136, median share of rung-0 MSE removed +0.293, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 46, beats D at 4, beats noKp at 15, beats noDst at 5, beats noAE at 14, beats Kp at 23, beats Dst at 28, beats NG at 45
+      NG: median 1.065 MHz, mean 1.204, median share of rung-0 MSE removed +0.185, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 40, beats D at 1, beats noKp at 0, beats noDst at 1, beats noAE at 3, beats Kp at 3, beats Dst at 5, beats AE at 4
+seed 2 foF2 all: 49 stations scored
+       0: median 1.190 MHz, mean 1.328, median share of rung-0 MSE removed +0.000, beats 1 at 10, beats 2 at 16, beats 3 at 9, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 1, beats AE at 0, beats NG at 0
+       1: median 1.184 MHz, mean 1.305, median share of rung-0 MSE removed +0.039, beats 0 at 39, beats 2 at 25, beats 3 at 14, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 1, beats AE at 0, beats NG at 1
+       2: median 1.141 MHz, mean 1.295, median share of rung-0 MSE removed +0.022, beats 0 at 33, beats 1 at 24, beats 3 at 9, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 1, beats Kp at 0, beats Dst at 1, beats AE at 0, beats NG at 2
+       3: median 1.138 MHz, mean 1.269, median share of rung-0 MSE removed +0.070, beats 0 at 40, beats 1 at 35, beats 2 at 40, beats D at 1, beats noKp at 1, beats noDst at 0, beats noAE at 2, beats Kp at 0, beats Dst at 4, beats AE at 0, beats NG at 9
+       D: median 0.937 MHz, mean 1.103, median share of rung-0 MSE removed +0.324, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 48, beats noKp at 43, beats noDst at 39, beats noAE at 44, beats Kp at 40, beats Dst at 47, beats AE at 39, beats NG at 48
+    noKp: median 0.970 MHz, mean 1.123, median share of rung-0 MSE removed +0.306, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 48, beats D at 6, beats noDst at 23, beats noAE at 28, beats Kp at 31, beats Dst at 42, beats AE at 26, beats NG at 46
+   noDst: median 0.980 MHz, mean 1.123, median share of rung-0 MSE removed +0.300, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats D at 10, beats noKp at 26, beats noAE at 25, beats Kp at 31, beats Dst at 38, beats AE at 24, beats NG at 46
+    noAE: median 0.973 MHz, mean 1.127, median share of rung-0 MSE removed +0.309, beats 0 at 48, beats 1 at 49, beats 2 at 48, beats 3 at 47, beats D at 5, beats noKp at 21, beats noDst at 24, beats Kp at 29, beats Dst at 41, beats AE at 22, beats NG at 46
+      Kp: median 0.977 MHz, mean 1.129, median share of rung-0 MSE removed +0.292, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats D at 9, beats noKp at 18, beats noDst at 18, beats noAE at 20, beats Dst at 35, beats AE at 17, beats NG at 48
+     Dst: median 0.988 MHz, mean 1.147, median share of rung-0 MSE removed +0.294, beats 0 at 48, beats 1 at 48, beats 2 at 48, beats 3 at 45, beats D at 2, beats noKp at 7, beats noDst at 11, beats noAE at 8, beats Kp at 14, beats AE at 8, beats NG at 39
+      AE: median 0.965 MHz, mean 1.123, median share of rung-0 MSE removed +0.308, beats 0 at 49, beats 1 at 49, beats 2 at 49, beats 3 at 49, beats D at 10, beats noKp at 23, beats noDst at 25, beats noAE at 27, beats Kp at 32, beats Dst at 41, beats NG at 48
+      NG: median 1.042 MHz, mean 1.201, median share of rung-0 MSE removed +0.189, beats 0 at 49, beats 1 at 48, beats 2 at 47, beats 3 at 40, beats D at 1, beats noKp at 3, beats noDst at 3, beats noAE at 3, beats Kp at 1, beats Dst at 10, beats AE at 1
+seed 0 hmF2 all: 48 stations scored
+       0: median 33.951 km, mean 36.617, median share of rung-0 MSE removed +0.000, beats 1 at 12, beats 2 at 14, beats 3 at 3, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 1
+       1: median 33.703 km, mean 36.246, median share of rung-0 MSE removed +0.024, beats 0 at 36, beats 2 at 22, beats 3 at 4, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 6
+       2: median 31.731 km, mean 34.542, median share of rung-0 MSE removed +0.021, beats 0 at 34, beats 1 at 26, beats 3 at 2, beats D at 2, beats noKp at 4, beats noDst at 2, beats noAE at 4, beats Kp at 3, beats Dst at 4, beats AE at 3, beats NG at 12
+       3: median 31.040 km, mean 33.301, median share of rung-0 MSE removed +0.100, beats 0 at 45, beats 1 at 44, beats 2 at 46, beats D at 6, beats noKp at 8, beats noDst at 8, beats noAE at 10, beats Kp at 13, beats Dst at 11, beats AE at 9, beats NG at 22
+       D: median 28.843 km, mean 31.883, median share of rung-0 MSE removed +0.221, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 42, beats noKp at 35, beats noDst at 30, beats noAE at 37, beats Kp at 39, beats Dst at 46, beats AE at 29, beats NG at 46
+    noKp: median 28.681 km, mean 32.132, median share of rung-0 MSE removed +0.198, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 40, beats D at 13, beats noDst at 21, beats noAE at 28, beats Kp at 34, beats Dst at 39, beats AE at 22, beats NG at 47
+   noDst: median 28.897 km, mean 31.988, median share of rung-0 MSE removed +0.218, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 40, beats D at 18, beats noKp at 27, beats noAE at 36, beats Kp at 38, beats Dst at 44, beats AE at 26, beats NG at 47
+    noAE: median 28.979 km, mean 32.265, median share of rung-0 MSE removed +0.196, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 38, beats D at 11, beats noKp at 20, beats noDst at 12, beats Kp at 28, beats Dst at 35, beats AE at 18, beats NG at 45
+      Kp: median 28.740 km, mean 32.414, median share of rung-0 MSE removed +0.185, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 35, beats D at 9, beats noKp at 14, beats noDst at 10, beats noAE at 20, beats Dst at 31, beats AE at 10, beats NG at 46
+     Dst: median 29.409 km, mean 32.633, median share of rung-0 MSE removed +0.171, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 37, beats D at 2, beats noKp at 9, beats noDst at 4, beats noAE at 13, beats Kp at 17, beats AE at 4, beats NG at 44
+      AE: median 28.526 km, mean 32.028, median share of rung-0 MSE removed +0.209, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 39, beats D at 19, beats noKp at 26, beats noDst at 22, beats noAE at 30, beats Kp at 38, beats Dst at 44, beats NG at 47
+      NG: median 30.985 km, mean 34.030, median share of rung-0 MSE removed +0.105, beats 0 at 47, beats 1 at 42, beats 2 at 36, beats 3 at 26, beats D at 2, beats noKp at 1, beats noDst at 1, beats noAE at 3, beats Kp at 2, beats Dst at 4, beats AE at 1
+seed 1 hmF2 all: 48 stations scored
+       0: median 33.951 km, mean 36.617, median share of rung-0 MSE removed +0.000, beats 1 at 12, beats 2 at 14, beats 3 at 3, beats D at 1, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 1
+       1: median 33.703 km, mean 36.246, median share of rung-0 MSE removed +0.024, beats 0 at 36, beats 2 at 22, beats 3 at 4, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 4
+       2: median 31.731 km, mean 34.542, median share of rung-0 MSE removed +0.021, beats 0 at 34, beats 1 at 26, beats 3 at 2, beats D at 2, beats noKp at 2, beats noDst at 2, beats noAE at 3, beats Kp at 4, beats Dst at 4, beats AE at 3, beats NG at 11
+       3: median 31.040 km, mean 33.301, median share of rung-0 MSE removed +0.100, beats 0 at 45, beats 1 at 44, beats 2 at 46, beats D at 7, beats noKp at 7, beats noDst at 7, beats noAE at 8, beats Kp at 13, beats Dst at 12, beats AE at 10, beats NG at 23
+       D: median 28.699 km, mean 31.915, median share of rung-0 MSE removed +0.230, beats 0 at 47, beats 1 at 48, beats 2 at 46, beats 3 at 41, beats noKp at 30, beats noDst at 30, beats noAE at 41, beats Kp at 44, beats Dst at 40, beats AE at 36, beats NG at 46
+    noKp: median 28.290 km, mean 31.795, median share of rung-0 MSE removed +0.212, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 41, beats D at 18, beats noDst at 31, beats noAE at 39, beats Kp at 43, beats Dst at 43, beats AE at 35, beats NG at 47
+   noDst: median 28.931 km, mean 31.925, median share of rung-0 MSE removed +0.213, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 41, beats D at 18, beats noKp at 17, beats noAE at 37, beats Kp at 40, beats Dst at 40, beats AE at 33, beats NG at 48
+    noAE: median 28.734 km, mean 32.257, median share of rung-0 MSE removed +0.193, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 40, beats D at 7, beats noKp at 9, beats noDst at 11, beats Kp at 36, beats Dst at 37, beats AE at 21, beats NG at 46
+      Kp: median 28.647 km, mean 32.475, median share of rung-0 MSE removed +0.192, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 35, beats D at 4, beats noKp at 5, beats noDst at 8, beats noAE at 12, beats Dst at 26, beats AE at 10, beats NG at 46
+     Dst: median 29.638 km, mean 32.541, median share of rung-0 MSE removed +0.175, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 36, beats D at 8, beats noKp at 5, beats noDst at 8, beats noAE at 11, beats Kp at 22, beats AE at 16, beats NG at 46
+      AE: median 28.664 km, mean 32.122, median share of rung-0 MSE removed +0.202, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 38, beats D at 12, beats noKp at 13, beats noDst at 15, beats noAE at 27, beats Kp at 38, beats Dst at 32, beats NG at 46
+      NG: median 31.019 km, mean 33.910, median share of rung-0 MSE removed +0.106, beats 0 at 47, beats 1 at 44, beats 2 at 37, beats 3 at 25, beats D at 2, beats noKp at 1, beats noDst at 0, beats noAE at 2, beats Kp at 2, beats Dst at 2, beats AE at 2
+seed 2 hmF2 all: 48 stations scored
+       0: median 33.951 km, mean 36.617, median share of rung-0 MSE removed +0.000, beats 1 at 12, beats 2 at 14, beats 3 at 3, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 1
+       1: median 33.703 km, mean 36.246, median share of rung-0 MSE removed +0.024, beats 0 at 36, beats 2 at 22, beats 3 at 4, beats D at 0, beats noKp at 0, beats noDst at 0, beats noAE at 0, beats Kp at 0, beats Dst at 0, beats AE at 0, beats NG at 2
+       2: median 31.731 km, mean 34.542, median share of rung-0 MSE removed +0.021, beats 0 at 34, beats 1 at 26, beats 3 at 2, beats D at 2, beats noKp at 3, beats noDst at 2, beats noAE at 4, beats Kp at 3, beats Dst at 4, beats AE at 3, beats NG at 8
+       3: median 31.040 km, mean 33.301, median share of rung-0 MSE removed +0.100, beats 0 at 45, beats 1 at 44, beats 2 at 46, beats D at 8, beats noKp at 9, beats noDst at 7, beats noAE at 9, beats Kp at 11, beats Dst at 12, beats AE at 9, beats NG at 20
+       D: median 28.536 km, mean 31.904, median share of rung-0 MSE removed +0.224, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 40, beats noKp at 29, beats noDst at 22, beats noAE at 34, beats Kp at 42, beats Dst at 43, beats AE at 36, beats NG at 45
+    noKp: median 28.552 km, mean 32.005, median share of rung-0 MSE removed +0.214, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 39, beats D at 19, beats noDst at 19, beats noAE at 27, beats Kp at 39, beats Dst at 44, beats AE at 27, beats NG at 46
+   noDst: median 28.531 km, mean 31.850, median share of rung-0 MSE removed +0.214, beats 0 at 48, beats 1 at 48, beats 2 at 46, beats 3 at 41, beats D at 26, beats noKp at 29, beats noAE at 34, beats Kp at 41, beats Dst at 43, beats AE at 33, beats NG at 46
+    noAE: median 28.542 km, mean 32.116, median share of rung-0 MSE removed +0.195, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 39, beats D at 14, beats noKp at 21, beats noDst at 14, beats Kp at 39, beats Dst at 42, beats AE at 24, beats NG at 46
+      Kp: median 28.955 km, mean 32.443, median share of rung-0 MSE removed +0.192, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 37, beats D at 6, beats noKp at 9, beats noDst at 7, beats noAE at 9, beats Dst at 30, beats AE at 9, beats NG at 45
+     Dst: median 28.956 km, mean 32.627, median share of rung-0 MSE removed +0.178, beats 0 at 48, beats 1 at 48, beats 2 at 44, beats 3 at 36, beats D at 5, beats noKp at 4, beats noDst at 5, beats noAE at 6, beats Kp at 18, beats AE at 5, beats NG at 43
+      AE: median 28.839 km, mean 32.027, median share of rung-0 MSE removed +0.200, beats 0 at 48, beats 1 at 48, beats 2 at 45, beats 3 at 39, beats D at 12, beats noKp at 21, beats noDst at 15, beats noAE at 24, beats Kp at 39, beats Dst at 43, beats NG at 48
+      NG: median 30.810 km, mean 33.772, median share of rung-0 MSE removed +0.112, beats 0 at 47, beats 1 at 46, beats 2 at 40, beats 3 at 28, beats D at 3, beats noKp at 2, beats noDst at 2, beats noAE at 2, beats Kp at 3, beats Dst at 5, beats AE at 0
+check arm D seed 0 foF2 median 0.956 against E009 0.956 -> match
+check arm D seed 1 foF2 median 0.945 against E009 0.945 -> match
+check arm D seed 2 foF2 median 0.937 against E009 0.937 -> match
+check arm NG seed 0 foF2 median 1.056 against E009 1.056 -> match
+check arm NG seed 1 foF2 median 1.065 against E009 1.065 -> match
+check arm NG seed 2 foF2 median 1.042 against E009 1.042 -> match
+SHARE foF2 all seed 0: 49 stations; rung 0 median 1.190 MHz; D 0.956 share +0.310, noKp 0.972 share +0.314, noDst 0.963 share +0.322, noAE 0.979 share +0.312, Kp 0.978 share +0.296, Dst 0.967 share +0.299, AE 0.967 share +0.288, NG 1.056 share +0.179; gain D over NG +0.131; R_Kp 0.888, R_Dst 0.916, R_AE 0.831, L_Kp 1.031, L_Dst 1.088, L_AE 1.014; intervals D +0.212 to +0.391, noKp +0.193 to +0.387, noDst +0.216 to +0.382, noAE +0.180 to +0.384, Kp +0.229 to +0.360, Dst +0.208 to +0.372, AE +0.231 to +0.369, NG +0.091 to +0.260 over 58 storms
+SHARE foF2 all seed 1: 49 stations; rung 0 median 1.190 MHz; D 0.945 share +0.334, noKp 0.949 share +0.322, noDst 0.960 share +0.317, noAE 0.979 share +0.299, Kp 0.982 share +0.286, Dst 0.997 share +0.291, AE 0.982 share +0.293, NG 1.065 share +0.185; gain D over NG +0.149; R_Kp 0.682, R_Dst 0.711, R_AE 0.728, L_Kp 0.923, L_Dst 0.888, L_AE 0.764; intervals D +0.272 to +0.396, noKp +0.216 to +0.393, noDst +0.263 to +0.382, noAE +0.236 to +0.373, Kp +0.195 to +0.359, Dst +0.184 to +0.368, AE +0.198 to +0.378, NG +0.103 to +0.267 over 58 storms
+SHARE foF2 all seed 2: 49 stations; rung 0 median 1.190 MHz; D 0.937 share +0.324, noKp 0.970 share +0.306, noDst 0.980 share +0.300, noAE 0.973 share +0.309, Kp 0.977 share +0.292, Dst 0.988 share +0.294, AE 0.965 share +0.308, NG 1.042 share +0.189; gain D over NG +0.135; R_Kp 0.759, R_Dst 0.774, R_AE 0.879, L_Kp 0.869, L_Dst 0.822, L_AE 0.885; intervals D +0.243 to +0.403, noKp +0.226 to +0.379, noDst +0.211 to +0.379, noAE +0.223 to +0.370, Kp +0.227 to +0.359, Dst +0.140 to +0.376, AE +0.226 to +0.376, NG +0.117 to +0.269 over 58 storms
+RULE foF2 all Kp: R_Kp 0.759, L_Kp 0.923 (medians of seeds) -> partial; D beats noKp at [37, 39, 43] of 49 (need 31) -> needed; Kp beats NG at [49, 46, 48]; D beats Kp at [33, 47, 40]
+RULE foF2 all Dst: R_Dst 0.774, L_Dst 0.888 (medians of seeds) -> partial; D beats noDst at [31, 35, 39] of 49 (need 31) -> needed; Dst beats NG at [47, 44, 39]; D beats Dst at [38, 47, 47]
+RULE foF2 all AE: R_AE 0.831, L_AE 0.885 (medians of seeds) -> carries it alone; D beats noAE at [35, 38, 44] of 49 (need 31) -> needed; AE beats NG at [48, 45, 48]; D beats AE at [33, 45, 39]
+RESULT foF2 all: pattern: mixed, described in the record
+SHARE foF2 before seed 0: 49 stations; rung 0 median 1.154 MHz; D 0.886 share +0.364, noKp 0.890 share +0.353, noDst 0.904 share +0.345, noAE 0.907 share +0.336, Kp 0.946 share +0.315, Dst 0.915 share +0.323, AE 0.898 share +0.346, NG 0.971 share +0.254; gain D over NG +0.111; R_Kp 0.555, R_Dst 0.633, R_AE 0.836, L_Kp 0.898, L_Dst 0.826, L_AE 0.745
+SHARE foF2 before seed 1: 49 stations; rung 0 median 1.154 MHz; D 0.887 share +0.349, noKp 0.886 share +0.347, noDst 0.915 share +0.336, noAE 0.905 share +0.355, Kp 0.938 share +0.303, Dst 0.911 share +0.322, AE 0.894 share +0.343, NG 0.973 share +0.268; gain D over NG +0.081; R_Kp 0.429, R_Dst 0.660, R_AE 0.926, L_Kp 0.975, L_Dst 0.843, L_AE 1.070
+SHARE foF2 before seed 2: 49 stations; rung 0 median 1.154 MHz; D 0.898 share +0.367, noKp 0.884 share +0.341, noDst 0.914 share +0.338, noAE 0.909 share +0.339, Kp 0.937 share +0.318, Dst 0.905 share +0.331, AE 0.908 share +0.347, NG 0.962 share +0.254; gain D over NG +0.114; R_Kp 0.568, R_Dst 0.681, R_AE 0.820, L_Kp 0.767, L_Dst 0.744, L_AE 0.748
+RULE foF2 before Kp: R_Kp 0.555, L_Kp 0.898 (medians of seeds) -> partial; D beats noKp at [33, 26, 39] of 49 (need 31) -> needed; Kp beats NG at [44, 40, 39]; D beats Kp at [44, 43, 47]
+RULE foF2 before Dst: R_Dst 0.660, L_Dst 0.826 (medians of seeds) -> partial; D beats noDst at [39, 34, 37] of 49 (need 31) -> needed; Dst beats NG at [44, 43, 46]; D beats Dst at [43, 40, 42]
+RULE foF2 before AE: R_AE 0.836, L_AE 0.748 (medians of seeds) -> carries it alone; D beats noAE at [43, 32, 44] of 49 (need 31) -> needed; AE beats NG at [46, 47, 49]; D beats AE at [36, 31, 35]
+SECONDARY foF2 before: pattern: mixed, described in the record
+SHARE foF2 day1 seed 0: 49 stations; rung 0 median 1.370 MHz; D 1.162 share +0.236, noKp 1.181 share +0.239, noDst 1.129 share +0.271, noAE 1.169 share +0.227, Kp 1.134 share +0.257, Dst 1.138 share +0.246, AE 1.120 share +0.271, NG 1.242 share +0.142; gain D over NG +0.094; R_Kp 1.218, R_Dst 1.104, R_AE 1.374, L_Kp 1.032, L_Dst 1.372, L_AE 0.903
+SHARE foF2 day1 seed 1: 49 stations; rung 0 median 1.370 MHz; D 1.095 share +0.300, noKp 1.155 share +0.266, noDst 1.068 share +0.302, noAE 1.149 share +0.243, Kp 1.143 share +0.266, Dst 1.171 share +0.227, AE 1.088 share +0.314, NG 1.243 share +0.151; gain D over NG +0.149; R_Kp 0.770, R_Dst 0.511, R_AE 1.095, L_Kp 0.772, L_Dst 1.016, L_AE 0.614
+SHARE foF2 day1 seed 2: 49 stations; rung 0 median 1.370 MHz; D 1.127 share +0.271, noKp 1.156 share +0.256, noDst 1.125 share +0.272, noAE 1.146 share +0.272, Kp 1.114 share +0.293, Dst 1.201 share +0.221, AE 1.126 share +0.273, NG 1.237 share +0.135; gain D over NG +0.137; R_Kp 1.158, R_Dst 0.628, R_AE 1.012, L_Kp 0.883, L_Dst 1.000, L_AE 1.005
+RULE foF2 day1 Kp: R_Kp 1.158, L_Kp 0.883 (medians of seeds) -> carries it alone; D beats noKp at [34, 40, 34] of 49 (need 31) -> needed; Kp beats NG at [47, 43, 47]; D beats Kp at [17, 36, 19]
+RULE foF2 day1 Dst: R_Dst 0.628, L_Dst 1.016 (medians of seeds) -> partial; D beats noDst at [11, 15, 26] of 49 (need 31) -> not needed; Dst beats NG at [40, 32, 35]; D beats Dst at [24, 43, 46]
+RULE foF2 day1 AE: R_AE 1.095, L_AE 0.903 (medians of seeds) -> carries it alone; D beats noAE at [29, 36, 40] of 49 (need 31) -> needed; AE beats NG at [47, 46, 46]; D beats AE at [16, 24, 21]
+SECONDARY foF2 day1: pattern: mixed, described in the record
+SHARE foF2 recovery seed 0: 49 stations; rung 0 median 1.132 MHz; D 0.919 share +0.327, noKp 0.917 share +0.330, noDst 0.920 share +0.315, noAE 0.927 share +0.330, Kp 0.915 share +0.319, Dst 0.919 share +0.327, AE 0.919 share +0.276, NG 0.994 share +0.152; gain D over NG +0.175; R_Kp 0.954, R_Dst 1.002, R_AE 0.710, L_Kp 1.019, L_Dst 0.934, L_AE 1.020
+SHARE foF2 recovery seed 1: 49 stations; rung 0 median 1.132 MHz; D 0.898 share +0.353, noKp 0.903 share +0.352, noDst 0.931 share +0.321, noAE 0.930 share +0.321, Kp 0.941 share +0.281, Dst 0.918 share +0.312, AE 0.965 share +0.213, NG 0.981 share +0.177; gain D over NG +0.176; R_Kp 0.593, R_Dst 0.772, R_AE 0.208, L_Kp 0.999, L_Dst 0.822, L_AE 0.818
+SHARE foF2 recovery seed 2: 49 stations; rung 0 median 1.132 MHz; D 0.891 share +0.370, noKp 0.919 share +0.330, noDst 0.932 share +0.293, noAE 0.928 share +0.328, Kp 0.919 share +0.292, Dst 0.926 share +0.311, AE 0.910 share +0.302, NG 0.970 share +0.198; gain D over NG +0.172; R_Kp 0.547, R_Dst 0.656, R_AE 0.602, L_Kp 0.768, L_Dst 0.552, L_AE 0.756
+RULE foF2 recovery Kp: R_Kp 0.593, L_Kp 0.999 (medians of seeds) -> partial; D beats noKp at [31, 27, 41] of 49 (need 31) -> needed; Kp beats NG at [49, 45, 40]; D beats Kp at [37, 47, 44]
+RULE foF2 recovery Dst: R_Dst 0.772, L_Dst 0.822 (medians of seeds) -> partial; D beats noDst at [40, 38, 48] of 49 (need 31) -> needed; Dst beats NG at [47, 42, 38]; D beats Dst at [32, 37, 44]
+RULE foF2 recovery AE: R_AE 0.602, L_AE 0.818 (medians of seeds) -> partial; D beats noAE at [25, 37, 39] of 49 (need 31) -> needed; AE beats NG at [46, 29, 38]; D beats AE at [45, 46, 47]
+SECONDARY foF2 recovery: pattern: no single index carries it; the combination does
+SHARE hmF2 all seed 0: 48 stations; rung 0 median 33.951 km; D 28.843 share +0.221, noKp 28.681 share +0.198, noDst 28.897 share +0.218, noAE 28.979 share +0.196, Kp 28.740 share +0.185, Dst 29.409 share +0.171, AE 28.526 share +0.209, NG 30.985 share +0.105; gain D over NG +0.116; R_Kp 0.686, R_Dst 0.569, R_AE 0.898, L_Kp 0.799, L_Dst 0.972, L_AE 0.785; intervals D +0.181 to +0.254, noKp +0.157 to +0.244, noDst +0.179 to +0.250, noAE +0.164 to +0.227, Kp +0.152 to +0.224, Dst +0.149 to +0.212, AE +0.166 to +0.247, NG +0.060 to +0.144 over 58 storms
+SHARE hmF2 all seed 1: 48 stations; rung 0 median 33.951 km; D 28.699 share +0.230, noKp 28.290 share +0.212, noDst 28.931 share +0.213, noAE 28.734 share +0.193, Kp 28.647 share +0.192, Dst 29.638 share +0.175, AE 28.664 share +0.202, NG 31.019 share +0.106; gain D over NG +0.125; R_Kp 0.689, R_Dst 0.553, R_AE 0.770, L_Kp 0.854, L_Dst 0.861, L_AE 0.700; intervals D +0.196 to +0.256, noKp +0.196 to +0.257, noDst +0.178 to +0.249, noAE +0.166 to +0.227, Kp +0.150 to +0.230, Dst +0.154 to +0.207, AE +0.166 to +0.242, NG +0.067 to +0.147 over 58 storms
+SHARE hmF2 all seed 2: 48 stations; rung 0 median 33.951 km; D 28.536 share +0.224, noKp 28.552 share +0.214, noDst 28.531 share +0.214, noAE 28.542 share +0.195, Kp 28.955 share +0.192, Dst 28.956 share +0.178, AE 28.839 share +0.200, NG 30.810 share +0.112; gain D over NG +0.112; R_Kp 0.712, R_Dst 0.591, R_AE 0.787, L_Kp 0.911, L_Dst 0.908, L_AE 0.739; intervals D +0.189 to +0.256, noKp +0.171 to +0.242, noDst +0.183 to +0.257, noAE +0.174 to +0.230, Kp +0.161 to +0.225, Dst +0.139 to +0.211, AE +0.172 to +0.244, NG +0.085 to +0.148 over 58 storms
+RULE hmF2 all Kp: R_Kp 0.689, L_Kp 0.854 (medians of seeds) -> partial; D beats noKp at [35, 30, 29] of 48 (need 31) -> inconclusive; Kp beats NG at [46, 46, 45]; D beats Kp at [39, 44, 42]
+RULE hmF2 all Dst: R_Dst 0.569, L_Dst 0.908 (medians of seeds) -> partial; D beats noDst at [30, 30, 22] of 48 (need 31) -> inconclusive; Dst beats NG at [44, 46, 43]; D beats Dst at [46, 40, 43]
+RULE hmF2 all AE: R_AE 0.787, L_AE 0.739 (medians of seeds) -> partial; D beats noAE at [37, 41, 34] of 48 (need 31) -> needed; AE beats NG at [47, 46, 48]; D beats AE at [29, 36, 36]
+SECONDARY hmF2 all: pattern: no single index carries it; the combination does
+SHARE hmF2 before seed 0: 47 stations; rung 0 median 32.435 km; D 27.732 share +0.258, noKp 27.935 share +0.233, noDst 27.445 share +0.242, noAE 28.219 share +0.210, Kp 28.322 share +0.211, Dst 28.589 share +0.205, AE 27.789 share +0.229, NG 29.919 share +0.130; gain D over NG +0.128; R_Kp 0.632, R_Dst 0.584, R_AE 0.775, L_Kp 0.806, L_Dst 0.876, L_AE 0.623
+SHARE hmF2 before seed 1: 47 stations; rung 0 median 32.435 km; D 27.367 share +0.247, noKp 27.109 share +0.268, noDst 27.703 share +0.244, noAE 27.763 share +0.226, Kp 28.006 share +0.221, Dst 28.330 share +0.218, AE 27.546 share +0.241, NG 30.124 share +0.129; gain D over NG +0.118; R_Kp 0.785, R_Dst 0.756, R_AE 0.954, L_Kp 1.184, L_Dst 0.976, L_AE 0.827
+SHARE hmF2 before seed 2: 47 stations; rung 0 median 32.435 km; D 27.520 share +0.248, noKp 27.556 share +0.252, noDst 27.303 share +0.238, noAE 27.365 share +0.228, Kp 27.989 share +0.205, Dst 28.306 share +0.200, AE 27.598 share +0.226, NG 29.764 share +0.136; gain D over NG +0.111; R_Kp 0.612, R_Dst 0.575, R_AE 0.802, L_Kp 1.038, L_Dst 0.912, L_AE 0.823
+RULE hmF2 before Kp: R_Kp 0.632, L_Kp 1.038 (medians of seeds) -> partial; D beats noKp at [31, 24, 24] of 47 (need 30) -> inconclusive; Kp beats NG at [42, 40, 41]; D beats Kp at [39, 39, 40]
+RULE hmF2 before Dst: R_Dst 0.584, L_Dst 0.912 (medians of seeds) -> partial; D beats noDst at [25, 28, 20] of 47 (need 30) -> inconclusive; Dst beats NG at [43, 46, 42]; D beats Dst at [41, 38, 40]
+RULE hmF2 before AE: R_AE 0.802, L_AE 0.823 (medians of seeds) -> carries it alone; D beats noAE at [40, 36, 28] of 47 (need 30) -> needed; AE beats NG at [45, 45, 43]; D beats AE at [27, 28, 26]
+SECONDARY hmF2 before: pattern: AE carries the storm skill
+SHARE hmF2 day1 seed 0: 47 stations; rung 0 median 38.153 km; D 31.478 share +0.252, noKp 31.438 share +0.242, noDst 32.047 share +0.256, noAE 32.296 share +0.238, Kp 31.926 share +0.239, Dst 32.591 share +0.233, AE 32.000 share +0.261, NG 36.245 share +0.106; gain D over NG +0.146; R_Kp 0.911, R_Dst 0.868, R_AE 1.064, L_Kp 0.930, L_Dst 1.026, L_AE 0.907
+SHARE hmF2 day1 seed 1: 47 stations; rung 0 median 38.153 km; D 31.440 share +0.279, noKp 31.910 share +0.265, noDst 31.525 share +0.266, noAE 31.848 share +0.247, Kp 32.286 share +0.251, Dst 32.450 share +0.230, AE 31.417 share +0.271, NG 35.281 share +0.124; gain D over NG +0.155; R_Kp 0.817, R_Dst 0.684, R_AE 0.950, L_Kp 0.910, L_Dst 0.917, L_AE 0.795
+SHARE hmF2 day1 seed 2: 47 stations; rung 0 median 38.153 km; D 31.440 share +0.261, noKp 31.330 share +0.258, noDst 31.707 share +0.254, noAE 31.734 share +0.233, Kp 32.125 share +0.257, Dst 32.061 share +0.232, AE 32.017 share +0.268, NG 35.037 share +0.117; gain D over NG +0.143; R_Kp 0.974, R_Dst 0.797, R_AE 1.053, L_Kp 0.985, L_Dst 0.956, L_AE 0.806
+RULE hmF2 day1 Kp: R_Kp 0.911, L_Kp 0.930 (medians of seeds) -> carries it alone; D beats noKp at [23, 27, 23] of 47 (need 30) -> not needed; Kp beats NG at [45, 45, 45]; D beats Kp at [30, 36, 34]
+RULE hmF2 day1 Dst: R_Dst 0.797, L_Dst 0.956 (medians of seeds) -> partial; D beats noDst at [18, 24, 24] of 47 (need 30) -> inconclusive; Dst beats NG at [44, 43, 44]; D beats Dst at [32, 42, 41]
+RULE hmF2 day1 AE: R_AE 1.053, L_AE 0.806 (medians of seeds) -> carries it alone; D beats noAE at [30, 36, 31] of 47 (need 30) -> needed; AE beats NG at [46, 46, 46]; D beats AE at [22, 32, 26]
+SECONDARY hmF2 day1: pattern: mixed, described in the record
+SHARE hmF2 recovery seed 0: 47 stations; rung 0 median 30.753 km; D 27.896 share +0.174, noKp 27.952 share +0.149, noDst 27.853 share +0.158, noAE 28.348 share +0.142, Kp 27.965 share +0.131, Dst 28.028 share +0.138, AE 27.751 share +0.161, NG 28.479 share +0.090; gain D over NG +0.083; R_Kp 0.489, R_Dst 0.568, R_AE 0.852, L_Kp 0.703, L_Dst 0.814, L_AE 0.616
+SHARE hmF2 recovery seed 1: 47 stations; rung 0 median 30.753 km; D 27.880 share +0.172, noKp 27.539 share +0.171, noDst 27.911 share +0.157, noAE 27.668 share +0.141, Kp 28.160 share +0.142, Dst 28.009 share +0.137, AE 28.081 share +0.143, NG 28.848 share +0.101; gain D over NG +0.071; R_Kp 0.578, R_Dst 0.509, R_AE 0.582, L_Kp 0.978, L_Dst 0.786, L_AE 0.563
+SHARE hmF2 recovery seed 2: 47 stations; rung 0 median 30.753 km; D 27.966 share +0.175, noKp 28.054 share +0.160, noDst 27.894 share +0.177, noAE 27.740 share +0.155, Kp 28.652 share +0.137, Dst 28.183 share +0.129, AE 27.826 share +0.159, NG 28.631 share +0.107; gain D over NG +0.068; R_Kp 0.444, R_Dst 0.329, R_AE 0.770, L_Kp 0.786, L_Dst 1.037, L_AE 0.708
+RULE hmF2 recovery Kp: R_Kp 0.489, L_Kp 0.786 (medians of seeds) -> does not carry it alone; D beats noKp at [38, 24, 34] of 47 (need 30) -> needed; Kp beats NG at [42, 38, 38]; D beats Kp at [40, 43, 40]
+RULE hmF2 recovery Dst: R_Dst 0.509, L_Dst 0.814 (medians of seeds) -> partial; D beats noDst at [33, 30, 22] of 47 (need 30) -> needed; Dst beats NG at [40, 39, 35]; D beats Dst at [40, 39, 39]
+RULE hmF2 recovery AE: R_AE 0.770, L_AE 0.616 (medians of seeds) -> partial; D beats noAE at [35, 35, 29] of 47 (need 30) -> needed; AE beats NG at [41, 39, 45]; D beats AE at [31, 37, 33]
+SECONDARY hmF2 recovery: pattern: no single index carries it; the combination does
+wrote data/e013/per_station.csv and summary.json; total 20.1 min

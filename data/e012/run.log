@@ -1,0 +1,65 @@
+check E010 table: 49 stations, seeds [0, 1, 2] -> match
+check distances against E010 summary: max |difference| 0.000 km -> match
+check scored stations foF2 all: 49 against E010's 49 -> match
+check scored stations hmF2 all: 47 against E010's 47 -> match
+check scored stations foF2 G1: 48 against E010's 48 -> match
+check scored stations hmF2 G1: 44 against E010's 44 -> match
+QD epochs (2014, 2019): max drift 1.04 degrees
+bands: mid 42, low 4, high 3
+  low: FZA0M QD -8.7, 660 km, HA419 QD +13.3, 2117 km, JI91J QD -0.3, 3543 km, SAA0K QD -4.5, 660 km
+  high: GA762 QD +63.0, 3509 km, JB57N QD -80.0, 3626 km, TR170 QD +66.7, 1804 km
+within 2 degrees of a boundary: AS00Q QD -20.1 (mid), CAJ2M QD -20.2 (mid), CS31K QD -21.7 (mid), DW41K QD -21.2 (mid), ND61R QD -20.9 (mid), OK426 QD +20.1 (mid)
+eastern Australia and New Zealand box: BR52P, CB53N, CN53L, HO54K, NI63_, TV51R
+foF2 all held-out A: mid-latitude stations 42, Spearman of share with distance -0.395 (p 0.0096) -> holds
+foF2 all held-out B: mid-latitude line share = +0.359 -0.066 per 1000 km; 95% prediction interval for a new station
+foF2 all held-out B high: GA762 d 3509 km share -0.343 vs [-0.162, +0.418] below; JB57N d 3626 km share -0.512 vs [-0.172, +0.412] below; TR170 d 1804 km share -0.381 vs [-0.031, +0.511] below -> below the distance trend
+foF2 all held-out B low: FZA0M d 660 km share +0.372 vs [+0.046, +0.585] inside; HA419 d 2117 km share -0.202 vs [-0.053, +0.493] below; JI91J d 3543 km share +0.170 vs [-0.165, +0.416] inside; SAA0K d 660 km share +0.441 vs [+0.046, +0.585] inside -> consistent with distance
+foF2 all seen A: mid-latitude stations 42, Spearman of share with distance -0.393 (p 0.0101) -> holds
+foF2 all seen B: mid-latitude line share = +0.407 -0.058 per 1000 km; 95% prediction interval for a new station
+foF2 all seen B high: GA762 d 3509 km share -0.018 vs [-0.009, +0.417] below; JB57N d 3626 km share +0.558 vs [-0.018, +0.412] above; TR170 d 1804 km share +0.269 vs [+0.103, +0.502] inside -> consistent with distance
+foF2 all seen B low: FZA0M d 660 km share +0.465 vs [+0.171, +0.568] inside; HA419 d 2117 km share +0.112 vs [+0.084, +0.485] inside; JI91J d 3543 km share +0.465 vs [-0.012, +0.416] above; SAA0K d 660 km share +0.473 vs [+0.171, +0.568] inside -> consistent with distance
+foF2 all seed 0: A Spearman -0.382 (p 0.0124); B high below the distance trend, low consistent with distance
+foF2 all seed 1: A Spearman -0.420 (p 0.0057); B high below the distance trend, low consistent with distance
+foF2 all seed 2: A Spearman -0.402 (p 0.0083); B high below the distance trend, low consistent with distance
+foF2 all C: share = +0.364 per_1000km -0.071 [-0.119, -0.035], low -0.046 [-0.408, +0.127], high -0.566 [-0.660, -0.422]; 142 of 2000 resamples dropped for a missing band
+foF2 D, eastern Australia and New Zealand: BR52P fold 3, 810 km, PyIRI 1.094, share +0.212, seen +0.165; CB53N fold 5, 857 km, PyIRI 0.832, share +0.084, seen +0.173; CN53L fold 5, 810 km, PyIRI 0.792, share +0.138, seen +0.187; HO54K fold 3, 857 km, PyIRI 0.898, share -0.057, seen +0.376; NI63_ fold 5, 1479 km, PyIRI 0.862, share +0.049, seen +0.215; TV51R fold 2, 1041 km, PyIRI 1.279, share +0.081, seen +0.297. Other mid-latitude stations (36): median PyIRI 1.070, share +0.314, seen +0.361
+RULE H1 foF2: Spearman -0.395 (p 0.0096) -> holds
+RULE H2 foF2: high band below the distance trend; low band consistent with distance (reported)
+foF2 G1 held-out A: mid-latitude stations 41, Spearman of share with distance -0.453 (p 0.0029) -> holds
+foF2 G1 held-out B: mid-latitude line share = +0.341 -0.061 per 1000 km; 95% prediction interval for a new station
+foF2 G1 held-out B high: GA762 d 3509 km share -0.095 vs [-0.135, +0.391] inside; JB57N d 3626 km share -0.464 vs [-0.143, +0.385] below; TR170 d 1804 km share -0.268 vs [-0.014, +0.477] below -> below the distance trend
+foF2 G1 held-out B low: FZA0M d 660 km share +0.498 vs [+0.056, +0.545] inside; HA419 d 2117 km share -0.273 vs [-0.035, +0.460] below; JI91J d 3543 km share +0.069 vs [-0.137, +0.389] inside; SAA0K d 660 km share +0.396 vs [+0.056, +0.545] inside -> consistent with distance
+foF2 G1 seen A: mid-latitude stations 41, Spearman of share with distance -0.378 (p 0.0149) -> holds
+foF2 G1 seen B: mid-latitude line share = +0.391 -0.053 per 1000 km; 95% prediction interval for a new station
+foF2 G1 seen B high: GA762 d 3509 km share +0.088 vs [-0.016, +0.424] inside; JB57N d 3626 km share +0.434 vs [-0.024, +0.419] above; TR170 d 1804 km share +0.344 vs [+0.089, +0.500] inside -> consistent with distance
+foF2 G1 seen B low: FZA0M d 660 km share +0.576 vs [+0.151, +0.561] above; HA419 d 2117 km share +0.033 vs [+0.071, +0.485] below; JI91J d 3543 km share +0.401 vs [-0.018, +0.422] inside; SAA0K d 660 km share +0.412 vs [+0.151, +0.561] inside -> consistent with distance
+foF2 G1 seed 0: A Spearman -0.409 (p 0.0080); B high below the distance trend, low consistent with distance
+foF2 G1 seed 1: A Spearman -0.476 (p 0.0017); B high below the distance trend, low consistent with distance
+foF2 G1 seed 2: A Spearman -0.411 (p 0.0076); B high below the distance trend, low consistent with distance
+foF2 G1 C: share = +0.354 per_1000km -0.072 [-0.127, -0.035], low -0.055 [-0.422, +0.195], high -0.414 [-0.582, -0.155]; 122 of 2000 resamples dropped for a missing band
+hmF2 all held-out A: mid-latitude stations 41, Spearman of share with distance -0.239 (p 0.1328) -> not shown
+hmF2 all held-out B: mid-latitude line share = +0.105 -0.038 per 1000 km; 95% prediction interval for a new station
+hmF2 all held-out B high: GA762 d 3509 km share -0.124 vs [-0.313, +0.260] inside; JB57N d 3626 km share +0.171 vs [-0.319, +0.257] inside; TR170 d 1804 km share -0.272 vs [-0.230, +0.305] below -> consistent with distance
+hmF2 all held-out B low: FZA0M d 660 km share -0.022 vs [-0.186, +0.347] inside; JI91J d 3543 km share -0.499 vs [-0.315, +0.259] below; SAA0K d 660 km share +0.085 vs [-0.186, +0.347] inside -> consistent with distance
+hmF2 all seen A: mid-latitude stations 41, Spearman of share with distance -0.237 (p 0.1365) -> not shown
+hmF2 all seen B: mid-latitude line share = +0.163 -0.016 per 1000 km; 95% prediction interval for a new station
+hmF2 all seen B high: GA762 d 3509 km share +0.296 vs [-0.091, +0.307] inside; JB57N d 3626 km share +0.641 vs [-0.094, +0.306] above; TR170 d 1804 km share +0.072 vs [-0.051, +0.321] inside -> consistent with distance
+hmF2 all seen B low: FZA0M d 660 km share +0.137 vs [-0.032, +0.338] inside; JI91J d 3543 km share +0.263 vs [-0.092, +0.306] inside; SAA0K d 660 km share +0.147 vs [-0.032, +0.338] inside -> consistent with distance
+hmF2 all seed 0: A Spearman -0.257 (p 0.1049); B high consistent with distance, low consistent with distance
+hmF2 all seed 1: A Spearman -0.263 (p 0.0967); B high consistent with distance, low consistent with distance
+hmF2 all seed 2: A Spearman -0.247 (p 0.1197); B high consistent with distance, low consistent with distance
+hmF2 all C: share = +0.115 per_1000km -0.046 [-0.104, +0.005], low -0.185 [-0.514, +0.023], high -0.052 [-0.310, +0.278]; 163 of 2000 resamples dropped for a missing band
+hmF2 D, eastern Australia and New Zealand: BR52P fold 3, 810 km, PyIRI 42.098, share +0.075, seen +0.130; CB53N fold 5, 857 km, PyIRI 23.878, share -0.020, seen +0.033; CN53L fold 5, 810 km, PyIRI 25.817, share +0.106, seen +0.132; HO54K fold 3, 857 km, PyIRI 43.342, share +0.209, seen +0.274; NI63_ fold 5, 1479 km, PyIRI 29.987, share +0.124, seen +0.156; TV51R fold 2, 1041 km, PyIRI 34.357, share +0.081, seen +0.133. Other mid-latitude stations (35): median PyIRI 28.585, share +0.049, seen +0.124
+hmF2 G1 held-out A: mid-latitude stations 38, Spearman of share with distance -0.365 (p 0.0243) -> holds
+hmF2 G1 held-out B: mid-latitude line share = +0.202 -0.073 per 1000 km; 95% prediction interval for a new station
+hmF2 G1 held-out B high: GA762 d 3509 km share +0.036 vs [-0.357, +0.250] inside; JB57N d 3626 km share +0.242 vs [-0.367, +0.244] inside; TR170 d 1804 km share -0.310 vs [-0.213, +0.355] below -> consistent with distance
+hmF2 G1 held-out B low: FZA0M d 660 km share +0.039 vs [-0.129, +0.437] inside; JI91J d 3543 km share -0.376 vs [-0.360, +0.249] below; SAA0K d 660 km share +0.137 vs [-0.129, +0.437] inside -> consistent with distance
+hmF2 G1 seen A: mid-latitude stations 38, Spearman of share with distance -0.427 (p 0.0075) -> holds
+hmF2 G1 seen B: mid-latitude line share = +0.237 -0.044 per 1000 km; 95% prediction interval for a new station
+hmF2 G1 seen B high: GA762 d 3509 km share +0.417 vs [-0.166, +0.332] above; JB57N d 3626 km share +0.620 vs [-0.173, +0.328] above; TR170 d 1804 km share +0.073 vs [-0.075, +0.391] inside -> consistent with distance
+hmF2 G1 seen B low: FZA0M d 660 km share +0.152 vs [-0.024, +0.440] inside; JI91J d 3543 km share +0.266 vs [-0.168, +0.331] inside; SAA0K d 660 km share +0.173 vs [-0.024, +0.440] inside -> consistent with distance
+hmF2 G1 seed 0: A Spearman -0.311 (p 0.0575); B high consistent with distance, low consistent with distance
+hmF2 G1 seed 1: A Spearman -0.347 (p 0.0330); B high consistent with distance, low consistent with distance
+hmF2 G1 seed 2: A Spearman -0.350 (p 0.0312); B high consistent with distance, low consistent with distance
+hmF2 G1 C: share = +0.197 per_1000km -0.068 [-0.117, -0.007], low -0.153 [-0.385, +0.011], high -0.004 [-0.383, +0.362]; 172 of 2000 resamples dropped for a missing band
+wrote data/e012/per_station.csv and summary.json

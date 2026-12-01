@@ -67,6 +67,19 @@ cat snapshot/data-v1.tar.gz.part-* | shasum -a 256   # cd54ecfb0aa564549d1c83185
 cat snapshot/data-v1.tar.gz.part-* | tar -xzf -      # creates data/
 ```
 
+`snapshot/data-v2.tar.gz` (13 MB) adds the 10 high-latitude stations of
+`splits/v2.json` (D16): `data/labels_highlat/` and `data/sao_coords.json`.
+Restore it after v1:
+
+```bash
+shasum -a 256 snapshot/data-v2.tar.gz   # 02c8b3d18e0d094666302b27f37515d65ffdbaa6576e44ac9f2452e0c0519d48
+tar -xzf snapshot/data-v2.tar.gz        # adds to data/
+```
+
+data-v1's labels come from a fetch that dropped about 17% of listed days
+under NOAA's rate limit; data-v2's were refetched until they matched NOAA's
+listings. See trap 5 in `notes/data_sources.md`.
+
 ## Using the forward operator
 
 ```python

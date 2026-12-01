@@ -125,7 +125,7 @@ Station codes can end in an underscore (NI63_, Norfolk Island). Until
 2026-11-10 the parsers dropped such codes, which left NI63_ out of the
 inventory and out of GAMBIT's assimilated list.
 
-## Data hygiene: four traps, all measured
+## Data hygiene: five traps, all measured
 
 1. **Missing values are not NaN.** Daily files write `0.000`, SAO files
    `9999.000`. `foF1` is absent from most night-time records (249 of 288 in a
@@ -146,6 +146,20 @@ inventory and out of GAMBIT's assimilated list.
    has 343 of 365, with days 041-060 absent). Any unweighted per-record average
    is really a measurement of a few well-instrumented mid-latitude sites, which
    is why per-station metrics are required.
+5. **A rate-limited fetch drops days silently.** `get_many` treats any
+   failed download as a missing day, and NOAA answers bursts with HTTP 429,
+   so a throttled day is dropped like a real gap. The fetcher then skips that
+   station-year as cached. Measured 2026-11-30 against NOAA's day listings:
+   `data/labels` holds 102,603 of 123,995 listed days. 117 of 479
+   station-years at 40 stations are short by 5% or more, 21,309 days in all,
+   5,434 of them in the test years 2014 and 2019 and 2,835 in 2017. 20 of 20
+   sampled missing days have non-empty files on NOAA. Some years are almost
+   empty: PSJ5J 2013 has 2 of 355 days, RL052 2014 has 34 of 359. Every record
+   from E001 to E014 used these labels as they stand. To check a label folder,
+   compare each file's day count with the day directories NOAA lists; a
+   refetch at `--parallel 2` filled the high-latitude files
+   (`data/labels_highlat`) to their listings in one round, except 4
+   station-years whose listed days hold no file.
 
 ## Two non-scientific traps
 

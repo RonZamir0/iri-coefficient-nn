@@ -1,0 +1,404 @@
+check label-file coordinates against v2: max |difference| 0.0000 degrees -> match
+loading labels, PyIRI and the basis
+  loaded 2010
+  loaded 2011
+  loaded 2012
+  loaded 2013
+  loaded 2014
+  loaded 2015
+  loaded 2016
+  loaded 2017
+  loaded 2018
+  loaded 2019
+  loaded 2020
+stations 59, hours 96432, load 87 s
+check v2 year labels equal v1's -> match
+check 2015 rung 0 foF2: n 271942, rmse 1.344 against E002 n 271942, rmse 1.344 -> match
+check 2015 rung 0 hmF2: n 192290, rmse 32.299 against E002 n 192290, rmse 32.299 -> match
+check E004 year rung 0 foF2: median 1.094 against 1.094 -> match
+check E004 year rung 2 foF2: median 1.060 against 1.060 -> match
+check E004 year rung 0 hmF2: median 30.559 against 30.559 -> match
+check E004 year rung 2 hmF2: median 30.090 against 30.090 -> match
+check v2 folds partition 59 stations and contain v1's: sizes [12, 13, 11, 13, 10] -> match
+check v2 nearest other-fold station to GA762: EI764 at 273 km against EI764 at 273 km -> match
+check v2 nearest other-fold station to TR170: KI167 at 197 km against KI167 at 197 km -> match
+check v2 nearest other-fold station to JB57N: HO54K at 3626 km against HO54K at 3626 km -> match
+check inputs: 61 against 61 -> match
+V1: 49 stations; standardization rows 55855; test hours 17520
+V1_fold1: train 55704 hours, val 8760; D6 scale foF2 1.168, hmF2 33.810; check held-out labels in training 0 -> match
+V1_fold1
+  seed 0 epoch 0: train 2.0271 val 2.1042
+  seed 0 epoch 1: train 1.6529 val 1.6258 best 1.6258 at 1 (1.1 s)
+  seed 0 epoch 5: train 1.4452 val 1.5794 best 1.5794 at 5 (1.3 s)
+  seed 0 epoch 10: train 1.4082 val 1.5701 best 1.5685 at 7 (1.1 s)
+  seed 0 epoch 15: train 1.3910 val 1.5611 best 1.5611 at 15 (1.2 s)
+  seed 0 epoch 20: train 1.3796 val 1.5610 best 1.5602 at 18 (1.2 s)
+  seed 0 epoch 25: train 1.3715 val 1.5718 best 1.5602 at 18 (1.0 s)
+  seed 0 epoch 30: train 1.3652 val 1.5782 best 1.5602 at 18 (1.2 s)
+  seed 0 epoch 35: train 1.3599 val 1.5827 best 1.5602 at 18 (1.2 s)
+  seed 0: stopped at epoch 38, best epoch 18, val 1.5602
+V1_fold1
+  seed 1 epoch 0: train 2.0271 val 2.1042
+  seed 1 epoch 1: train 1.6556 val 1.6286 best 1.6286 at 1 (1.3 s)
+  seed 1 epoch 5: train 1.4441 val 1.5782 best 1.5782 at 5 (1.3 s)
+  seed 1 epoch 10: train 1.4081 val 1.5718 best 1.5650 at 7 (1.1 s)
+  seed 1 epoch 15: train 1.3909 val 1.5726 best 1.5643 at 12 (1.4 s)
+  seed 1 epoch 20: train 1.3802 val 1.5710 best 1.5643 at 12 (1.0 s)
+  seed 1 epoch 25: train 1.3728 val 1.5768 best 1.5643 at 12 (1.1 s)
+  seed 1 epoch 30: train 1.3664 val 1.5808 best 1.5643 at 12 (1.1 s)
+  seed 1: stopped at epoch 32, best epoch 12, val 1.5643
+V1_fold1
+  seed 2 epoch 0: train 2.0271 val 2.1042
+  seed 2 epoch 1: train 1.6559 val 1.6416 best 1.6416 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4429 val 1.5757 best 1.5731 at 4 (1.1 s)
+  seed 2 epoch 10: train 1.4076 val 1.5721 best 1.5688 at 7 (1.1 s)
+  seed 2 epoch 15: train 1.3896 val 1.5765 best 1.5688 at 7 (1.1 s)
+  seed 2 epoch 20: train 1.3797 val 1.5824 best 1.5688 at 7 (1.2 s)
+  seed 2 epoch 25: train 1.3708 val 1.5831 best 1.5688 at 7 (1.1 s)
+  seed 2: stopped at epoch 27, best epoch 7, val 1.5688
+VAL V1_fold1: best validation loss by seed 1.5602, 1.5643, 1.5688; best epoch 18, 12, 7
+V1_fold2: train 53764 hours, val 8760; D6 scale foF2 1.177, hmF2 33.532; check held-out labels in training 0 -> match
+V1_fold2
+  seed 0 epoch 0: train 2.0278 val 1.9874
+  seed 0 epoch 1: train 1.6773 val 1.6338 best 1.6338 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4768 val 1.5833 best 1.5833 at 5 (1.1 s)
+  seed 0 epoch 10: train 1.4378 val 1.5732 best 1.5732 at 10 (1.0 s)
+  seed 0 epoch 15: train 1.4131 val 1.5681 best 1.5666 at 11 (1.4 s)
+  seed 0 epoch 20: train 1.4051 val 1.5639 best 1.5627 at 16 (1.1 s)
+  seed 0 epoch 25: train 1.3983 val 1.5613 best 1.5613 at 25 (1.0 s)
+  seed 0 epoch 30: train 1.3939 val 1.5732 best 1.5604 at 29 (1.0 s)
+  seed 0 epoch 35: train 1.3918 val 1.5639 best 1.5604 at 29 (1.0 s)
+  seed 0 epoch 40: train 1.3852 val 1.5725 best 1.5604 at 29 (1.0 s)
+  seed 0 epoch 45: train 1.3844 val 1.5765 best 1.5604 at 29 (1.1 s)
+  seed 0: stopped at epoch 49, best epoch 29, val 1.5604
+V1_fold2
+  seed 1 epoch 0: train 2.0278 val 1.9874
+  seed 1 epoch 1: train 1.6778 val 1.6349 best 1.6349 at 1 (1.0 s)
+  seed 1 epoch 5: train 1.4684 val 1.5894 best 1.5884 at 3 (1.1 s)
+  seed 1 epoch 10: train 1.4378 val 1.5770 best 1.5770 at 10 (1.1 s)
+  seed 1 epoch 15: train 1.4179 val 1.5749 best 1.5680 at 14 (1.1 s)
+  seed 1 epoch 20: train 1.4039 val 1.5667 best 1.5667 at 20 (1.1 s)
+  seed 1 epoch 25: train 1.4001 val 1.5712 best 1.5667 at 20 (1.1 s)
+  seed 1 epoch 30: train 1.3915 val 1.5677 best 1.5667 at 20 (1.1 s)
+  seed 1 epoch 35: train 1.3882 val 1.5715 best 1.5667 at 20 (1.1 s)
+  seed 1 epoch 40: train 1.3876 val 1.5806 best 1.5667 at 20 (1.0 s)
+  seed 1: stopped at epoch 40, best epoch 20, val 1.5667
+V1_fold2
+  seed 2 epoch 0: train 2.0278 val 1.9874
+  seed 2 epoch 1: train 1.6767 val 1.6402 best 1.6402 at 1 (1.1 s)
+  seed 2 epoch 5: train 1.4718 val 1.5907 best 1.5888 at 3 (1.0 s)
+  seed 2 epoch 10: train 1.4381 val 1.5735 best 1.5705 at 8 (1.1 s)
+  seed 2 epoch 15: train 1.4210 val 1.5704 best 1.5704 at 15 (1.1 s)
+  seed 2 epoch 20: train 1.4058 val 1.5718 best 1.5704 at 15 (1.1 s)
+  seed 2 epoch 25: train 1.3975 val 1.5800 best 1.5693 at 22 (1.0 s)
+  seed 2 epoch 30: train 1.3906 val 1.5793 best 1.5693 at 22 (1.0 s)
+  seed 2 epoch 35: train 1.3887 val 1.5705 best 1.5693 at 22 (1.0 s)
+  seed 2 epoch 40: train 1.3815 val 1.5778 best 1.5693 at 22 (1.0 s)
+  seed 2: stopped at epoch 42, best epoch 22, val 1.5693
+VAL V1_fold2: best validation loss by seed 1.5604, 1.5667, 1.5693; best epoch 29, 20, 22
+V1_fold3: train 55653 hours, val 8760; D6 scale foF2 1.155, hmF2 34.123; check held-out labels in training 0 -> match
+V1_fold3
+  seed 0 epoch 0: train 2.0239 val 2.1448
+  seed 0 epoch 1: train 1.6483 val 1.6728 best 1.6728 at 1 (1.2 s)
+  seed 0 epoch 5: train 1.4444 val 1.6209 best 1.6209 at 5 (1.0 s)
+  seed 0 epoch 10: train 1.4056 val 1.6220 best 1.6167 at 9 (1.0 s)
+  seed 0 epoch 15: train 1.3881 val 1.6292 best 1.6167 at 9 (1.0 s)
+  seed 0 epoch 20: train 1.3763 val 1.6312 best 1.6167 at 9 (1.0 s)
+  seed 0 epoch 25: train 1.3687 val 1.6427 best 1.6167 at 9 (1.3 s)
+  seed 0: stopped at epoch 29, best epoch 9, val 1.6167
+V1_fold3
+  seed 1 epoch 0: train 2.0239 val 2.1448
+  seed 1 epoch 1: train 1.6534 val 1.6778 best 1.6778 at 1 (1.1 s)
+  seed 1 epoch 5: train 1.4420 val 1.6233 best 1.6233 at 5 (1.1 s)
+  seed 1 epoch 10: train 1.4075 val 1.6187 best 1.6154 at 8 (1.0 s)
+  seed 1 epoch 15: train 1.3887 val 1.6193 best 1.6103 at 14 (1.1 s)
+  seed 1 epoch 20: train 1.3780 val 1.6246 best 1.6103 at 14 (1.1 s)
+  seed 1 epoch 25: train 1.3684 val 1.6432 best 1.6103 at 14 (1.2 s)
+  seed 1 epoch 30: train 1.3634 val 1.6451 best 1.6103 at 14 (1.2 s)
+  seed 1: stopped at epoch 34, best epoch 14, val 1.6103
+V1_fold3
+  seed 2 epoch 0: train 2.0239 val 2.1448
+  seed 2 epoch 1: train 1.6490 val 1.6749 best 1.6749 at 1 (1.1 s)
+  seed 2 epoch 5: train 1.4418 val 1.6187 best 1.6187 at 5 (1.1 s)
+  seed 2 epoch 10: train 1.4059 val 1.6141 best 1.6070 at 6 (1.1 s)
+  seed 2 epoch 15: train 1.3898 val 1.6253 best 1.6070 at 6 (1.0 s)
+  seed 2 epoch 20: train 1.3777 val 1.6205 best 1.6070 at 6 (1.0 s)
+  seed 2 epoch 25: train 1.3696 val 1.6338 best 1.6070 at 6 (1.0 s)
+  seed 2: stopped at epoch 26, best epoch 6, val 1.6070
+VAL V1_fold3: best validation loss by seed 1.6167, 1.6103, 1.6070; best epoch 9, 14, 6
+V1_fold4: train 55848 hours, val 8760; D6 scale foF2 1.162, hmF2 33.893; check held-out labels in training 0 -> match
+V1_fold4
+  seed 0 epoch 0: train 2.0212 val 2.0945
+  seed 0 epoch 1: train 1.6422 val 1.6194 best 1.6194 at 1 (1.1 s)
+  seed 0 epoch 5: train 1.4346 val 1.5751 best 1.5751 at 5 (1.0 s)
+  seed 0 epoch 10: train 1.3996 val 1.5829 best 1.5751 at 5 (1.0 s)
+  seed 0 epoch 15: train 1.3812 val 1.6005 best 1.5751 at 5 (1.0 s)
+  seed 0 epoch 20: train 1.3714 val 1.6000 best 1.5751 at 5 (1.0 s)
+  seed 0 epoch 25: train 1.3625 val 1.6182 best 1.5751 at 5 (1.0 s)
+  seed 0: stopped at epoch 25, best epoch 5, val 1.5751
+V1_fold4
+  seed 1 epoch 0: train 2.0212 val 2.0945
+  seed 1 epoch 1: train 1.6470 val 1.6266 best 1.6266 at 1 (1.1 s)
+  seed 1 epoch 5: train 1.4360 val 1.5918 best 1.5899 at 3 (1.0 s)
+  seed 1 epoch 10: train 1.3981 val 1.5805 best 1.5800 at 7 (1.0 s)
+  seed 1 epoch 15: train 1.3791 val 1.5869 best 1.5800 at 7 (1.0 s)
+  seed 1 epoch 20: train 1.3691 val 1.6005 best 1.5800 at 7 (1.1 s)
+  seed 1 epoch 25: train 1.3611 val 1.6053 best 1.5800 at 7 (1.0 s)
+  seed 1: stopped at epoch 27, best epoch 7, val 1.5800
+V1_fold4
+  seed 2 epoch 0: train 2.0212 val 2.0945
+  seed 2 epoch 1: train 1.6432 val 1.6340 best 1.6340 at 1 (1.0 s)
+  seed 2 epoch 5: train 1.4350 val 1.5779 best 1.5779 at 5 (1.1 s)
+  seed 2 epoch 10: train 1.3985 val 1.5943 best 1.5779 at 5 (1.1 s)
+  seed 2 epoch 15: train 1.3814 val 1.5910 best 1.5779 at 5 (1.0 s)
+  seed 2 epoch 20: train 1.3694 val 1.5976 best 1.5779 at 5 (1.0 s)
+  seed 2 epoch 25: train 1.3627 val 1.6047 best 1.5779 at 5 (1.0 s)
+  seed 2: stopped at epoch 25, best epoch 5, val 1.5779
+VAL V1_fold4: best validation loss by seed 1.5751, 1.5800, 1.5779; best epoch 5, 7, 5
+V1_fold5: train 55674 hours, val 8760; D6 scale foF2 1.158, hmF2 32.472; check held-out labels in training 0 -> match
+V1_fold5
+  seed 0 epoch 0: train 2.0265 val 1.8149
+  seed 0 epoch 1: train 1.6297 val 1.3150 best 1.3150 at 1 (1.1 s)
+  seed 0 epoch 5: train 1.4186 val 1.2545 best 1.2545 at 5 (1.0 s)
+  seed 0 epoch 10: train 1.3835 val 1.2572 best 1.2536 at 7 (1.0 s)
+  seed 0 epoch 15: train 1.3670 val 1.2601 best 1.2536 at 7 (1.0 s)
+  seed 0 epoch 20: train 1.3544 val 1.2598 best 1.2532 at 19 (1.0 s)
+  seed 0 epoch 25: train 1.3469 val 1.2733 best 1.2532 at 19 (1.2 s)
+  seed 0 epoch 30: train 1.3406 val 1.2712 best 1.2532 at 19 (1.0 s)
+  seed 0 epoch 35: train 1.3362 val 1.2920 best 1.2532 at 19 (1.0 s)
+  seed 0: stopped at epoch 39, best epoch 19, val 1.2532
+V1_fold5
+  seed 1 epoch 0: train 2.0265 val 1.8149
+  seed 1 epoch 1: train 1.6307 val 1.3153 best 1.3153 at 1 (1.0 s)
+  seed 1 epoch 5: train 1.4189 val 1.2642 best 1.2624 at 3 (1.1 s)
+  seed 1 epoch 10: train 1.3855 val 1.2515 best 1.2464 at 9 (1.0 s)
+  seed 1 epoch 15: train 1.3676 val 1.2609 best 1.2464 at 9 (1.0 s)
+  seed 1 epoch 20: train 1.3551 val 1.2707 best 1.2464 at 9 (1.1 s)
+  seed 1 epoch 25: train 1.3466 val 1.2689 best 1.2464 at 9 (1.1 s)
+  seed 1: stopped at epoch 29, best epoch 9, val 1.2464
+V1_fold5
+  seed 2 epoch 0: train 2.0265 val 1.8149
+  seed 2 epoch 1: train 1.6317 val 1.3250 best 1.3250 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4187 val 1.2585 best 1.2585 at 5 (1.0 s)
+  seed 2 epoch 10: train 1.3836 val 1.2532 best 1.2479 at 6 (1.0 s)
+  seed 2 epoch 15: train 1.3671 val 1.2574 best 1.2479 at 6 (1.0 s)
+  seed 2 epoch 20: train 1.3556 val 1.2630 best 1.2479 at 6 (1.0 s)
+  seed 2 epoch 25: train 1.3475 val 1.2881 best 1.2479 at 6 (1.0 s)
+  seed 2: stopped at epoch 26, best epoch 6, val 1.2479
+VAL V1_fold5: best validation loss by seed 1.2532, 1.2464, 1.2479; best epoch 19, 9, 6
+check V1 against E010 held-out RMSE, every station and seed: max |difference| 2.13e-14 -> match
+V2: 59 stations; standardization rows 63911; test hours 17520
+V2_seen: train 63911 hours, val 8760; D6 scale foF2 1.155, hmF2 34.819; check held-out labels in training 0 -> match
+V2_seen
+  seed 0 epoch 0: train 2.0246 val 1.9913
+  seed 0 epoch 1: train 1.6552 val 1.5478 best 1.5478 at 1 (1.3 s)
+  seed 0 epoch 5: train 1.4626 val 1.5002 best 1.5002 at 5 (1.3 s)
+  seed 0 epoch 10: train 1.4301 val 1.5062 best 1.4905 at 7 (1.6 s)
+  seed 0 epoch 15: train 1.4148 val 1.4938 best 1.4905 at 7 (1.4 s)
+  seed 0 epoch 20: train 1.4048 val 1.5058 best 1.4905 at 7 (1.3 s)
+  seed 0 epoch 25: train 1.3975 val 1.5064 best 1.4905 at 7 (1.3 s)
+  seed 0: stopped at epoch 27, best epoch 7, val 1.4905
+V2_seen
+  seed 1 epoch 0: train 2.0246 val 1.9913
+  seed 1 epoch 1: train 1.6571 val 1.5604 best 1.5604 at 1 (1.5 s)
+  seed 1 epoch 5: train 1.4628 val 1.5176 best 1.5092 at 4 (1.4 s)
+  seed 1 epoch 10: train 1.4314 val 1.5060 best 1.4939 at 7 (1.3 s)
+  seed 1 epoch 15: train 1.4159 val 1.5178 best 1.4939 at 7 (1.4 s)
+  seed 1 epoch 20: train 1.4054 val 1.5112 best 1.4939 at 7 (1.9 s)
+  seed 1 epoch 25: train 1.3983 val 1.5159 best 1.4939 at 7 (1.5 s)
+  seed 1: stopped at epoch 27, best epoch 7, val 1.4939
+V2_seen
+  seed 2 epoch 0: train 2.0246 val 1.9913
+  seed 2 epoch 1: train 1.6561 val 1.5651 best 1.5651 at 1 (1.5 s)
+  seed 2 epoch 5: train 1.4614 val 1.4972 best 1.4972 at 5 (1.3 s)
+  seed 2 epoch 10: train 1.4299 val 1.4933 best 1.4933 at 10 (1.4 s)
+  seed 2 epoch 15: train 1.4142 val 1.5045 best 1.4933 at 10 (1.3 s)
+  seed 2 epoch 20: train 1.4050 val 1.5109 best 1.4933 at 10 (1.5 s)
+  seed 2 epoch 25: train 1.3976 val 1.5068 best 1.4933 at 10 (1.4 s)
+  seed 2 epoch 30: train 1.3914 val 1.5074 best 1.4933 at 10 (1.4 s)
+  seed 2: stopped at epoch 30, best epoch 10, val 1.4933
+VAL V2_seen: best validation loss by seed 1.4905, 1.4939, 1.4933; best epoch 7, 7, 10
+V2_fold1: train 63703 hours, val 8760; D6 scale foF2 1.167, hmF2 35.380; check held-out labels in training 0 -> match
+V2_fold1
+  seed 0 epoch 0: train 2.0290 val 2.0670
+  seed 0 epoch 1: train 1.6524 val 1.6158 best 1.6158 at 1 (1.5 s)
+  seed 0 epoch 5: train 1.4551 val 1.5641 best 1.5641 at 5 (1.4 s)
+  seed 0 epoch 10: train 1.4185 val 1.5685 best 1.5569 at 9 (1.4 s)
+  seed 0 epoch 15: train 1.4011 val 1.5645 best 1.5569 at 9 (1.3 s)
+  seed 0 epoch 20: train 1.3894 val 1.5678 best 1.5522 at 19 (1.3 s)
+  seed 0 epoch 25: train 1.3818 val 1.5710 best 1.5522 at 19 (1.3 s)
+  seed 0 epoch 30: train 1.3757 val 1.5718 best 1.5522 at 19 (1.4 s)
+  seed 0 epoch 35: train 1.3708 val 1.5740 best 1.5522 at 19 (1.3 s)
+  seed 0: stopped at epoch 39, best epoch 19, val 1.5522
+V2_fold1
+  seed 1 epoch 0: train 2.0290 val 2.0670
+  seed 1 epoch 1: train 1.6555 val 1.6173 best 1.6173 at 1 (1.6 s)
+  seed 1 epoch 5: train 1.4531 val 1.5505 best 1.5505 at 5 (1.3 s)
+  seed 1 epoch 10: train 1.4191 val 1.5596 best 1.5505 at 5 (1.3 s)
+  seed 1 epoch 15: train 1.4022 val 1.5590 best 1.5505 at 5 (1.4 s)
+  seed 1 epoch 20: train 1.3916 val 1.5724 best 1.5505 at 5 (1.3 s)
+  seed 1 epoch 25: train 1.3824 val 1.5778 best 1.5505 at 5 (1.3 s)
+  seed 1: stopped at epoch 25, best epoch 5, val 1.5505
+V2_fold1
+  seed 2 epoch 0: train 2.0290 val 2.0670
+  seed 2 epoch 1: train 1.6490 val 1.6192 best 1.6192 at 1 (1.3 s)
+  seed 2 epoch 5: train 1.4506 val 1.5592 best 1.5592 at 5 (1.3 s)
+  seed 2 epoch 10: train 1.4164 val 1.5561 best 1.5521 at 9 (1.3 s)
+  seed 2 epoch 15: train 1.3987 val 1.5606 best 1.5521 at 9 (1.3 s)
+  seed 2 epoch 20: train 1.3884 val 1.5553 best 1.5521 at 9 (1.5 s)
+  seed 2 epoch 25: train 1.3807 val 1.5620 best 1.5521 at 9 (1.3 s)
+  seed 2: stopped at epoch 29, best epoch 9, val 1.5521
+VAL V2_fold1: best validation loss by seed 1.5522, 1.5505, 1.5521; best epoch 19, 5, 9
+V2_fold2: train 62784 hours, val 8760; D6 scale foF2 1.157, hmF2 34.597; check held-out labels in training 0 -> match
+V2_fold2
+  seed 0 epoch 0: train 2.0292 val 1.9951
+  seed 0 epoch 1: train 1.6631 val 1.6253 best 1.6253 at 1 (1.4 s)
+  seed 0 epoch 5: train 1.4626 val 1.5716 best 1.5716 at 5 (1.8 s)
+  seed 0 epoch 10: train 1.4281 val 1.5725 best 1.5676 at 7 (1.3 s)
+  seed 0 epoch 15: train 1.4121 val 1.5630 best 1.5630 at 15 (1.3 s)
+  seed 0 epoch 20: train 1.4025 val 1.5669 best 1.5630 at 15 (1.3 s)
+  seed 0 epoch 25: train 1.3934 val 1.5698 best 1.5630 at 15 (1.3 s)
+  seed 0 epoch 30: train 1.3893 val 1.5714 best 1.5630 at 15 (1.3 s)
+  seed 0 epoch 35: train 1.3845 val 1.5800 best 1.5630 at 15 (1.4 s)
+  seed 0: stopped at epoch 35, best epoch 15, val 1.5630
+V2_fold2
+  seed 1 epoch 0: train 2.0292 val 1.9951
+  seed 1 epoch 1: train 1.6691 val 1.6367 best 1.6367 at 1 (1.4 s)
+  seed 1 epoch 5: train 1.4638 val 1.5863 best 1.5853 at 4 (1.3 s)
+  seed 1 epoch 10: train 1.4297 val 1.5703 best 1.5652 at 8 (1.4 s)
+  seed 1 epoch 15: train 1.4120 val 1.5724 best 1.5627 at 11 (1.4 s)
+  seed 1 epoch 20: train 1.4012 val 1.5739 best 1.5627 at 11 (1.3 s)
+  seed 1 epoch 25: train 1.3921 val 1.5688 best 1.5613 at 23 (1.4 s)
+  seed 1 epoch 30: train 1.3867 val 1.5705 best 1.5613 at 23 (1.3 s)
+  seed 1 epoch 35: train 1.3819 val 1.5665 best 1.5613 at 23 (1.5 s)
+  seed 1 epoch 40: train 1.3781 val 1.5753 best 1.5613 at 23 (1.3 s)
+  seed 1: stopped at epoch 43, best epoch 23, val 1.5613
+V2_fold2
+  seed 2 epoch 0: train 2.0292 val 1.9951
+  seed 2 epoch 1: train 1.6641 val 1.6262 best 1.6262 at 1 (1.4 s)
+  seed 2 epoch 5: train 1.4609 val 1.5874 best 1.5818 at 3 (1.3 s)
+  seed 2 epoch 10: train 1.4274 val 1.5658 best 1.5658 at 10 (1.3 s)
+  seed 2 epoch 15: train 1.4115 val 1.5691 best 1.5658 at 10 (1.3 s)
+  seed 2 epoch 20: train 1.4004 val 1.5767 best 1.5658 at 10 (1.3 s)
+  seed 2 epoch 25: train 1.3920 val 1.5920 best 1.5658 at 10 (1.4 s)
+  seed 2 epoch 30: train 1.3866 val 1.5903 best 1.5658 at 10 (1.3 s)
+  seed 2: stopped at epoch 30, best epoch 10, val 1.5658
+VAL V2_fold2: best validation loss by seed 1.5630, 1.5613, 1.5658; best epoch 15, 23, 10
+V2_fold3: train 63797 hours, val 8760; D6 scale foF2 1.148, hmF2 35.464; check held-out labels in training 0 -> match
+V2_fold3
+  seed 0 epoch 0: train 2.0230 val 2.0523
+  seed 0 epoch 1: train 1.6477 val 1.6026 best 1.6026 at 1 (1.5 s)
+  seed 0 epoch 5: train 1.4513 val 1.5557 best 1.5520 at 4 (1.4 s)
+  seed 0 epoch 10: train 1.4143 val 1.5474 best 1.5394 at 8 (1.3 s)
+  seed 0 epoch 15: train 1.3967 val 1.5459 best 1.5394 at 8 (1.4 s)
+  seed 0 epoch 20: train 1.3858 val 1.5533 best 1.5394 at 8 (1.3 s)
+  seed 0 epoch 25: train 1.3785 val 1.5578 best 1.5394 at 8 (1.5 s)
+  seed 0: stopped at epoch 28, best epoch 8, val 1.5394
+V2_fold3
+  seed 1 epoch 0: train 2.0230 val 2.0523
+  seed 1 epoch 1: train 1.6522 val 1.6058 best 1.6058 at 1 (1.4 s)
+  seed 1 epoch 5: train 1.4482 val 1.5442 best 1.5442 at 5 (1.5 s)
+  seed 1 epoch 10: train 1.4150 val 1.5492 best 1.5442 at 5 (1.4 s)
+  seed 1 epoch 15: train 1.3978 val 1.5538 best 1.5440 at 13 (1.4 s)
+  seed 1 epoch 20: train 1.3866 val 1.5518 best 1.5440 at 13 (1.4 s)
+  seed 1 epoch 25: train 1.3792 val 1.5620 best 1.5440 at 13 (1.5 s)
+  seed 1 epoch 30: train 1.3736 val 1.5709 best 1.5440 at 13 (1.4 s)
+  seed 1: stopped at epoch 33, best epoch 13, val 1.5440
+V2_fold3
+  seed 2 epoch 0: train 2.0230 val 2.0523
+  seed 2 epoch 1: train 1.6481 val 1.6010 best 1.6010 at 1 (1.4 s)
+  seed 2 epoch 5: train 1.4484 val 1.5483 best 1.5468 at 4 (1.4 s)
+  seed 2 epoch 10: train 1.4142 val 1.5478 best 1.5429 at 7 (1.4 s)
+  seed 2 epoch 15: train 1.3980 val 1.5487 best 1.5429 at 7 (1.5 s)
+  seed 2 epoch 20: train 1.3865 val 1.5500 best 1.5427 at 17 (1.6 s)
+  seed 2 epoch 25: train 1.3789 val 1.5551 best 1.5427 at 17 (1.5 s)
+  seed 2 epoch 30: train 1.3739 val 1.5559 best 1.5427 at 17 (1.4 s)
+  seed 2 epoch 35: train 1.3687 val 1.5655 best 1.5427 at 17 (1.4 s)
+  seed 2: stopped at epoch 37, best epoch 17, val 1.5427
+VAL V2_fold3: best validation loss by seed 1.5394, 1.5440, 1.5427; best epoch 8, 13, 17
+V2_fold4: train 63880 hours, val 8760; D6 scale foF2 1.153, hmF2 34.905; check held-out labels in training 0 -> match
+V2_fold4
+  seed 0 epoch 0: train 2.0197 val 2.0703
+  seed 0 epoch 1: train 1.6429 val 1.6152 best 1.6152 at 1 (1.5 s)
+  seed 0 epoch 5: train 1.4394 val 1.5671 best 1.5671 at 5 (1.7 s)
+  seed 0 epoch 10: train 1.4043 val 1.5622 best 1.5583 at 9 (1.6 s)
+  seed 0 epoch 15: train 1.3882 val 1.5772 best 1.5582 at 13 (1.4 s)
+  seed 0 epoch 20: train 1.3774 val 1.5772 best 1.5582 at 13 (1.4 s)
+  seed 0 epoch 25: train 1.3695 val 1.5827 best 1.5582 at 13 (1.4 s)
+  seed 0 epoch 30: train 1.3634 val 1.5794 best 1.5582 at 13 (1.7 s)
+  seed 0: stopped at epoch 33, best epoch 13, val 1.5582
+V2_fold4
+  seed 1 epoch 0: train 2.0197 val 2.0703
+  seed 1 epoch 1: train 1.6419 val 1.6131 best 1.6131 at 1 (1.6 s)
+  seed 1 epoch 5: train 1.4398 val 1.5666 best 1.5666 at 5 (1.4 s)
+  seed 1 epoch 10: train 1.4050 val 1.5803 best 1.5661 at 9 (1.4 s)
+  seed 1 epoch 15: train 1.3884 val 1.5806 best 1.5661 at 9 (1.3 s)
+  seed 1 epoch 20: train 1.3767 val 1.5820 best 1.5661 at 9 (1.4 s)
+  seed 1 epoch 25: train 1.3691 val 1.5916 best 1.5661 at 9 (1.4 s)
+  seed 1: stopped at epoch 29, best epoch 9, val 1.5661
+V2_fold4
+  seed 2 epoch 0: train 2.0197 val 2.0703
+  seed 2 epoch 1: train 1.6411 val 1.6286 best 1.6286 at 1 (1.5 s)
+  seed 2 epoch 5: train 1.4362 val 1.5658 best 1.5658 at 5 (1.5 s)
+  seed 2 epoch 10: train 1.4026 val 1.5668 best 1.5649 at 6 (1.6 s)
+  seed 2 epoch 15: train 1.3873 val 1.5739 best 1.5649 at 6 (1.3 s)
+  seed 2 epoch 20: train 1.3764 val 1.5869 best 1.5649 at 6 (1.3 s)
+  seed 2 epoch 25: train 1.3696 val 1.5888 best 1.5649 at 6 (1.3 s)
+  seed 2: stopped at epoch 26, best epoch 6, val 1.5649
+VAL V2_fold4: best validation loss by seed 1.5582, 1.5661, 1.5649; best epoch 13, 9, 6
+V2_fold5: train 55791 hours, val 8760; D6 scale foF2 1.149, hmF2 33.760; check held-out labels in training 0 -> match
+V2_fold5
+  seed 0 epoch 0: train 2.0246 val 1.7901
+  seed 0 epoch 1: train 1.6429 val 1.3164 best 1.3164 at 1 (1.4 s)
+  seed 0 epoch 5: train 1.4315 val 1.2590 best 1.2590 at 5 (1.2 s)
+  seed 0 epoch 10: train 1.3958 val 1.2507 best 1.2507 at 10 (1.2 s)
+  seed 0 epoch 15: train 1.3783 val 1.2619 best 1.2505 at 11 (1.2 s)
+  seed 0 epoch 20: train 1.3680 val 1.2557 best 1.2505 at 11 (1.3 s)
+  seed 0 epoch 25: train 1.3593 val 1.2688 best 1.2505 at 11 (1.2 s)
+  seed 0 epoch 30: train 1.3527 val 1.2727 best 1.2505 at 11 (1.2 s)
+  seed 0: stopped at epoch 31, best epoch 11, val 1.2505
+V2_fold5
+  seed 1 epoch 0: train 2.0246 val 1.7901
+  seed 1 epoch 1: train 1.6458 val 1.3143 best 1.3143 at 1 (1.3 s)
+  seed 1 epoch 5: train 1.4311 val 1.2583 best 1.2583 at 5 (1.2 s)
+  seed 1 epoch 10: train 1.3976 val 1.2533 best 1.2483 at 7 (1.2 s)
+  seed 1 epoch 15: train 1.3801 val 1.2580 best 1.2483 at 7 (1.2 s)
+  seed 1 epoch 20: train 1.3692 val 1.2708 best 1.2483 at 7 (1.2 s)
+  seed 1 epoch 25: train 1.3623 val 1.2740 best 1.2483 at 7 (1.2 s)
+  seed 1: stopped at epoch 27, best epoch 7, val 1.2483
+V2_fold5
+  seed 2 epoch 0: train 2.0246 val 1.7901
+  seed 2 epoch 1: train 1.6416 val 1.3235 best 1.3235 at 1 (1.2 s)
+  seed 2 epoch 5: train 1.4298 val 1.2635 best 1.2613 at 4 (1.2 s)
+  seed 2 epoch 10: train 1.3942 val 1.2588 best 1.2507 at 6 (1.2 s)
+  seed 2 epoch 15: train 1.3771 val 1.2639 best 1.2507 at 6 (1.2 s)
+  seed 2 epoch 20: train 1.3661 val 1.2670 best 1.2507 at 6 (1.2 s)
+  seed 2 epoch 25: train 1.3586 val 1.2586 best 1.2507 at 6 (1.2 s)
+  seed 2: stopped at epoch 26, best epoch 6, val 1.2507
+VAL V2_fold5: best validation loss by seed 1.2505, 1.2483, 1.2507; best epoch 11, 7, 6
+readout on test years
+foF2 all Gakona: held-out share v1 -0.322, -0.373, -0.343; v2 +0.147, +0.146, +0.116; delta median +0.469, up in 3 of 3 seeds -> improves; seen in v2 +0.135, +0.186, +0.194
+foF2 all Tromso: held-out share v1 -0.478, -0.377, -0.381; v2 +0.201, +0.210, +0.212; delta median +0.593, up in 3 of 3 seeds -> improves; seen in v2 +0.306, +0.310, +0.321
+foF2 all Jang Bogo: held-out share v1 -0.620, -0.405, -0.512; v2 -0.287, -0.505, -0.143; delta median +0.332, up in 2 of 3 seeds (control); seen in v2 +0.554, +0.560, +0.555
+HYPOTHESIS foF2 all: Gakona improves, Tromso improves -> holds
+foF2 all against E012's mid-latitude interval, v2 held-out medians: Gakona 273 km share +0.146 (seen +0.186) vs [+0.070, +0.613] inside; Tromso 197 km share +0.210 (seen +0.310) vs [+0.074, +0.618] inside; Jang Bogo 3626 km share -0.287 (seen +0.555) vs [-0.172, +0.412] below; Eielson 273 km share +0.321 (seen +0.428) vs [+0.070, +0.613] inside; Murmansk 138 km share +0.303 (seen +0.328) vs [+0.078, +0.622] inside; Sodankyla 266 km share +0.283 (seen +0.303) vs [+0.070, +0.613] inside; Thule 1310 km share +0.094 (seen +0.430) vs [+0.004, +0.542] inside; Yakutsk 2022 km share +0.524 (seen +0.613) vs [-0.046, +0.498] above
+foF2 all mid-latitude stations: v2 held-out beats v1 at [24, 30, 16] of 42; median delta +0.002
+foF2 G1 Gakona: held-out share v1 -0.057, -0.232, -0.095; v2 +0.187, +0.181, +0.138; delta median +0.244, up in 3 of 3 seeds -> improves; seen in v2 +0.253, +0.177, +0.227
+foF2 G1 Tromso: held-out share v1 -0.326, -0.217, -0.268; v2 +0.264, +0.271, +0.274; delta median +0.542, up in 3 of 3 seeds -> improves; seen in v2 +0.380, +0.389, +0.405
+foF2 G1 Jang Bogo: held-out share v1 -0.464, -0.350, -0.521; v2 -0.395, -0.459, -0.301; delta median +0.070, up in 2 of 3 seeds (control); seen in v2 +0.435, +0.400, +0.417
+SECONDARY foF2 G1: Gakona improves, Tromso improves -> holds
+foF2 G1 against E012's mid-latitude interval, v2 held-out medians: Gakona 273 km share +0.181 (seen +0.227) vs [+0.078, +0.570] inside; Tromso 197 km share +0.271 (seen +0.389) vs [+0.082, +0.575] inside; Jang Bogo 3626 km share -0.395 (seen +0.417) vs [-0.143, +0.385] below; Eielson 273 km share +0.654 (seen +0.628) vs [+0.078, +0.570] above; Murmansk 138 km share +0.466 (seen +0.425) vs [+0.085, +0.579] inside; Sodankyla 266 km share +0.491 (seen +0.481) vs [+0.078, +0.571] inside; Thule 1310 km share -0.606 (seen +0.088) vs [+0.017, +0.505] below; Yakutsk 2022 km share +0.574 (seen +0.629) vs [-0.028, +0.465] above
+foF2 G1 mid-latitude stations: v2 held-out beats v1 at [22, 26, 19] of 41; median delta +0.005
+hmF2 all Gakona: held-out share v1 -0.125, -0.124, -0.061; v2 +0.429, +0.390, +0.416; delta median +0.514, up in 3 of 3 seeds -> improves; seen in v2 +0.398, +0.330, +0.376
+hmF2 all Tromso: held-out share v1 -0.315, -0.272, -0.271; v2 -0.041, -0.002, -0.025; delta median +0.270, up in 3 of 3 seeds -> improves; seen in v2 +0.119, +0.122, +0.112
+hmF2 all Jang Bogo: held-out share v1 +0.239, +0.117, +0.171; v2 -0.355, -0.401, -0.327; delta median -0.519, up in 0 of 3 seeds (control); seen in v2 +0.635, +0.638, +0.641
+SECONDARY hmF2 all: Gakona improves, Tromso improves -> holds
+hmF2 all against E012's mid-latitude interval, v2 held-out medians: Gakona 273 km share +0.416 (seen +0.376) vs [-0.173, +0.363] above; Tromso 197 km share -0.025 (seen +0.119) vs [-0.171, +0.367] inside; Jang Bogo 3626 km share -0.355 (seen +0.638) vs [-0.319, +0.257] below; Eielson 273 km share +0.012 (seen +0.303) vs [-0.173, +0.363] inside; Sodankyla 266 km share +0.063 (seen +0.122) vs [-0.173, +0.364] inside; Thule 1310 km share -0.658 (seen +0.128) vs [-0.210, +0.322] below; Yakutsk 2022 km share +0.219 (seen +0.291) vs [-0.239, +0.298] inside
+hmF2 all mid-latitude stations: v2 held-out beats v1 at [18, 15, 18] of 41; median delta -0.004
+hmF2 G1 Gakona: held-out share v1 +0.031, +0.036, +0.132; v2 +0.518, +0.479, +0.518; delta median +0.443, up in 3 of 3 seeds -> improves; seen in v2 +0.482, +0.430, +0.456
+hmF2 G1 Tromso: held-out share v1 -0.384, -0.310, -0.269; v2 -0.102, -0.020, -0.050; delta median +0.282, up in 3 of 3 seeds -> improves; seen in v2 +0.075, +0.118, +0.097
+hmF2 G1 Jang Bogo: held-out share v1 +0.312, +0.175, +0.242; v2 -0.147, -0.151, -0.187; delta median -0.430, up in 0 of 3 seeds (control); seen in v2 +0.618, +0.604, +0.617
+SECONDARY hmF2 G1: Gakona improves, Tromso improves -> holds
+hmF2 G1 against E012's mid-latitude interval, v2 held-out medians: Gakona 273 km share +0.518 (seen +0.456) vs [-0.103, +0.467] above; Tromso 197 km share -0.050 (seen +0.097) vs [-0.098, +0.473] inside; Jang Bogo 3626 km share -0.151 (seen +0.617) vs [-0.367, +0.244] inside; Eielson 273 km share +0.081 (seen +0.289) vs [-0.103, +0.467] inside; Sodankyla 266 km share -0.069 (seen +0.032) vs [-0.102, +0.467] inside; Thule 1310 km share -0.449 (seen +0.230) vs [-0.176, +0.389] below; Yakutsk 2022 km share +0.073 (seen +0.168) vs [-0.230, +0.340] inside
+hmF2 G1 mid-latitude stations: v2 held-out beats v1 at [14, 9, 14] of 38; median delta -0.005
+wrote data/e014/per_station.csv and summary.json; total 23.4 min

@@ -321,3 +321,34 @@ would let test stations choose the kept epoch.
 Scope: the station-axis design for E010 and later transfer records. The
 year split and the folds are v1's, unchanged. Storm readouts inside it use
 D14's G1 windows.
+
+## D16: splits v2 adds high-latitude stations to the station folds
+
+Decision: `splits/v2.json`, written once by `scripts/make_splits_v2.py`,
+copies v1's year split, storm split, headline stations and 5 folds
+unchanged, and adds 10 stations to the folds: EI764 Eielson, KI167 Kiruna,
+KS759 King Salmon, LO168 Lovozero, MM168 Murmansk, NO369 Norilsk, SMJ67
+Sondrestrom, SO166 Sodankyla, THJ77 Thule and YA462 Yakutsk. A candidate
+joins if it has 500 or more hours with a valid foF2 label in the year
+split's train hours; all 10 do. In alphabetical order each goes to the fold
+whose nearest member is farthest from it. Their labels live in
+`data/labels_highlat/`, apart from `data/labels/`. LO168, MM168 and SO166
+are placed from their own SAO file headers (`scripts/place_from_sao.py`),
+which reproduce EI764's inventory position exactly; v2 stores every added
+station's coordinates. v1 stays as it is for every earlier record.
+
+Evidence: decided by the user on 2026-11-30, after E012 found held-out
+high-latitude stations fall below the mid-latitude distance trend while the
+seen network does not. In v1 the 3 high-latitude stations are 1,804 to
+3,626 km from any training station. In v2 Gakona's nearest other-fold
+station is Eielson at 273 km and Tromso's is Kiruna at 197 km. Jang Bogo's
+stays HO54K at 3,626 km. The added stations have fewer than 9 years of
+2010 to 2020, the v1 cut, so they enter by hours, not years.
+
+Scope: the station axis only, for transfer records from E014 on. Rule
+choices made with label counts and positions, never with model results.
+The 72 h gap and the year split are v1's. MM168's header gives whole
+degrees (69.0, 33.0), so its position is good to about 50 km. The fetch
+dropped days under NOAA rate limits (`notes/data_sources.md`); the added
+files were refetched until their day counts matched NOAA's listings, except
+4 station-years whose listed days hold no file.
