@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 16:10 MST.
+Updated 2026-12-01 15:56 MST.
 
 ## Baseline
 
@@ -231,17 +231,18 @@ GitHub release attachment). The fetch layer is fixed (429s retried).
   2024 and validation is 2014 and 2017. `splits/v4.json` keeps v3's 103
   stations and folds: foF2 hours train 3,487,360, validation 783,657,
   test 448,431; 260 G1 events (train 181, val 32, test 47). v3 is unused.
-- E015 re-baselined on v4, scored on validation only: rung 2 beats rung 0
-  at 63 of 84 stations on foF2 (hypothesis holds). Bars: rung 2 1.104 MHz
-  and 31.73 km, rung 0 1.145 MHz on the held-out folds.
+- E015 re-baselined on v4, scored on validation only, with D19's screen:
+  rung 2 beats rung 0 at 64 of 84 stations on foF2 (hypothesis holds).
+  Bars: rung 2 1.077 MHz and 31.73 km, rung 0 1.125 MHz on the held-out
+  folds. Pins: rung 0 and 2 validation medians 1.125 and 1.077 MHz,
+  32.518 and 31.729 km.
   `scripts/final_data.py` loads the final dataset with test labels blanked
   and caches it in `data/final/`.
-- Label quality: 4 station-years have more than 20% of daytime foF2 below
-  2 MHz (AS237 2014 and 2015, KB548 2014, TK356 2014; AS237's rung 0 RMSE
-  is 6.9 MHz in 2014). Whether to screen them before training is open
-  question 10.
+- D19 screens station-years with more than 20% of daytime foF2 below
+  2 MHz; it drops AS237 2014 and 2015, KB548 2014 and TK356 2014, none in
+  the test years.
 
-Next: decide the label screen, then write the final model script on
+Next: write the final model script on
 `final_data.py` (D12 inputs, MLP, early stopping on 2014 and 2017,
 checks against E015's pins) and the scorecard. The IRTAM comparison is
 dropped.
@@ -377,11 +378,9 @@ Queued, no order set:
    real-time Dst or AE covers 2010 to 2020. OMNI2's AE for 1990 to 2020 is
    itself provisional, not final, so every training year of AE is
    provisional; Dst is final through 2020.
-10. Should implausible labels be screened before the final model trains?
-   4 station-years have more than 20% of daytime foF2 below 2 MHz (AS237
-   2014 and 2015, KB548 2014, TK356 2014), 6 above 5% (trap 7 in
-   `notes/data_sources.md`). A label-only rule, set before any network
-   result, could drop station-years above a cut. Needs a decision.
+10. Answered by D19 on 2026-12-01: station-years with more than 20% of
+   daytime foF2 below 2 MHz are dropped (4 of 827; trap 7 in
+   `notes/data_sources.md`).
 
 Open questions 1, 2, 3 and 5 in `notes/method.md` also stand. Its question 4,
 geomagnetic against solar, has a first answer in E001, and its question 5,

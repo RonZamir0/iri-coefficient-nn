@@ -11,7 +11,8 @@ drivers file change.
 
 The test years are locked by D17. load(lock_test=True) blanks every label in
 a test year or a test-labelled hour, which every script but the final
-scorecard must ask for.
+scorecard must ask for. Before that, D19's screen blanks whole station-years
+whose daytime foF2 is not physical; load logs each one it drops.
 
     PYTHONPATH=src python3 scripts/final_data.py      # build the cache, print a summary
 """
@@ -37,6 +38,7 @@ LABELS = "data/labels_full"
 DRIVERS = "data/drivers_full.parquet"
 CACHE = "data/final"
 WINDOW_DAYS = 1                  # D12
+SCREEN_MHZ, SCREEN_SHARE, SCREEN_MIN_HOURS = 2.0, 0.20, 50     # D19
 
 
 def stations(spec: dict):
@@ -44,6 +46,23 @@ def stations(spec: dict):
     codes = sorted(c for c, s in st.items() if s["admitted"])
     return (codes, np.array([st[c]["lat"] for c in codes]),
             np.array([st[c]["lon"] for c in codes]))
+
+
+def screen(hours, obs, lon):
+    """D19: (station index, year, share) for each station-year with more than
+    SCREEN_SHARE of its daytime (10 to 14 LT) foF2 hours below SCREEN_MHZ."""
+    lt = (hours.hour.to_numpy()[:, None] + lon[None, :] / 15.0) % 24
+    day = (lt >= 10) & (lt <= 14)
+    out = []
+    for y in np.unique(hours.year):
+        rows = hours.year == y
+        f, d = obs[0][rows], day[rows]
+        have = d & np.isfinite(f)
+        n = have.sum(0)
+        low = (have & (np.nan_to_num(f, nan=99.0) < SCREEN_MHZ)).sum(0)
+        for c in np.flatnonzero((n >= SCREEN_MIN_HOURS) & (low > SCREEN_SHARE * n)):
+            out.append((int(c), int(y), float(low[c] / n[c])))
+    return out
 
 
 def _key(codes, labels, drivers, years) -> str:
@@ -81,6 +100,10 @@ def load(splits=SPLITS, labels=LABELS, drivers=DRIVERS, cache=CACHE,
     obs = np.load(os.path.join(path, "obs.npy"))
     pyiri = np.load(os.path.join(path, "pyiri.npy"))
     fsh = np.load(os.path.join(path, "fsh.npy"), mmap_mode="r")
+    for c, y, share in screen(hours, obs, lon):
+        obs[:, hours.year == y, c] = np.nan
+        log(f"D19 screen: dropped {codes[c]} {y}, daytime foF2 below "
+            f"{SCREEN_MHZ:g} MHz in {share:.0%} of hours")
     if lock_test:
         lab = sp.time_labels(spec, "year", hours).to_numpy()
         locked = hours.year.isin(spec["year"][sp.TEST]) | (lab == sp.TEST)

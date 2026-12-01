@@ -62,10 +62,10 @@ loss curves to `brain/experiments/training/`.
 The final model's data (D17, D18): `data/labels_full` (refetched with a
 fixed fetcher, 98.5% of NOAA's listed days) and `splits/v4.json`, 103
 stations, 2010 to 2024, test 2023 and 2024 locked, validation 2014 and
-2017. Read it through `scripts/final_data.py`, which blanks test-year
-labels unless asked not to. Daily files barely exist before 2010, so
-2000 to 2009 is out. E015 re-baselined on it, on validation years only:
-rung 2 beats rung 0 at 63 of 84 stations, and its medians are the pins
+2017. Read it through `scripts/final_data.py`, which applies D19's label
+screen and blanks test-year labels unless asked not to. Daily files barely
+exist before 2010, so 2000 to 2009 is out. E015 re-baselined on it, on validation years only:
+rung 2 beats rung 0 at 64 of 84 stations, and its medians are the pins
 the final model's script must reproduce.
 `brain/state.md` has the current state and next action.
 

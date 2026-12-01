@@ -82,15 +82,16 @@ Starting commit: 5becb8c.
 PYTHONPATH=src python3 scripts/e015_final_baselines.py --out data/e015
 ```
 
-Outputs: `data/e015/` with per_station.csv, summary.json and run.log; the
-v3 run's files carry a `_v3` suffix. The loader's cache is
+Outputs: `data/e015/` with per_station.csv, summary.json and run.log from
+the screened rerun (below); the unscreened v4 run is in
+`data/e015/noscreen/` and the v3 run's files carry a `_v3` suffix. The loader's cache is
 `data/final/1998190f4507b701/` (about 330 MB, built in 2.4 min).
 
 Starting commit: 5becb8c, with D18, `splits/v4.json`, `final_data.py`,
 this script and the loader's year argument uncommitted. Run 2026-12-01,
 about 4 min, Python 3.13.5.
 
-Dev check lines, from `data/e015/run.log`:
+Dev check lines, unscreened run, from `data/e015/noscreen/run.log`:
 
 ```
 check loader, data/labels 2015 rung 0 foF2 at 46 stations: n 271942, rmse 1.344 against E002 n 271942, rmse 1.344 -> match
@@ -108,7 +109,8 @@ PINS for the final model's check, validation medians: {'foF2': {0: 1.145, 2: 1.1
 `scripts/make_splits_v3.py` with its defaults still reproduces
 `splits/v3.json` byte for byte apart from the date.
 
-Results, medians across scored stations (all lines in `data/e015/run.log`):
+Results, unscreened, medians across scored stations (all lines in
+`data/e015/noscreen/run.log`):
 
 | Readout | Stations | Rung 0 | Rung 1 | Rung 2 | Rung 3 | Rung 2 beats rung 0 |
 |---|---|---|---|---|---|---|
@@ -132,8 +134,45 @@ Results, medians across scored stations (all lines in `data/e015/run.log`):
   time axes and rung 0 at 1.145 MHz on the held-out folds; the pins are
   rung 0 and rung 2's validation medians.
 
-Decision: the bars and pins above are the final model's, on `splits/v4.json`.
-No decision is added.
+## Screened rerun (D19)
+
+After these results the user decided D19: drop station-years with more
+than 20% of daytime foF2 below 2 MHz, a label-only rule applied in
+`final_data.py`. E015 was rerun unchanged on the screened data, 2026-12-01
+at a61e4f8 with D19 uncommitted, about 4 min. The screen dropped exactly
+the four station-years it was written against, none in the test years:
+
+```
+D19 screen: dropped AS237 2014, daytime foF2 below 2 MHz in 61% of hours
+D19 screen: dropped KB548 2014, daytime foF2 below 2 MHz in 28% of hours
+D19 screen: dropped TK356 2014, daytime foF2 below 2 MHz in 21% of hours
+D19 screen: dropped AS237 2015, daytime foF2 below 2 MHz in 30% of hours
+HYPOTHESIS: validation foF2, rung 2 beats rung 0 at 64 of 84 -> holds
+FLAG: rung 3 removes 0.096 of rung-0 foF2 MSE at the median station on the validation years vs 0.8 -> not raised
+PINS for the final model's check, validation medians: {'foF2': {0: 1.125, 2: 1.077}, 'hmF2': {0: 32.518, 2: 31.729}}
+```
+
+The loader check matched again. AS237 keeps 6,445 training foF2 hours.
+
+| Readout, screened | Stations | Rung 0 | Rung 1 | Rung 2 | Rung 3 | Rung 2 beats rung 0 |
+|---|---|---|---|---|---|---|
+| foF2, validation | 84 | 1.125 MHz | 1.116 | 1.077 | 1.055 | 64 |
+| foF2, 2014 | 74 | 1.285 | 1.249 | 1.188 | 1.171 | 58 |
+| foF2, 2017 | 69 | 0.913 | 0.925 | 0.891 | 0.849 | 38 |
+| foF2, G1 events | 83 | 1.175 | 1.168 | 1.138 | 1.096 | 62 |
+| hmF2, validation | 69 | 32.518 km | 32.659 | 31.729 | 30.309 | 49 |
+| hmF2, G1 events | 67 | 34.592 | 33.971 | 33.113 | 32.082 | 44 |
+| foF2, held-out fold | 84 | 1.125 | 1.119 | | | |
+
+hmF2 is unchanged: none of the screened station-years has validation hmF2.
+The 2014 foF2 readout loses 3 stations, whose only 2014 labels were the
+screened ones.
+
+Decision: the screened numbers are the final model's bars and pins, on
+`splits/v4.json` with D19: rung 2 at 1.077 MHz and 31.73 km on the time
+axes, rung 0 at 1.125 MHz on the held-out folds. The final model's script
+must reproduce rung 0 and rung 2's validation medians, 1.125 and 1.077 MHz,
+32.518 and 31.729 km, before it trains. No further decision is added.
 
 Not verified, at the run:
 
@@ -143,7 +182,7 @@ Not verified, at the run:
   label-only screen over 2010 to 2022 finds 6 of 827 station-years with
   more than 5% of daytime foF2 below 2 MHz, 4 above 20%: AS237 2014 and
   2015, KB548 2014, TK356 2014. All are SAO-placed stations. They stay in
-  this record's numbers; whether to screen them before training is open.
+  the unscreened numbers; D19 then screened them.
 - The median distance from a held-out station to the nearest training
   station is 708 km; the station axis here is rung 1 only and says nothing
   yet about the network's transfer.

@@ -417,3 +417,25 @@ loses its highest-activity year; 2012, 2013, 2015 and 2022 remain.
 Scope: the final model and every record built on the final dataset from
 E015 on. `splits/v3.json` stays committed as D17 wrote it and is not used.
 Storm readouts use v4's 260 G1 events (train 181, validation 32, test 47).
+
+## D19: screen station-years whose daytime foF2 is not physical
+
+Decision: in the final dataset, a station-year is dropped, both foF2 and
+hmF2, when more than 20% of its daytime foF2 hours (10 to 14 local time,
+local time being UT plus longitude / 15 h) are below 2 MHz, among
+station-years with at least 50 such hours. The rule reads labels only, is
+applied by `scripts/final_data.py` to every year including the test years,
+and was set before any network was trained on the final dataset.
+
+Evidence: decided by the user on 2026-12-01, after E015. Over 2010 to
+2022, 6 of 827 station-years have more than 5% of daytime foF2 below 2 MHz
+and 4 more than 20%: AS237 2014 (61%) and 2015 (30%), KB548 2014 (28%) and
+TK356 2014 (21%), all SAO-placed stations. AS237's rung 0 RMSE is 6.9 MHz
+in 2014 against a validation median of 1.15. Daytime foF2 below 2 MHz is
+not physical outside polar night, and no high-latitude station-year passes
+5%. The E001 bounds (1 to 20 MHz) let these labels through, and under a
+squared loss a few such years pull on training. The 20% cut drops the
+four clear cases and keeps the two marginal ones (5.8% and 5.4%).
+
+Scope: the final model and every record on the final dataset. E015 is
+rerun with the screen, and its pins are the screened ones.
