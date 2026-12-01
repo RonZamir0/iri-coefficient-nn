@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 import re
 import tempfile
@@ -188,6 +189,8 @@ def main() -> None:
     ap.add_argument("--parallel", type=int, default=16)
     ap.add_argument("--days", help="limit to a day-of-year range, e.g. 70-80; "
                                    "useful for a smoke test before a full pull")
+    ap.add_argument("--coords", help="JSON {code: {lat, lon}} for stations the "
+                                     "inventory cannot place, e.g. from SAO headers")
     args = ap.parse_args()
     doys = None
     if args.days:
@@ -198,6 +201,11 @@ def main() -> None:
     years = range(int(lo), int(hi or lo) + 1)
     # GIRO's live list when it answers, pynasonde's table when it returns 504.
     inv = coordinates()
+    if args.coords:
+        with open(args.coords) as fh:
+            extra = json.load(fh)
+        inv = {**{c: {"lat": v["lat"], "lon": v["lon"]} for c, v in extra.items()
+                  if v.get("lat") is not None}, **inv}
     codes = args.stations or sorted(inv)
     os.makedirs(args.out, exist_ok=True)
 

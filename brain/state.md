@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-30 20:48 MST.
+Updated 2026-11-30 20:58 MST.
 
 ## Baseline
 
@@ -204,6 +204,16 @@ rate-limit trap. E014's outputs in `data/e014` are also uncommitted.
 The user's plan for the final model, recorded 2026-11-30. Each step needs
 its own go-ahead and, where marked, a decision in `decisions.md`.
 
+Progress, 2026-11-30: D17 settles steps 1 and 2's choices (test 2023
+and 2024, validation 2017 and 2001, stations by data volume, snapshot as a
+GitHub release attachment). The fetch layer is fixed (429s retried).
+`data/drivers_full.parquet` covers 2000 to 2024 with AE throughout. The
+label fetch into `data/labels_full/` (135 stations, 1,653 station-years,
+`scripts/fetch_labels_full.sh`) was started in the background; check it
+with `scripts/check_label_days.py` when done. Next: resolve the two SAO
+headers that name other stations, write the v3 splits from label counts,
+re-baseline, then the final model. The IRTAM comparison is dropped.
+
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read
    them, and D12 was chosen after E007's test numbers. Candidates: cycle
@@ -246,8 +256,8 @@ its own go-ahead and, where marked, a decision in `decisions.md`.
    E013 (Dst needed at exactly 31 of 49 in one seed).
 5. Score the final model once on the locked test set: median per-station
    RMSE and share of PyIRI's MSE removed, foF2 and hmF2, with bias;
-   against PyIRI, the best offset rung and IRTAM where it did not
-   assimilate the station; by quiet and storm, storm phase, solar
+   against PyIRI and the best offset rung (the user dropped the IRTAM
+   comparison on 2026-11-30); by quiet and storm, storm phase, solar
    activity, latitude band, day and night, seen stations and new sites
    (leave-station-out). Versions compared by paired station counts and
    bootstrap intervals over storms, 3 or more seeds. A second score with

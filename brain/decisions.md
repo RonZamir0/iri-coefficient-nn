@@ -352,3 +352,45 @@ degrees (69.0, 33.0), so its position is good to about 50 km. The fetch
 dropped days under NOAA rate limits (`notes/data_sources.md`); the added
 files were refetched until their day counts matched NOAA's listings, except
 4 station-years whose listed days hold no file.
+
+## D17: the final dataset and its locked test set
+
+Decision: the final model uses a complete dataset for 2000 to 2024, with a
+test set locked before any of it is fetched.
+
+- Test: 2023 and 2024 at every admitted station, cycle 25's maximum and
+  the May 2024 storm. Scored once per final model version and never used
+  for any choice, including inputs, architecture, seeds or stopping.
+- Validation: 2017, as in every record so far, and 2001, a cycle 23
+  maximum year, so early stopping sees high solar activity. Training: the
+  other years of 2000 to 2022. D10's 72 h gap applies around validation
+  and test hours.
+- Labels: refetched from scratch into `data/labels_full/` with the fixed
+  fetch layer (a 429, 5xx or no reply is retried and never read as a
+  missing day), and every station-year checked against the day
+  directories NOAA lists.
+- Stations: every station placed by the inventory or by its own SAO header
+  (`data/sao_coords.json`, `data/sao_coords_unplaced.json`), admitted if
+  it has at least 500 hours with a valid foF2 label in the training years,
+  as D16. Stations within 20 km fold into one site (D10). Headers that
+  name another station (SL051 names RL052, OS768 names SN437) are resolved
+  before admission. The admitted set and its station folds go into a new
+  splits file written after the fetch, from label counts and positions
+  only.
+- Drivers: OMNI2 extended to 2000 to 2024. If AE is missing for part of
+  that range, a separate decision chooses between dropping those hours and
+  E013's Kp and Dst fallback.
+- Snapshot: a GitHub release attachment holding the labels, with the
+  checksum and download command in the repository; uploaded only when the
+  user says to.
+
+Evidence: decided by the user on 2026-11-30. 2014 and 2019 are no longer a
+clean test: every record read them and D12 was chosen after E007's test
+numbers. The current labels miss about 17% of NOAA's days (trap 5) and
+stop at 2020, so the network has never trained at solar maximum. The
+mirror holds about 1,650 station-years at about 136 placed stations for
+2000 to 2024, against 530 today. The user dropped the IRTAM comparison.
+
+Scope: the final model and records built on the complete dataset. Records
+E001 to E014 stay as run on data-v1 and v2. Storm readouts use D14's G1
+events, recomputed from Kp over 2000 to 2024.
