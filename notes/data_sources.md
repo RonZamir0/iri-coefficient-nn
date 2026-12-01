@@ -125,7 +125,7 @@ Station codes can end in an underscore (NI63_, Norfolk Island). Until
 2026-11-10 the parsers dropped such codes, which left NI63_ out of the
 inventory and out of GAMBIT's assimilated list.
 
-## Data hygiene: five traps, all measured
+## Data hygiene: seven traps, all measured
 
 1. **Missing values are not NaN.** Daily files write `0.000`, SAO files
    `9999.000`. `foF1` is absent from most night-time records (249 of 288 in a
@@ -160,6 +160,23 @@ inventory and out of GAMBIT's assimilated list.
    refetch at `--parallel 2` filled the high-latitude files
    (`data/labels_highlat`) to their listings in one round, except 4
    station-years whose listed days hold no file.
+
+   The fixed fetcher (2026-11-30) filled `data/labels_full` to 98.5% of the
+   listed days. A listed day can still hold no data: its file may have only
+   header lines (183 of 186 sampled missing days), or repeat another day's
+   records (MZ152 2012). Neither is throttling.
+
+6. **Daily files barely exist before 2010.** NOAA lists 532 station-years
+   for 2000 to 2009, but only 31 have `daily/` files; the rest hold only
+   one SAO file per sounding under `individual/`. A year folder is not a
+   year of daily labels. Found 2026-12-01 after the full fetch; it is why
+   D18 cut the final dataset to 2010 to 2024.
+
+7. **Some new stations autoscale nonsense.** At SAO-placed stations of the
+   former Soviet network, whole years carry daytime foF2 near 1 MHz:
+   AS237 2014 has 61% of daytime (10 to 14 LT) foF2 below 2 MHz, KB548 and
+   TK356 2014 about 20 to 30%. The E001 bounds (1 to 20 MHz) let these
+   through. Screened 2026-12-01 over 827 station-years: 6 above 5%.
 
 ## Two non-scientific traps
 

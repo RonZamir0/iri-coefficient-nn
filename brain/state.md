@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 13:21 MST.
+Updated 2026-12-01 16:10 MST.
 
 ## Baseline
 
@@ -226,10 +226,25 @@ GitHub release attachment). The fetch layer is fixed (429s retried).
   (train 394, val 49, test 47). Fold 5 is the largest, since the rule
   sends isolated new sites to the fold with the most room.
 
-Next: widen the loaders' 2010 to 2020 range to read `data/labels_full`,
-`data/drivers_full.parquet` and `splits/v3.json`, then re-baseline (E004 on
-the new data) and write the final model and scorecard code. The IRTAM
-comparison is dropped.
+- D18, 2026-12-01: NOAA's daily files barely exist before 2010 (31 of 532
+  listed station-years in 2000 to 2009), so the final dataset is 2010 to
+  2024 and validation is 2014 and 2017. `splits/v4.json` keeps v3's 103
+  stations and folds: foF2 hours train 3,487,360, validation 783,657,
+  test 448,431; 260 G1 events (train 181, val 32, test 47). v3 is unused.
+- E015 re-baselined on v4, scored on validation only: rung 2 beats rung 0
+  at 63 of 84 stations on foF2 (hypothesis holds). Bars: rung 2 1.104 MHz
+  and 31.73 km, rung 0 1.145 MHz on the held-out folds.
+  `scripts/final_data.py` loads the final dataset with test labels blanked
+  and caches it in `data/final/`.
+- Label quality: 4 station-years have more than 20% of daytime foF2 below
+  2 MHz (AS237 2014 and 2015, KB548 2014, TK356 2014; AS237's rung 0 RMSE
+  is 6.9 MHz in 2014). Whether to screen them before training is open
+  question 10.
+
+Next: decide the label screen, then write the final model script on
+`final_data.py` (D12 inputs, MLP, early stopping on 2014 and 2017,
+checks against E015's pins) and the scorecard. The IRTAM comparison is
+dropped.
 
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read
@@ -362,6 +377,11 @@ Queued, no order set:
    real-time Dst or AE covers 2010 to 2020. OMNI2's AE for 1990 to 2020 is
    itself provisional, not final, so every training year of AE is
    provisional; Dst is final through 2020.
+10. Should implausible labels be screened before the final model trains?
+   4 station-years have more than 20% of daytime foF2 below 2 MHz (AS237
+   2014 and 2015, KB548 2014, TK356 2014), 6 above 5% (trap 7 in
+   `notes/data_sources.md`). A label-only rule, set before any network
+   result, could drop station-years above a cut. Needs a decision.
 
 Open questions 1, 2, 3 and 5 in `notes/method.md` also stand. Its question 4,
 geomagnetic against solar, has a first answer in E001, and its question 5,

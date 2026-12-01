@@ -394,3 +394,26 @@ mirror holds about 1,650 station-years at about 136 placed stations for
 Scope: the final model and records built on the complete dataset. Records
 E001 to E014 stay as run on data-v1 and v2. Storm readouts use D14's G1
 events, recomputed from Kp over 2000 to 2024.
+
+## D18: the final dataset is 2010 to 2024, validation 2014 and 2017
+
+Decision: the final dataset covers 2010 to 2024, not 2000 to 2024, and the
+second validation year is 2014 in place of 2001. Test stays 2023 and 2024.
+The splits are `splits/v4.json`: the same 103 stations and five folds as
+v3, training on 2010 to 2022 less 2014 and 2017, with D10's 72 h gap.
+Everything else in D17 stands.
+
+Evidence: decided by the user on 2026-12-01, after the full fetch. NOAA's
+daily files, the labels' source, barely exist before 2010: 31 of the 532
+station-years NOAA lists for 2000 to 2009 have them, one of them in 2001,
+against 1,027 of about 1,120 for 2010 to 2024. The earlier years are held
+only as one SAO file per sounding, about 3.8 million files at hourly
+cadence, a week of throttled fetching with a new parser and data unit. E015's
+first run on v3 scored no station in 2001. 2014 is cycle 24's maximum
+(annual F10.7 about 146) with 80 stations, so early stopping still sees high
+solar activity; it is no longer a test year. The cost is that training
+loses its highest-activity year; 2012, 2013, 2015 and 2022 remain.
+
+Scope: the final model and every record built on the final dataset from
+E015 on. `splits/v3.json` stays committed as D17 wrote it and is not used.
+Storm readouts use v4's 260 G1 events (train 181, validation 32, test 47).

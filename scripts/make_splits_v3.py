@@ -1,7 +1,9 @@
-"""Freeze splits/v3.json: the final dataset's splits (D17).
+"""Freeze splits/v3.json, and with --v4 splits/v4.json: the final dataset's splits.
 
-Years 2000 to 2024. Test 2023 and 2024, validation 2001 and 2017, training
-the rest, with D10's 72 h gap. The storms are D14's Kp G1 events over the
+v3 (D17): years 2000 to 2024, validation 2001 and 2017. v4 (D18): years 2010
+to 2024, validation 2014 and 2017, since NOAA's daily files barely exist
+before 2010. Both: test 2023 and 2024, training the rest, with D10's 72 h gap.
+Label files outside the years are ignored. The storms are D14's Kp G1 events over the
 whole range, found as splits/g1_v1.json found them; each takes the label of
 the year of its peak, so the year axis never cuts a storm, and they are
 listed train, then val, then test so a held-out window is never overwritten.
@@ -17,6 +19,7 @@ and positions are read, never model results. Run once; the JSON is
 committed.
 
     PYTHONPATH=src python3 scripts/make_splits_v3.py --out splits/v3.json
+    PYTHONPATH=src python3 scripts/make_splits_v3.py --v4 --out splits/v4.json
 """
 from __future__ import annotations
 
@@ -35,8 +38,8 @@ import e008_activity_classes as e8                       # noqa: E402
 from iricoeff import splits as sp                        # noqa: E402
 from iricoeff.stations import great_circle               # noqa: E402
 
-YEARS = (2000, 2024)
-YEAR_SPLIT = {"val": [2001, 2017], "test": [2023, 2024]}
+VERSIONS = {3: ((2000, 2024), {"val": [2001, 2017], "test": [2023, 2024]}, "D17"),
+            4: ((2010, 2024), {"val": [2014, 2017], "test": [2023, 2024]}, "D18")}
 GAP_HOURS = 72
 STORM_WINDOW = (-24, 72)
 MIN_TRAIN_HOURS = 500
@@ -51,7 +54,10 @@ def main() -> None:
     ap.add_argument("--drivers", default="data/drivers_full.parquet")
     ap.add_argument("--labels", default="data/labels_full")
     ap.add_argument("--out", default="splits/v3.json")
+    ap.add_argument("--v4", action="store_true")
     args = ap.parse_args()
+    version = 4 if args.v4 else 3
+    YEARS, YEAR_SPLIT, decision = VERSIONS[version]
 
     hours = pd.date_range(f"{YEARS[0]}-01-01", f"{YEARS[1]}-12-31 23:00", freq="h")
     kp = pd.read_parquet(args.drivers).set_index("datetime").kp.reindex(hours)
@@ -61,8 +67,8 @@ def main() -> None:
         label = sp.TEST if y in YEAR_SPLIT["test"] else sp.VAL if y in YEAR_SPLIT["val"] \
             else sp.TRAIN
         storms.append({"t_min": t.isoformat(), "kp_max": float(kp.loc[t]), "split": label})
-    spec = {"version": 3, "created": dt.date.today().isoformat(),
-            "decision": "D17 in brain/decisions.md",
+    spec = {"version": version, "created": dt.date.today().isoformat(),
+            "decision": f"{decision} in brain/decisions.md",
             "event": "Kp >= 5 runs, peak the first hour of the highest block, "
                      "peaks within 72 h merged (D14)",
             "years": list(YEARS), "gap_hours": GAP_HOURS,
@@ -80,7 +86,8 @@ def main() -> None:
     for f in sorted(os.listdir(args.labels)):
         if f.endswith(".parquet"):
             c, y = f[:-8].rsplit("_", 1)
-            files.setdefault(c, []).append(int(y))
+            if YEARS[0] <= int(y) <= YEARS[1]:
+                files.setdefault(c, []).append(int(y))
     stations = {}
     for c, ys in sorted(files.items()):
         n = {sp.TRAIN: 0, sp.VAL: 0, sp.TEST: 0}

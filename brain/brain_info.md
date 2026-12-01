@@ -34,6 +34,9 @@ src/iricoeff/splits.py     applies splits/v1.json: hour labels, storms, sites
 splits/v1.json             frozen station, year and storm splits (D10), committed
 splits/g1_v1.json          a second storm split, Kp G1 events as storms (D13)
 splits/v2.json             v1 plus 10 high-latitude stations in the folds (D16)
+splits/v3.json             final dataset 2000 to 2024 (D17), superseded by v4
+splits/v4.json             final dataset 2010 to 2024, 103 stations, test
+                           2023 and 2024, validation 2014 and 2017 (D18)
 tests/                     operator, GAMBIT parser and split-rule tests
 snapshot/                  data/ as of E004, a split archive; see README.md
 scripts/                   experiment entry points, one per record, plus
@@ -109,6 +112,11 @@ PYTHONPATH=src python3 scripts/place_from_sao.py --labels data/labels_highlat --
 PYTHONPATH=src python3 scripts/make_splits_v2.py    # rewrites splits/v2.json (D16); do not rerun
 PYTHONPATH=src python3 scripts/e014_highlat_transfer.py --out data/e014  # E014, about 23 min; --smoke reads 2017 only
 PYTHONPATH=src python3 scripts/e014_figure.py       # E014 figure into brain/experiments/
+sh scripts/fetch_labels_full.sh <logdir>            # final labels into data/labels_full, about 8 h
+PYTHONPATH=src python3 scripts/check_label_days.py --labels data/labels_full --out data/labels_full_days.csv --probe
+PYTHONPATH=src python3 scripts/make_splits_v3.py --v4 --out splits/v4.json  # D18; do not rerun
+PYTHONPATH=src python3 scripts/final_data.py        # builds the final-data cache in data/final, about 3 min
+PYTHONPATH=src python3 scripts/e015_final_baselines.py --out data/e015  # E015, about 4 min
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files
