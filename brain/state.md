@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-30 17:05 MST.
+Updated 2026-11-30 20:48 MST.
 
 ## Baseline
 
@@ -296,9 +296,16 @@ Queued, no order set:
    is the G1 one, with 2,865 validation hours from 30 events and 58 test
    events, which answers this for later records. Why a station's own offset
    does worse than the global one during Dst storms is still open.
-4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
-   reachable on 2026-11-02 and placed none of them, so re-running the inventory
-   will not help.
+4. Coordinates for the unplaced stations: answered 2026-11-30 from SAO
+   file headers (`scripts/probe_unplaced.py`, output
+   `data/sao_coords_unplaced.json`). 44 of 55 codes with data since 2000
+   placed, 11 had no readable SAO file. Polar cap: Casey (CW46O, QD -81,
+   21 years), Scott Base (SQ67Q, QD -80, 19 years, about 360 km from Jang
+   Bogo), Longyearbyen (LG178, QD 75, 6 years), Davis (1 year). Also
+   Mawson, Dikson, and long Russian, Japanese, Chinese and Australian
+   records. Not yet checked: SL051's header names RL052 and OS768's names
+   SN437; BD840 sits with BC840 and TMJ20 with TZJ2J (co-located); Russian
+   headers give whole degrees.
 5. What does the literature still change? Alford-Lago et al. 2025, arXiv
    2502.15093, reportedly forecasts foF2 24 h ahead with a transformer against
    PyIRI, at 0.60 MHz against PyIRI's 1.34. That PyIRI figure equals E002's
