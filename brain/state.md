@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-30 20:58 MST.
+Updated 2026-12-01 13:21 MST.
 
 ## Baseline
 
@@ -196,23 +196,40 @@ instruments kept together (D10 addendum). A second storm split,
 
 ## Next action
 
-Not committed: E012 (latitude regime), E013 (index ablation), D16 with
-`splits/v2.json`, `scripts/place_from_sao.py`, `scripts/make_splits_v2.py`,
-`snapshot/data-v2.tar.gz`, E014's record and script, and the notes on the
-rate-limit trap. E014's outputs in `data/e014` are also uncommitted.
-
 The user's plan for the final model, recorded 2026-11-30. Each step needs
 its own go-ahead and, where marked, a decision in `decisions.md`.
 
-Progress, 2026-11-30: D17 settles steps 1 and 2's choices (test 2023
+Progress, 2026-12-01: D17 settles steps 1 and 2's choices (test 2023
 and 2024, validation 2017 and 2001, stations by data volume, snapshot as a
 GitHub release attachment). The fetch layer is fixed (429s retried).
-`data/drivers_full.parquet` covers 2000 to 2024 with AE throughout. The
-label fetch into `data/labels_full/` (135 stations, 1,653 station-years,
-`scripts/fetch_labels_full.sh`) was started in the background; check it
-with `scripts/check_label_days.py` when done. Next: resolve the two SAO
-headers that name other stations, write the v3 splits from label counts,
-re-baseline, then the final model. The IRTAM comparison is dropped.
+`data/drivers_full.parquet` covers 2000 to 2024 with AE throughout.
+
+- Labels: `data/labels_full/` holds 1,058 station-years at 114 stations,
+  534 MB, fetched 2026-11-30 to 12-01 with no failed downloads. Of the
+  1,653 listed station-years, the rest have no daily data on the mirror.
+  It holds 250,555 of the 254,290 day directories NOAA lists (98.5%).
+  `scripts/check_label_days.py` flagged 44 short station-years; of 186
+  sampled missing days, 183 are files with headers and no soundings and 3
+  (MZ152 2012) repeat another day's records. So nothing needs refetching.
+  The check's probe now counts data lines, not file size.
+- Headers: SL051, OS768 and SN437 have no daily files, so the two header
+  mismatches never enter the data. BD840 is a second Boulder instrument
+  6 km from BC840 (foF2 r 0.96 to 0.99, mean difference 0.2 to 0.6 MHz),
+  kept as its own station in BC840's fold. TMJ20 and TZJ2J share a
+  position and have disjoint years; TZJ2J has 54 training hours and is
+  left out.
+- Splits: `splits/v3.json` (`scripts/make_splits_v3.py`) admits 103
+  stations, folds of 19, 22, 17, 19 and 26 (v2's folds kept, 44 stations
+  added by D16's farthest-nearest rule, co-located ones with their twin).
+  11 are left out under 500 training hours. foF2 hours: train 3,919,055,
+  validation 364,475, test 448,431. 490 G1 events over 2000 to 2024
+  (train 394, val 49, test 47). Fold 5 is the largest, since the rule
+  sends isolated new sites to the fold with the most room.
+
+Next: widen the loaders' 2010 to 2020 range to read `data/labels_full`,
+`data/drivers_full.parquet` and `splits/v3.json`, then re-baseline (E004 on
+the new data) and write the final model and scorecard code. The IRTAM
+comparison is dropped.
 
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read

@@ -5,7 +5,9 @@ and the day directories under NOAA's daily/ listing for that station-year.
 A station-year is short when it holds under 95% of the listed days. Short
 years are either throttled downloads (refetch them) or listed days with no
 file (NOAA's own gap); `--probe` samples up to 5 missing days per short
-year to tell which. Writes a CSV and prints a summary. Lists only; never
+year and counts those with data lines. A listed day's file can hold only
+headers, or another day's records (MZ152 2012); both are NOAA's gap, not
+throttling. Writes a CSV and prints a summary. Lists only; never
 changes the folder.
 
     PYTHONPATH=src python3 scripts/check_label_days.py --labels data/labels_full \
@@ -42,8 +44,10 @@ def main() -> None:
                "days_listed": len(listed), "short": len(have) < 0.95 * len(listed)}
         if args.probe and row["short"]:
             sample = random.Random(0).sample(miss, min(5, len(miss)))
+            # a listed day's file can be headers only, so count data lines
             row["probe_present"] = sum(
-                len(get(f"{NOAA}/{code}/{year}/daily/{d}/misc/{code}_{year}{d}.dat")) > 0
+                any(ln.strip() and not ln.startswith(b"#") for ln in get(
+                    f"{NOAA}/{code}/{year}/daily/{d}/misc/{code}_{year}{d}.dat").splitlines())
                 for d in sample)
             row["probe_n"] = len(sample)
         rows.append(row)
