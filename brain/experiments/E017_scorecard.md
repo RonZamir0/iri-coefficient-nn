@@ -139,9 +139,10 @@ The rest is in `data/e017/run.log` and the figure.
 - The share is lower than on validation (0.30 against 0.38), as expected
   from the optimism in E016's validation numbers and a test far above the
   training range in solar activity.
-- PyIRI underestimates foF2 at this solar maximum: median bias -0.43 MHz,
-  -1.22 at F10.7 of 200 or more. The model removes that bias (+0.02,
-  -0.08), and its gain is largest at the highest solar flux (0.53), which
+- Bias is observed minus predicted, so negative means the prediction is
+  too high. PyIRI overestimates foF2 at this solar maximum: median bias
+  -0.43 MHz, -1.22 at F10.7 of 200 or more, the known saturation of foF2
+  at high flux. The model removes that bias (+0.02, -0.08), and its gain is largest at the highest solar flux (0.53), which
   training barely saw: 0.07% of training hours have F10.7 of 200 or more
   (maximum 257 sfu), against 22% of test hours (maximum 413).
 - Storms: in the windows of 47 G1 events the 95% intervals of the median
@@ -160,8 +161,8 @@ The rest is in `data/e017/run.log` and the figure.
   (-0.17 on foF2, -0.11 on hmF2), as E014 found for Thule and Jang Bogo.
 - hmF2 is the weak parameter. Overall it holds (0.16, beats rung 2 at 39
   of 46), but in 2024 the model is worse than PyIRI at the median station
-  (32.06 against 31.52 km, beats rung 2 at 23 of 39) with a bias of +3.3
-  km, and at F10.7 of 200 or more the never-seen network removes nothing
+  (32.06 against 31.52 km, beats rung 2 at 23 of 39): PyIRI puts hmF2
+  3.9 km too high, and the model lowers it too far, ending 3.3 km too low, and at F10.7 of 200 or more the never-seen network removes nothing
   (0.004). The foF2 correction carries to stronger solar activity; the
   hmF2 correction does not.
 
@@ -183,4 +184,25 @@ Not verified, at the run:
 - Whether the 48 stations scored in the test years are representative of
   the 84 on validation; the test station set is decided by which stations
   reported in 2023 and 2024.
+
+## Exploratory, after the run
+
+Decided after seeing the results; not part of the protocol, and nothing
+here was used to change the model.
+
+- hmF2 in 2024, at the 39 stations scored in both test years: PyIRI's
+  median bias is -3.8 km in 2023 and -3.9 in 2024; the model's is -1.2 and
+  +3.3. The station mix does not explain the drop; the model overcorrects
+  in 2024.
+- The seen model's median correction across stations, by trailing 81-day
+  F10.7 over every valid hour 2010 to 2024 (drivers only, no labels):
+  hmF2 +2.0 km at 120 to 150 sfu, -0.7 at 150 to 180, -7.8 at 180 to 210,
+  -3.2 at 210 to 240; foF2 -0.34, -0.35, -0.85, -0.90 MHz. Training's
+  trailing mean never exceeds 157 sfu (95th percentile 132); the test's
+  reaches 231 (95th percentile 226). Beyond the training range the foF2
+  correction keeps growing in the direction of PyIRI's overestimate, while
+  the hmF2 correction jumps and reverses, which looks like unconstrained
+  extrapolation rather than a learned dependence. Hypothesis, not tested:
+  the hmF2 driver signal is weak and station-specific (E010), so its slope
+  with flux is poorly pinned inside the range and arbitrary outside it.
 

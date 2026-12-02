@@ -254,8 +254,9 @@ GitHub release attachment). The fetch layer is fixed (429s retried).
   beats rung 2 at 47 of 48 stations on foF2, median 1.088 MHz against
   1.324 (PyIRI 1.430), removing 0.30 of PyIRI's MSE; never-seen stations
   keep 0.27. Storms 0.37, the May 2024 storm 0.61, F10.7 of 200 or more
-  0.53. Weak spots: hmF2 in 2024 (worse than PyIRI at the median station,
-  bias +3.3 km) and the polar cap (2 stations, the never-seen network
+  0.53. Weak spots: hmF2 in 2024 (worse than PyIRI at the median station;
+  PyIRI is 3.9 km too high and the model lowers it to 3.3 km too low,
+  likely extrapolation beyond the training flux range, E017 exploratory) and the polar cap (2 stations, the never-seen network
   worse than PyIRI).
 
 Next: none ordered. The final model, version 1, is trained and scored.
