@@ -1,12 +1,12 @@
 # E018: the release model, retrained through 2024, on fresh years
 
-PARKED, not run (D21, 2026-12-01). This draft assumed NOAA labels for 2025
-and 2026; the NOAA mirror stops in late 2024. Before it runs, rewrite the
-data section for GIRO's `getbest` (`src/iricoeff/fetch_giro.py`), compare
-GIRO with the NOAA labels on 2024 first, and restrict to the stations with
-2025 data. Plan: `notes/release_plan.md`, "Follow-up: E018".
+Not run. Follow-up to research release v1 (D21); if its rule ships v2,
+that becomes release v1.1. Plan: `notes/release_plan.md`, "Follow-up:
+E018". The data section was rewritten on 2026-12-01 for GIRO's `getbest`,
+since the NOAA mirror stops in late 2024, before any 2025 or 2026 label
+was fetched.
 
-Serves: step 1 of the research release in `notes/release_plan.md` (D21).
+Serves: the hmF2 fix that would let a release drop D21's fallback.
 It retrains D20's recipe on 2010 to 2024 and scores it, with E016's model
 for comparison, on 2025 and January to October 2026, years no record has
 read. Its rule picks the weights the release ships.
@@ -34,13 +34,28 @@ hmF2 above a trailing F10.7 of 157 sfu.
 
 Fixed before running:
 
-- Data: `final_data.load` on `splits/v5.json` (v4's 103 stations and
-  folds, years 2010 to 2026, train 2010 to 2024 less 2014 and 2017,
-  validation 2014 and 2017, test 2025 and 2026), `data/labels_full`
-  extended with 2025 and 2026 by `scripts/fetch_labels_2025.sh`, drivers
-  `data/drivers_v5.parquet` (OMNI2 1999 to 2026; November 2026 is partial
-  and December empty, so those hours drop as missing inputs). D19's screen
-  applies to every year.
+- Data: `splits/v5.json` (v4's 103 stations and folds, years 2010 to
+  2026, train 2010 to 2024 less 2014 and 2017, validation 2014 and 2017,
+  test 2025 and January to October 2026). Train and validation labels are
+  `data/labels_full` (NOAA) through `final_data.load`, as E016. Test
+  labels are GIRO's `getbest` values, fetched by `iricoeff.fetch_giro`
+  into `data/labels_giro` for the v4 stations GIRO holds in 2025 or 2026
+  (39 found by the 2026-12-01 probe, `notes/data_sources.md`), read by
+  `e001_gate.load_labels` like every other label. They are treated as the
+  source check (`scripts/compare_giro_noaa.py`, `data/e018/source_check.json`,
+  cut points fixed in its docstring) decides: as served, autoscaled only
+  (CS not 999), or only at stations that pass. D19's screen applies to
+  every year. Drivers `data/drivers_v5.parquet` (OMNI2 1999 to 2026;
+  November 2026 is partial and December empty, so those hours drop as
+  missing inputs).
+- Power: the primary test needs n of at least 5 stations with 100 or more
+  hmF2 test hours above 157 sfu (5 of 5 is the smallest significant sign
+  test). With fewer, the hypothesis is inconclusive and v1 ships. That
+  count is read from label availability only, before any scoring.
+- The comparison of v1 and v2 is paired on the same GIRO labels, so a
+  source offset shifts both equally; it matters for rung 2 (fitted on
+  NOAA training labels) and for comparing with E017's numbers, which this
+  record reports as such, not as a like-for-like repeat.
 - Training as E016 (D20): seen model seeds 0 to 4, one network per fold
   with seeds 0 to 2, test labels blanked during training, train and
   validation loss curves only, to `brain/experiments/training/E018_*.png`.
@@ -68,7 +83,14 @@ Fixed before running:
 
 Run:
 
+`scripts/e018_release_model.py` still reads test labels from
+`data/labels_full`; it must read `data/labels_giro` as above before the
+smoke run.
+
 ```bash
+PYTHONPATH=src python3 scripts/compare_giro_noaa.py   # source check, writes data/e018/source_check.json
+PYTHONPATH=src python3 -m iricoeff.fetch_giro --stations <the 39> --years 2025-2026 --months 1-12 \
+    --coords data/positions_full.json --out data/labels_giro
 PYTHONPATH=src python3 scripts/make_splits_v3.py --version 5 --out splits/v5.json
 PYTHONPATH=src python3 scripts/e018_release_model.py --smoke --out <scratch>
 PYTHONPATH=src python3 scripts/e018_release_model.py --out data/e018

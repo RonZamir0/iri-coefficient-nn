@@ -20,7 +20,11 @@ sentences, without bold or em dashes.
 ```
 brain/                     this directory
 CLAUDE.md                  rules and gotchas for agents
-README.md                  setup and quickstart
+README.md                  setup, quickstart and the released model's use
+MODEL_CARD.md              research release v1: use, data, scores, limits
+models/v1/                 release v1 weights (E016's seen ensemble) and
+                           manifest.json, committed (D21)
+notes/release_plan.md      research release, E018 follow-up, operational plan
 notes/method.md            reasoning behind the design
 notes/data_sources.md      data routes, measured costs, data traps
 notes/prior_art.md         positioning against Ji et al. and IRTAM
@@ -31,6 +35,8 @@ src/iricoeff/stations.py   station inventory, spread selection, void measurement
 src/iricoeff/sources.py    endpoints and the curl fetch layer
 src/iricoeff/fetch_*.py    labels, drivers and the IRTAM benchmark
 src/iricoeff/splits.py     applies splits/v1.json: hour labels, storms, sites
+src/iricoeff/model.py      the released model: load, predict, command line
+src/iricoeff/fetch_giro.py GIRO getbest labels for years past the NOAA mirror
 splits/v1.json             frozen station, year and storm splits (D10), committed
 splits/g1_v1.json          a second storm split, Kp G1 events as storms (D13)
 splits/v2.json             v1 plus 10 high-latitude stations in the folds (D16)
@@ -84,7 +90,7 @@ Run from the repository root.
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis      # must agree with PyIRI to 1e-10
-PYTHONPATH=src python3 -m pytest tests/ -q    # 14 tests
+PYTHONPATH=src python3 -m pytest tests/ -q    # 23 tests
 PYTHONPATH=src python3 scripts/e001_gate.py   # E001, needs labels and drivers
 PYTHONPATH=src python3 scripts/e002_short_range.py  # E002, also needs data/stations.json
 PYTHONPATH=src python3 scripts/e002_figure.py       # E002 figure into brain/experiments/
@@ -120,6 +126,9 @@ PYTHONPATH=src python3 scripts/e015_final_baselines.py --out data/e015  # E015, 
 PYTHONPATH=src python3 scripts/e016_final_model.py --out data/e016  # E016, final model, about 40 min
 PYTHONPATH=src python3 scripts/e017_scorecard.py --out data/e017   # E017, done 2026-12-01, do not rerun; --smoke scores validation
 PYTHONPATH=src python3 scripts/e017_figure.py      # E017 figure into brain/experiments/
+PYTHONPATH=src python3 scripts/package_release.py --out models/v1  # release v1 weights and manifest
+PYTHONPATH=src python3 -m iricoeff.model --time 2024-05-11T00 --lat 40 --lon -105.3  # predict
+PYTHONPATH=src python3 scripts/compare_giro_noaa.py  # E018 source check, GIRO against NOAA on 2024
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files

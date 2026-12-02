@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 23:28 MST.
+Updated 2026-12-01 23:53 MST.
 
 ## Baseline
 
@@ -24,7 +24,8 @@ its bar is rung 0 there (D7, D15).
 | E010 network, station held out | 0.900, 29.695 | not read out | not measured |
 
 The forward operator check passes on 2026-11-30: foF2 3.32e-15, worst of six
-parameters 4.20e-15 on B1, against a limit of 1e-10. All 14 tests pass. Two
+parameters 4.20e-15 on B1, against a limit of 1e-10. On 2026-12-01 the
+check gave 1.60e-15 at worst and all 23 tests pass. Two
 machines have run this project. One runs Python 3.11.18 and torch 2.14.1 and
 ran E005 to E007; it holds their models. The other runs 3.13.5 and torch
 2.14.0, without the conda environment, and ran E008 to E010 and the E005
@@ -195,6 +196,37 @@ instruments kept together (D10 addendum). A second storm split,
 `splits/g1_v1.json` (D13): 175 Kp G1 events, 58 test and 30 val.
 
 ## Next action
+
+Research release v1, 2026-12-01 (`notes/release_plan.md`): steps 1 to 6
+are done and uncommitted. `models/v1/` holds E016's 5 seen networks
+unchanged with `manifest.json` (`scripts/package_release.py`);
+`model.load` checks the hashes and `predict` applies the manifest's hmF2
+fallback by default; `python -m iricoeff.model` predicts from the shell;
+`MODEL_CARD.md` and a README section describe it. Training reached a
+trailing F10.7 of 157.3 sfu and a daily F10.7 of 257 (test days to 413).
+Left for the user: the commit, the snapshot upload and a local tag
+`v1.0`. No license is needed while the repository stays private (the
+user, 2026-12-01).
+
+E018 follow-up, same night: step 1, the source check
+(`scripts/compare_giro_noaa.py`, cut points in its docstring, PQ052,
+MHJ45, GA762, IC437, EA653 in March and May 2024), is written and
+dry-run on NOAA data, which gives exactly 0 difference. Its real run
+stalled on GIRO guest access, which answered every query from 23:38 MST
+with "STATUS: ERROR (Database connection error)"; cancelled at 23:53 MST
+with no data fetched. The plan's earlier
+picks JR055, EB040 and AT138 have no 2024 NOAA labels. E018's record now
+has a GIRO data section and a power floor (5 stations with 100 hmF2
+hours above 157 sfu), written before any 2025 label was fetched.
+`fetch_giro` now keeps each month as it arrives, so a stopped fetch
+resumes, and has 3 offline parser tests. The 2025 and 2026 fetch (about
+850 requests) is not started: on guest access it is unlikely to finish,
+so a GIRO account (Ivan_Galkin@uml.edu) is the practical route. The user
+is not requesting one for now (2026-12-01), so E018 waits on guest access.
+
+Next: the source check once GIRO answers, then E018 steps 2 to 5.
+
+Earlier entries follow.
 
 The user's plan for the final model, recorded 2026-11-30. Each step needs
 its own go-ahead and, where marked, a decision in `decisions.md`.

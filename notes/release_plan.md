@@ -28,43 +28,31 @@ Done:
   173db8e1aff55105bc5baa25f4e612e33f1d067fa50226d6aaf93b46d5e9f113.
   Local only; `data/` is gitignored. Upload instructions are below.
 
-To do, in order:
+- Weights `models/v1/` (E016's 5 seen networks, unchanged) and
+  `manifest.json`, written by `scripts/package_release.py`: inputs and
+  their order, standardization, output scale, seeds and file hashes,
+  `splits/v4.json` and the snapshot's sha256, the training and packaging
+  commits, the fallback (157 sfu; training reached 157.3) and E017's
+  headline scores. `.gitignore` lets `models/v*/*.pt` in.
+- `model.load` checks the weights against the manifest; `predict` takes
+  the manifest's fallback by default (`hmf2_max_f107_81="manifest"`; None
+  turns it off). Two tests: `models/v1` equals E016's networks exactly with
+  the fallback off and returns PyIRI's hmF2 in May 2024 with it on; the
+  manifest's input order matches `features` and a changed weight file is
+  refused. 23 tests pass, with 3 offline tests of the GIRO parser.
+- Command line: `python -m iricoeff.model --time 2024-05-11T00 --end
+  2024-05-11T23 --lat 40 --lon -105.3 [--drivers ...] [--weights ...]
+  [--no-hmf2-fallback] [--csv ...]`.
+- `MODEL_CARD.md` and a README section ("Use the released model"), with
+  every number read from `data/e017/summary.json`.
 
-1. Package the weights: a script (`scripts/package_release.py`) that copies
-   `data/e016/model_seen_seed{0..4}.pt` into `models/v1/` with
-   `manifest.json`: model version, the 61 inputs and their order, input
-   standardization, D6 scale, seeds, `splits/v4.json`, the data snapshot's
-   sha256, the code commit, the hmF2 fallback (`hmf2_max_f107_81: 157.0`),
-   and E017's headline scores. About 1 MB; committed.
-2. Make the fallback the release default: `model.load` reads the manifest
-   when present and `predict` uses its `hmf2_max_f107_81` unless the
-   caller overrides it. Add a test that `models/v1` reproduces E017's
-   corrections at a few hours.
-3. Command-line entry point: `python -m iricoeff.model --time
-   2024-05-11T00 --lat 40 --lon -105.3 [--drivers ...] [--weights
-   models/v1]` printing PyIRI's and the corrected foF2 and hmF2.
-4. Model card, `MODEL_CARD.md`:
-   - Intended use: research on archived indices; not a live nowcast.
-   - Inputs (D12's 61 drivers from OMNI2) and outputs, units, and the
-     sign convention: bias is observed minus predicted.
-   - Training data: 103 stations, 2010 to 2022 less 2014 and 2017,
-     validation 2014 and 2017, D19's screen (D17, D18).
-   - Scores from E017 on 2023 and 2024, never used for a choice: foF2
-     median RMSE 1.088 MHz against PyIRI 1.430 and the best offset 1.324,
-     0.30 of PyIRI's MSE removed (0.27 at stations never seen), storms
-     0.37, the May 2024 storm 0.61, F10.7 of 200 or more 0.53; hmF2 0.16
-     overall.
-   - Limits: the polar cap (2 test stations, the never-seen network worse
-     than PyIRI); sites over 1,500 km from any training station (0.12);
-     low latitudes (4 stations); scores use definitive OMNI2 indices, not
-     live ones; the hmF2 fallback above 157 sfu and that it was set after
-     seeing the test results.
-   - Credits: GIRO and NOAA NCEI for ionosonde data, NASA OMNIWeb for
-     drivers, PyIRI 0.1.7.
-5. README: install, restore the snapshot, a `predict` example, the CLI.
-6. Bookkeeping: `brain/state.md`, `brain/brain_info.md`, `CLAUDE.md`.
-7. The user uploads the snapshot (below). A local git tag `v1.0`; pushed
-   only when the user says so.
+Left, for the user:
+
+1. Commit, then upload the snapshot (below), then a local git tag `v1.0`;
+   pushed only when the user says so.
+
+No license file: the repository is private (the user, 2026-12-01). If it
+is ever made public, choose one first.
 
 Snapshot upload, by the user, from the repository root:
 
@@ -115,12 +103,14 @@ account is available from GIRO (Ivan_Galkin@uml.edu).
 
 Steps:
 
-1. Compare sources first: fetch a few 2024 days at about 5 stations with
-   both NOAA labels and GIRO data (e.g. JR055, EB040, AT138, PQ052,
-   EG931), and compare hour by hour with `data/labels_full`. If they
-   differ, decide (a decision record) between keeping only autoscaled
-   values (CS not 999), keeping only stations that agree, or accepting the
-   mix as a stated deviation.
+1. Compare sources first: `scripts/compare_giro_noaa.py` fetches March
+   and May 2024 at PQ052, MHJ45, GA762, IC437 and EA653 and compares them
+   hour by hour with `data/labels_full`, with cut points fixed in its
+   docstring before any GIRO record was read. (JR055, EB040 and AT138,
+   suggested earlier, have no 2024 NOAA labels.) If they differ, decide
+   (a decision record) between keeping only autoscaled values (CS not
+   999), keeping only stations that agree, or accepting the mix as a
+   stated deviation.
 2. Fetch 2025 and January to October 2026 for the 39 stations with
    `fetch_giro` into a separate folder (e.g. `data/labels_giro`), about 850
    monthly requests at 10 s spacing: 2.5 hours or more on guest access.

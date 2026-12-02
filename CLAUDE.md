@@ -73,9 +73,10 @@ E017 scored it once on the locked test years: it beats rung 2 at 47 of
 never saw, 0.61 in the May 2024 storm). hmF2 in 2024 and the polar cap
 are its weak spots. Do not rerun E017 for this model version. The research release
 (D21) ships E016's model with a fallback to PyIRI's hmF2 above a trailing
-81-day F10.7 of 157 sfu; `src/iricoeff/model.py` predicts at any location,
-and `notes/release_plan.md` holds the release steps, the parked E018
-follow-up and the operational plan.
+81-day F10.7 of 157 sfu. Its weights and manifest are in `models/v1/`,
+`MODEL_CARD.md` describes it, and `src/iricoeff/model.py` predicts at any
+location (also `python -m iricoeff.model`). `notes/release_plan.md` holds
+the release steps, the E018 follow-up and the operational plan.
 `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
@@ -86,7 +87,7 @@ experiment records in `brain/experiments/`. Do not record status in
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis          # verify operator, do this first
-PYTHONPATH=src python3 -m pytest tests/ -q        # 14 tests
+PYTHONPATH=src python3 -m pytest tests/ -q        # 23 tests
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet

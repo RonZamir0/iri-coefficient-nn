@@ -204,7 +204,9 @@ https://lgdc.uml.edu/fastchar/getbest?ursiCode=JR055&charName=foF2,hmF2&DMUF=300
 - Guest access fails under load with HTTP 200 and `# STATUS: ERROR
   (Database connection error ...)` in the header; after about 90 queries
   at 2.5 s spacing every query failed, still failing after 2 min. Parse the
-  status line. A free account: Ivan_Galkin@uml.edu.
+  status line. A free account: Ivan_Galkin@uml.edu. Later the same day
+  (23:38 MST) it failed from the first query of a session, so the
+  overload is not only our own request rate.
 - `https://lgdc.uml.edu/common/DIDBYearListForStation?ursiCode=XXX` lists
   a station's years cheaply and never throttled over 103 calls.
 - Coverage of the 103 v4 stations in two 2-day windows (Jun 2025, Sep

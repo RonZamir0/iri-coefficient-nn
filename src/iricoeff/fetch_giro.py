@@ -91,8 +91,16 @@ def fetch_year(ursi, year, months, lat, lon, out, pause=10.0, log=print):
         return
     parts = []
     for m in months:
+        # each month is kept as it arrives, so a run stopped by GIRO's
+        # errors resumes where it left off
+        part = os.path.join(out, "months", f"{ursi}_{year}_{m:02d}.parquet")
+        if os.path.exists(part):
+            parts.append(pd.read_parquet(part))
+            continue
         start = pd.Timestamp(year, m, 1)
         parts.append(getbest(ursi, start, start + pd.offsets.MonthBegin(1), log))
+        os.makedirs(os.path.dirname(part), exist_ok=True)
+        parts[-1].to_parquet(part, index=False)
         time.sleep(pause)
     df = pd.concat(parts, ignore_index=True)
     df = df[(df.datetime >= pd.Timestamp(year, 1, 1))
