@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 23:53 MST.
+Updated 2026-12-02 00:06 MST.
 
 ## Baseline
 
@@ -35,6 +35,18 @@ On the G1 storm split (D13), E009's network has median 0.945 MHz and
 28.70 km against PyIRI's 1.190 and 33.95 on the 58 held-out G1 storms.
 
 ## Last result
+
+Report figures, 2026-12-02, by the user's request. `scripts/report_figures.py`
+writes four plain-language figures to `report/figures/` from saved results,
+training nothing: E011's history sweep, E013's index ablation, E017's
+scorecard, and a station map. The map replaces E010's for the report: E010's
+map is accurate for E010 (positions match v4, 43 of 49 reproduces) but E014
+and E017 superseded its high-latitude reading, so the new one shows E017's
+held-out foF2 share at the 48 test stations (45 beat PyIRI; losers Jang
+Bogo, Lualualei and Casey), shaded 1,500 km around the 103 training
+stations, E017's pre-set band edge: left out, 38 of 39 stations within
+it beat PyIRI, 7 of 9 beyond. Every number shown reproduces the records.
+The brain's record figures are unchanged.
 
 E014, run 2026-11-30: transfer to high latitudes once nearby high-latitude
 stations train, on D16's `splits/v2.json` (59 stations). The hypothesis

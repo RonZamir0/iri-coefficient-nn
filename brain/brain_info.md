@@ -30,6 +30,8 @@ notes/data_sources.md      data routes, measured costs, data traps
 notes/prior_art.md         positioning against Ji et al. and IRTAM
 notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
 notes/pipeline.png         diagram of the pipeline, drivers to corrected foF2
+report/figures/            plain-language figures for the project report,
+                           made by scripts/report_figures.py
 src/iricoeff/basis.py      frozen forward operator, the technical crux
 src/iricoeff/stations.py   station inventory, spread selection, void measurement
 src/iricoeff/sources.py    endpoints and the curl fetch layer
