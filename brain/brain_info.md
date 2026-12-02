@@ -26,6 +26,7 @@ notes/data_sources.md      data routes, measured costs, data traps
 notes/prior_art.md         positioning against Ji et al. and IRTAM
 notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
 notes/pipeline.png         diagram of the pipeline, drivers to corrected foF2
+notes/mlp.png              schematic of the network, layer sizes and weights
 src/iricoeff/basis.py      frozen forward operator, the technical crux
 src/iricoeff/stations.py   station inventory, spread selection, void measurement
 src/iricoeff/sources.py    endpoints and the curl fetch layer
@@ -39,8 +40,9 @@ snapshot/                  data/ as of E004, a split archive; see README.md
 scripts/                   experiment entry points, one per record, plus
                            fetch_labels.sh, make_splits.py,
                            training_plots.py, the shared loss-curve figure,
-                           and pipeline_diagram.py, which draws
-                           notes/pipeline.png
+                           pipeline_diagram.py, which draws
+                           notes/pipeline.png, and mlp_diagram.py,
+                           which draws notes/mlp.png
 brain/experiments/training/  train, validation and test loss by epoch for
                            every network trained from E008 on, and E005's
                            re-run
