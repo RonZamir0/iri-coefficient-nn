@@ -439,3 +439,33 @@ four clear cases and keeps the two marginal ones (5.8% and 5.4%).
 
 Scope: the final model and every record on the final dataset. E015 is
 rerun with the screen, and its pins are the screened ones.
+
+## D20: the final model
+
+Decision: the final model is E005's network, variant D, with D12's
+inputs: 61 causal drivers (1 day of history), an MLP 61 to 64 to 64 to
+162 with GELU and a zero head, a correction to PyIRI's coefficients at
+lmax 8 through the frozen basis, D6's loss, AdamW at 1e-3, batch 256, up
+to 200 epochs with patience 20. It trains on `splits/v4.json`'s train
+hours with D19's screen and stops early on the validation years 2014 and
+2017.
+
+- Seeds: 5, and the model is their mean correction. Averaging is steadier
+  than picking a seed and does not spend validation on the pick.
+- New sites: one network per v4 fold, trained without that fold's
+  stations, 3 seeds averaged, as E010 (D15). A station's new-site score
+  comes from the network that never saw it.
+- Loss curves: train and validation loss by epoch only. The test years
+  are read once, by the scorecard, after training is final. This is an
+  exception to the standing request to log test loss, so that the locked
+  test set (D17) is not looked at during development.
+- No high-latitude fallback inside the model. The scorecard reports the
+  polar cap and sites far from any training station separately (E014).
+- The CNN and storm-stage experiment is not run first. If it is run later
+  and wins, it makes a new model version, scored once on the same test set.
+
+Evidence: decided by the user on 2026-12-01. E007 and E011 settle the
+1-day window, E013 keeps Kp, Dst and AE, E010 and E014 the leave-station-
+out readout, E015 the bars and pins on the final dataset.
+
+Scope: the final model, version 1, recorded as E016, and its scorecard.

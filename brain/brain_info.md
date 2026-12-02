@@ -117,6 +117,8 @@ PYTHONPATH=src python3 scripts/check_label_days.py --labels data/labels_full --o
 PYTHONPATH=src python3 scripts/make_splits_v3.py --v4 --out splits/v4.json  # D18; do not rerun
 PYTHONPATH=src python3 scripts/final_data.py        # builds the final-data cache in data/final, about 3 min
 PYTHONPATH=src python3 scripts/e015_final_baselines.py --out data/e015  # E015, about 4 min
+PYTHONPATH=src python3 scripts/e016_final_model.py --out data/e016  # E016, final model, about 40 min
+PYTHONPATH=src python3 scripts/e017_scorecard.py --out data/e017   # E017, reads the test years ONCE; --smoke scores validation
 PYTHONPATH=src python3 scripts/make_splits.py       # rewrites splits/v1.json; do not rerun
 PYTHONPATH=src python3 scripts/make_splits_g1.py    # rewrites splits/g1_v1.json; do not rerun
 sh scripts/fetch_labels.sh 2010-2020                # all labels, hours; skips finished files

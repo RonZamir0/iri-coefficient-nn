@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 15:56 MST.
+Updated 2026-12-01 17:40 MST.
 
 ## Baseline
 
@@ -242,10 +242,17 @@ GitHub release attachment). The fetch layer is fixed (429s retried).
   2 MHz; it drops AS237 2014 and 2015, KB548 2014 and TK356 2014, none in
   the test years.
 
-Next: write the final model script on
-`final_data.py` (D12 inputs, MLP, early stopping on 2014 and 2017,
-checks against E015's pins) and the scorecard. The IRTAM comparison is
-dropped.
+- D20 sets the final model; E016 trained it (5 seeds) and its 5 fold
+  networks (3 seeds each) in 39 min. On validation it beats rung 2 at 80
+  of 84 stations on foF2, median 0.866 MHz against 1.077, removing 0.38
+  of PyIRI's MSE; a never-seen station keeps 0.34. Every secondary holds.
+  These are validation numbers and somewhat optimistic.
+- E017, the scorecard, is written and smoke-tested on the validation
+  years. It has not read the test years.
+
+Next: run E017 on the test years 2023 and 2024, once, when the user says
+so: `PYTHONPATH=src python3 scripts/e017_scorecard.py --out data/e017`
+(about 3 min). Then its figure and record.
 
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read
