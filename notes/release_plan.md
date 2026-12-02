@@ -48,13 +48,16 @@ Done:
 
 Left, for the user:
 
-1. Commit, then upload the snapshot (below), then a local git tag `v1.0`;
-   pushed only when the user says so.
+1. A local git tag `v1.0`; pushed only when the user says so. Committed
+   in 4448962 and ee2c5ab. The snapshot is already uploaded: GitHub
+   release `data-v4` holds `data-v4.tar.gz` (447,157,539 bytes, sha256
+   173db8e1..., matching the local file) and its `.sha256`, checked
+   2026-12-01. Its tag points at 0d493b9, GitHub's main when it was made.
 
 No license file: the repository is private (the user, 2026-12-01). If it
 is ever made public, choose one first.
 
-Snapshot upload, by the user, from the repository root:
+Snapshot upload, done; the commands are kept for a future snapshot:
 
 ```bash
 gh auth status

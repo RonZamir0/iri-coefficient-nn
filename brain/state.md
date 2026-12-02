@@ -204,8 +204,9 @@ unchanged with `manifest.json` (`scripts/package_release.py`);
 fallback by default; `python -m iricoeff.model` predicts from the shell;
 `MODEL_CARD.md` and a README section describe it. Training reached a
 trailing F10.7 of 157.3 sfu and a daily F10.7 of 257 (test days to 413).
-Left for the user: the commit, the snapshot upload and a local tag
-`v1.0`. No license is needed while the repository stays private (the
+Committed in 4448962 and ee2c5ab. The snapshot is already on GitHub
+(release `data-v4`, sha256 matches the local file). Left: a local tag
+`v1.0`, and pushing, only when the user says so. No license is needed while the repository stays private (the
 user, 2026-12-01).
 
 E018 follow-up, same night: step 1, the source check
