@@ -66,7 +66,12 @@ stations, 2010 to 2024, test 2023 and 2024 locked, validation 2014 and
 screen and blanks test-year labels unless asked not to. Daily files barely
 exist before 2010, so 2000 to 2009 is out. E015 re-baselined on it, on validation years only:
 rung 2 beats rung 0 at 64 of 84 stations, and its medians are the pins
-the final model's script must reproduce.
+the final model's script must reproduce. E016 trained the final model (D20: the E005
+network, D12 inputs, 5 seeds averaged, plus one network per fold), and
+E017 scored it once on the locked test years: it beats rung 2 at 47 of
+48 stations on foF2, removing 0.30 of PyIRI's error (0.27 at stations it
+never saw, 0.61 in the May 2024 storm). hmF2 in 2024 and the polar cap
+are its weak spots. Do not rerun E017 for this model version.
 `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and

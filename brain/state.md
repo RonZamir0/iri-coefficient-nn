@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 17:40 MST.
+Updated 2026-12-01 22:17 MST.
 
 ## Baseline
 
@@ -250,9 +250,19 @@ GitHub release attachment). The fetch layer is fixed (429s retried).
 - E017, the scorecard, is written and smoke-tested on the validation
   years. It has not read the test years.
 
-Next: run E017 on the test years 2023 and 2024, once, when the user says
-so: `PYTHONPATH=src python3 scripts/e017_scorecard.py --out data/e017`
-(about 3 min). Then its figure and record.
+- E017 scored the final model once on the test years 2023 and 2024. It
+  beats rung 2 at 47 of 48 stations on foF2, median 1.088 MHz against
+  1.324 (PyIRI 1.430), removing 0.30 of PyIRI's MSE; never-seen stations
+  keep 0.27. Storms 0.37, the May 2024 storm 0.61, F10.7 of 200 or more
+  0.53. Weak spots: hmF2 in 2024 (worse than PyIRI at the median station,
+  bias +3.3 km) and the polar cap (2 stations, the never-seen network
+  worse than PyIRI).
+
+Next: none ordered. The final model, version 1, is trained and scored.
+Open threads: why hmF2 degrades in 2024, the polar cap, the snapshot of
+`data/labels_full` as a GitHub release asset (only when the user says),
+and the CNN experiment (a version 2 would need a new test set or a
+decision to reuse 2023 and 2024).
 
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read

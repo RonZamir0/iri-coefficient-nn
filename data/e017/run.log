@@ -1,0 +1,369 @@
+D19 screen: dropped AS237 2014, daytime foF2 below 2 MHz in 61% of hours
+D19 screen: dropped KB548 2014, daytime foF2 below 2 MHz in 28% of hours
+D19 screen: dropped TK356 2014, daytime foF2 below 2 MHz in 21% of hours
+D19 screen: dropped AS237 2015, daytime foF2 below 2 MHz in 30% of hours
+check E015 pin rung 0 foF2: 1.125 against 1.125 -> match
+check E015 pin rung 2 foF2: 1.077 against 1.077 -> match
+check E015 pin rung 0 hmF2: 32.518 against 32.518 -> match
+check E015 pin rung 2 hmF2: 31.729 against 31.729 -> match
+check input statistics against E016's saved ones -> match
+check seen ensemble validation median foF2: 0.866 against E016 0.866 -> match
+check seen ensemble validation median hmF2: 28.391 against E016 28.391 -> match
+scoring the test years; 17544 hours
+foF2 all, seen: 48 stations scored
+      0: median 1.430 MHz, mean 1.615, share of rung-0 MSE removed +0.000, median bias -0.426; beats 2 at 9, beats 3 at 4, beats seen at 0
+      2: median 1.324 MHz, mean 1.532, share of rung-0 MSE removed +0.063, median bias -0.244; beats 0 at 39, beats 3 at 18, beats seen at 1
+      3: median 1.294 MHz, mean 1.502, share of rung-0 MSE removed +0.095, median bias -0.243; beats 0 at 44, beats 2 at 30, beats seen at 4
+   seen: median 1.088 MHz, mean 1.357, share of rung-0 MSE removed +0.297, median bias +0.017; beats 0 at 48, beats 2 at 47, beats 3 at 44
+foF2 all, new: 48 stations scored
+      0: median 1.430 MHz, mean 1.615, share of rung-0 MSE removed +0.000, median bias -0.426; beats 1 at 6, beats new at 3
+      1: median 1.354 MHz, mean 1.560, share of rung-0 MSE removed +0.072, median bias -0.221; beats 0 at 42, beats new at 4
+    new: median 1.108 MHz, mean 1.395, share of rung-0 MSE removed +0.269, median bias +0.005; beats 0 at 45, beats 1 at 44
+foF2 2023, seen: 48 stations scored
+      0: median 1.409 MHz, mean 1.601, share of rung-0 MSE removed +0.000, median bias -0.447; beats 2 at 11, beats 3 at 4, beats seen at 1
+      2: median 1.325 MHz, mean 1.518, share of rung-0 MSE removed +0.076, median bias -0.239; beats 0 at 37, beats 3 at 14, beats seen at 2
+      3: median 1.289 MHz, mean 1.484, share of rung-0 MSE removed +0.092, median bias -0.242; beats 0 at 44, beats 2 at 34, beats seen at 6
+   seen: median 1.122 MHz, mean 1.345, share of rung-0 MSE removed +0.296, median bias +0.026; beats 0 at 47, beats 2 at 46, beats 3 at 42
+foF2 2023, new: 48 stations scored
+      0: median 1.409 MHz, mean 1.601, share of rung-0 MSE removed +0.000, median bias -0.447; beats 1 at 5, beats new at 3
+      1: median 1.337 MHz, mean 1.542, share of rung-0 MSE removed +0.074, median bias -0.240; beats 0 at 43, beats new at 4
+    new: median 1.146 MHz, mean 1.384, share of rung-0 MSE removed +0.277, median bias -0.006; beats 0 at 45, beats 1 at 44
+foF2 2024, seen: 41 stations scored
+      0: median 1.325 MHz, mean 1.494, share of rung-0 MSE removed +0.000, median bias -0.397; beats 2 at 11, beats 3 at 12, beats seen at 1
+      2: median 1.268 MHz, mean 1.432, share of rung-0 MSE removed +0.056, median bias -0.183; beats 0 at 30, beats 3 at 21, beats seen at 1
+      3: median 1.256 MHz, mean 1.417, share of rung-0 MSE removed +0.058, median bias -0.182; beats 0 at 29, beats 2 at 20, beats seen at 3
+   seen: median 1.051 MHz, mean 1.259, share of rung-0 MSE removed +0.264, median bias +0.207; beats 0 at 40, beats 2 at 40, beats 3 at 38
+foF2 2024, new: 41 stations scored
+      0: median 1.325 MHz, mean 1.494, share of rung-0 MSE removed +0.000, median bias -0.397; beats 1 at 14, beats new at 6
+      1: median 1.302 MHz, mean 1.473, share of rung-0 MSE removed +0.061, median bias -0.194; beats 0 at 27, beats new at 4
+    new: median 1.079 MHz, mean 1.298, share of rung-0 MSE removed +0.199, median bias +0.200; beats 0 at 35, beats 1 at 37
+foF2 quiet, seen: 48 stations scored
+      0: median 1.332 MHz, mean 1.526, share of rung-0 MSE removed +0.000, median bias -0.355; beats 2 at 10, beats 3 at 8, beats seen at 2
+      2: median 1.217 MHz, mean 1.443, share of rung-0 MSE removed +0.048, median bias -0.177; beats 0 at 38, beats 3 at 16, beats seen at 1
+      3: median 1.163 MHz, mean 1.413, share of rung-0 MSE removed +0.116, median bias -0.182; beats 0 at 40, beats 2 at 32, beats seen at 7
+   seen: median 1.050 MHz, mean 1.304, share of rung-0 MSE removed +0.270, median bias +0.052; beats 0 at 46, beats 2 at 47, beats 3 at 41
+foF2 quiet, new: 48 stations scored
+      0: median 1.332 MHz, mean 1.526, share of rung-0 MSE removed +0.000, median bias -0.355; beats 1 at 8, beats new at 7
+      1: median 1.259 MHz, mean 1.478, share of rung-0 MSE removed +0.064, median bias -0.158; beats 0 at 40, beats new at 9
+    new: median 1.072 MHz, mean 1.343, share of rung-0 MSE removed +0.241, median bias +0.045; beats 0 at 41, beats 1 at 39
+foF2 G1, seen: 48 stations scored
+      0: median 1.637 MHz, mean 1.835, share of rung-0 MSE removed +0.000, median bias -0.760; beats 2 at 10, beats 3 at 4, beats seen at 0
+      2: median 1.578 MHz, mean 1.752, share of rung-0 MSE removed +0.095, median bias -0.452; beats 0 at 38, beats 3 at 16, beats seen at 1
+      3: median 1.560 MHz, mean 1.723, share of rung-0 MSE removed +0.123, median bias -0.452; beats 0 at 44, beats 2 at 32, beats seen at 3
+   seen: median 1.256 MHz, mean 1.493, share of rung-0 MSE removed +0.374, median bias -0.155; beats 0 at 48, beats 2 at 47, beats 3 at 45
+foF2 G1, new: 48 stations scored
+      0: median 1.637 MHz, mean 1.835, share of rung-0 MSE removed +0.000, median bias -0.760; beats 1 at 2, beats new at 2
+      1: median 1.574 MHz, mean 1.762, share of rung-0 MSE removed +0.092, median bias -0.565; beats 0 at 46, beats new at 2
+    new: median 1.254 MHz, mean 1.527, share of rung-0 MSE removed +0.342, median bias -0.127; beats 0 at 46, beats 1 at 46
+foF2 G1 before, seen: 47 stations scored
+      0: median 1.518 MHz, mean 1.705, share of rung-0 MSE removed +0.000, median bias -0.478; beats 2 at 8, beats 3 at 7, beats seen at 1
+      2: median 1.396 MHz, mean 1.610, share of rung-0 MSE removed +0.070, median bias -0.198; beats 0 at 39, beats 3 at 13, beats seen at 2
+      3: median 1.368 MHz, mean 1.580, share of rung-0 MSE removed +0.117, median bias -0.200; beats 0 at 40, beats 2 at 34, beats seen at 7
+   seen: median 1.183 MHz, mean 1.444, share of rung-0 MSE removed +0.286, median bias +0.011; beats 0 at 46, beats 2 at 45, beats 3 at 40
+foF2 G1 before, new: 47 stations scored
+      0: median 1.518 MHz, mean 1.705, share of rung-0 MSE removed +0.000, median bias -0.478; beats 1 at 6, beats new at 4
+      1: median 1.453 MHz, mean 1.651, share of rung-0 MSE removed +0.073, median bias -0.287; beats 0 at 41, beats new at 7
+    new: median 1.179 MHz, mean 1.481, share of rung-0 MSE removed +0.275, median bias +0.040; beats 0 at 43, beats 1 at 40
+foF2 G1 day1, seen: 47 stations scored
+      0: median 2.050 MHz, mean 2.130, share of rung-0 MSE removed +0.000, median bias -1.004; beats 2 at 8, beats 3 at 3, beats seen at 0
+      2: median 1.962 MHz, mean 2.027, share of rung-0 MSE removed +0.075, median bias -0.713; beats 0 at 39, beats 3 at 7, beats seen at 2
+      3: median 1.933 MHz, mean 1.989, share of rung-0 MSE removed +0.113, median bias -0.711; beats 0 at 44, beats 2 at 40, beats seen at 3
+   seen: median 1.533 MHz, mean 1.649, share of rung-0 MSE removed +0.391, median bias -0.247; beats 0 at 47, beats 2 at 45, beats 3 at 44
+foF2 G1 day1, new: 47 stations scored
+      0: median 2.050 MHz, mean 2.130, share of rung-0 MSE removed +0.000, median bias -1.004; beats 1 at 0, beats new at 1
+      1: median 1.983 MHz, mean 2.044, share of rung-0 MSE removed +0.093, median bias -0.813; beats 0 at 47, beats new at 2
+    new: median 1.574 MHz, mean 1.693, share of rung-0 MSE removed +0.378, median bias -0.257; beats 0 at 46, beats 1 at 45
+foF2 G1 recovery, seen: 47 stations scored
+      0: median 1.554 MHz, mean 1.754, share of rung-0 MSE removed +0.000, median bias -0.734; beats 2 at 10, beats 3 at 8, beats seen at 1
+      2: median 1.460 MHz, mean 1.647, share of rung-0 MSE removed +0.104, median bias -0.460; beats 0 at 37, beats 3 at 21, beats seen at 2
+      3: median 1.427 MHz, mean 1.621, share of rung-0 MSE removed +0.126, median bias -0.461; beats 0 at 39, beats 2 at 26, beats seen at 5
+   seen: median 1.132 MHz, mean 1.436, share of rung-0 MSE removed +0.365, median bias -0.138; beats 0 at 46, beats 2 at 45, beats 3 at 42
+foF2 G1 recovery, new: 47 stations scored
+      0: median 1.554 MHz, mean 1.754, share of rung-0 MSE removed +0.000, median bias -0.734; beats 1 at 4, beats new at 2
+      1: median 1.449 MHz, mean 1.681, share of rung-0 MSE removed +0.101, median bias -0.533; beats 0 at 43, beats new at 4
+    new: median 1.158 MHz, mean 1.473, share of rung-0 MSE removed +0.339, median bias -0.134; beats 0 at 45, beats 1 at 43
+foF2 event 2024-05-11, seen: 19 stations scored
+      0: median 3.271 MHz, mean 3.427, share of rung-0 MSE removed +0.000, median bias -2.755; beats 2 at 1, beats 3 at 1, beats seen at 0
+      2: median 3.094 MHz, mean 3.149, share of rung-0 MSE removed +0.138, median bias -2.588; beats 0 at 18, beats 3 at 13, beats seen at 0
+      3: median 3.091 MHz, mean 3.157, share of rung-0 MSE removed +0.123, median bias -2.618; beats 0 at 18, beats 2 at 6, beats seen at 0
+   seen: median 2.143 MHz, mean 2.146, share of rung-0 MSE removed +0.612, median bias -0.782; beats 0 at 19, beats 2 at 19, beats 3 at 19
+foF2 event 2024-05-11, new: 19 stations scored
+      0: median 3.271 MHz, mean 3.427, share of rung-0 MSE removed +0.000, median bias -2.755; beats 1 at 0, beats new at 0
+      1: median 3.135 MHz, mean 3.265, share of rung-0 MSE removed +0.089, median bias -2.552; beats 0 at 19, beats new at 0
+    new: median 2.040 MHz, mean 2.049, share of rung-0 MSE removed +0.646, median bias -0.749; beats 0 at 19, beats 1 at 19
+foF2 F10.7 < 150, seen: 47 stations scored
+      0: median 1.167 MHz, mean 1.445, share of rung-0 MSE removed +0.000, median bias +0.099; beats 2 at 33, beats 3 at 29, beats seen at 4
+      2: median 1.188 MHz, mean 1.469, share of rung-0 MSE removed -0.036, median bias +0.356; beats 0 at 14, beats 3 at 17, beats seen at 5
+      3: median 1.208 MHz, mean 1.446, share of rung-0 MSE removed -0.045, median bias +0.353; beats 0 at 18, beats 2 at 30, beats seen at 8
+   seen: median 1.087 MHz, mean 1.345, share of rung-0 MSE removed +0.138, median bias +0.173; beats 0 at 43, beats 2 at 42, beats 3 at 39
+foF2 F10.7 < 150, new: 47 stations scored
+      0: median 1.167 MHz, mean 1.445, share of rung-0 MSE removed +0.000, median bias +0.099; beats 1 at 30, beats new at 10
+      1: median 1.202 MHz, mean 1.461, share of rung-0 MSE removed -0.051, median bias +0.311; beats 0 at 17, beats new at 8
+    new: median 1.105 MHz, mean 1.376, share of rung-0 MSE removed +0.115, median bias +0.102; beats 0 at 37, beats 1 at 39
+foF2 F10.7 150-200, seen: 48 stations scored
+      0: median 1.409 MHz, mean 1.607, share of rung-0 MSE removed +0.000, median bias -0.602; beats 2 at 7, beats 3 at 3, beats seen at 0
+      2: median 1.296 MHz, mean 1.489, share of rung-0 MSE removed +0.120, median bias -0.362; beats 0 at 41, beats 3 at 12, beats seen at 2
+      3: median 1.238 MHz, mean 1.455, share of rung-0 MSE removed +0.167, median bias -0.360; beats 0 at 45, beats 2 at 36, beats seen at 6
+   seen: median 1.098 MHz, mean 1.341, share of rung-0 MSE removed +0.311, median bias -0.047; beats 0 at 48, beats 2 at 46, beats 3 at 42
+foF2 F10.7 150-200, new: 48 stations scored
+      0: median 1.409 MHz, mean 1.607, share of rung-0 MSE removed +0.000, median bias -0.602; beats 1 at 2, beats new at 3
+      1: median 1.335 MHz, mean 1.531, share of rung-0 MSE removed +0.104, median bias -0.408; beats 0 at 46, beats new at 4
+    new: median 1.108 MHz, mean 1.381, share of rung-0 MSE removed +0.282, median bias -0.033; beats 0 at 45, beats 1 at 44
+foF2 F10.7 >= 200, seen: 46 stations scored
+      0: median 1.817 MHz, mean 1.973, share of rung-0 MSE removed +0.000, median bias -1.217; beats 2 at 6, beats 3 at 5, beats seen at 1
+      2: median 1.663 MHz, mean 1.783, share of rung-0 MSE removed +0.190, median bias -1.006; beats 0 at 40, beats 3 at 7, beats seen at 0
+      3: median 1.631 MHz, mean 1.752, share of rung-0 MSE removed +0.219, median bias -1.000; beats 0 at 41, beats 2 at 39, beats seen at 2
+   seen: median 1.200 MHz, mean 1.424, share of rung-0 MSE removed +0.525, median bias -0.085; beats 0 at 45, beats 2 at 46, beats 3 at 44
+foF2 F10.7 >= 200, new: 46 stations scored
+      0: median 1.817 MHz, mean 1.973, share of rung-0 MSE removed +0.000, median bias -1.217; beats 1 at 0, beats new at 3
+      1: median 1.669 MHz, mean 1.845, share of rung-0 MSE removed +0.146, median bias -1.012; beats 0 at 46, beats new at 3
+    new: median 1.244 MHz, mean 1.469, share of rung-0 MSE removed +0.502, median bias -0.028; beats 0 at 43, beats 1 at 43
+foF2 day, seen: 47 stations scored
+      0: median 1.529 MHz, mean 1.666, share of rung-0 MSE removed +0.000, median bias -0.517; beats 2 at 10, beats 3 at 6, beats seen at 1
+      2: median 1.447 MHz, mean 1.581, share of rung-0 MSE removed +0.072, median bias -0.334; beats 0 at 37, beats 3 at 6, beats seen at 2
+      3: median 1.389 MHz, mean 1.536, share of rung-0 MSE removed +0.131, median bias -0.048; beats 0 at 41, beats 2 at 41, beats seen at 4
+   seen: median 1.197 MHz, mean 1.392, share of rung-0 MSE removed +0.349, median bias +0.076; beats 0 at 46, beats 2 at 45, beats 3 at 43
+foF2 day, new: 47 stations scored
+      0: median 1.529 MHz, mean 1.666, share of rung-0 MSE removed +0.000, median bias -0.517; beats 1 at 4, beats new at 6
+      1: median 1.446 MHz, mean 1.606, share of rung-0 MSE removed +0.073, median bias -0.316; beats 0 at 43, beats new at 9
+    new: median 1.216 MHz, mean 1.431, share of rung-0 MSE removed +0.313, median bias +0.054; beats 0 at 41, beats 1 at 38
+foF2 night, seen: 48 stations scored
+      0: median 1.144 MHz, mean 1.513, share of rung-0 MSE removed +0.000, median bias -0.374; beats 2 at 10, beats 3 at 16, beats seen at 6
+      2: median 1.072 MHz, mean 1.409, share of rung-0 MSE removed +0.075, median bias -0.194; beats 0 at 38, beats 3 at 26, beats seen at 6
+      3: median 1.124 MHz, mean 1.416, share of rung-0 MSE removed +0.052, median bias -0.399; beats 0 at 32, beats 2 at 22, beats seen at 10
+   seen: median 1.012 MHz, mean 1.297, share of rung-0 MSE removed +0.307, median bias -0.014; beats 0 at 42, beats 2 at 42, beats 3 at 38
+foF2 night, new: 48 stations scored
+      0: median 1.144 MHz, mean 1.513, share of rung-0 MSE removed +0.000, median bias -0.374; beats 1 at 12, beats new at 7
+      1: median 1.139 MHz, mean 1.463, share of rung-0 MSE removed +0.081, median bias -0.171; beats 0 at 36, beats new at 8
+    new: median 1.064 MHz, mean 1.339, share of rung-0 MSE removed +0.259, median bias -0.024; beats 0 at 41, beats 1 at 40
+foF2 QD low, seen: 4 stations scored
+      0: median 2.525 MHz, mean 2.442, share of rung-0 MSE removed +0.000, median bias -1.151; beats 2 at 0, beats 3 at 0, beats seen at 0
+      2: median 2.286 MHz, mean 2.253, share of rung-0 MSE removed +0.172, median bias -0.289; beats 0 at 4, beats 3 at 1, beats seen at 0
+      3: median 2.155 MHz, mean 2.156, share of rung-0 MSE removed +0.205, median bias -0.326; beats 0 at 4, beats 2 at 3, beats seen at 1
+   seen: median 2.156 MHz, mean 2.126, share of rung-0 MSE removed +0.240, median bias -0.576; beats 0 at 4, beats 2 at 4, beats 3 at 3
+foF2 QD low, new: 4 stations scored
+      0: median 2.525 MHz, mean 2.442, share of rung-0 MSE removed +0.000, median bias -1.151; beats 1 at 0, beats new at 0
+      1: median 2.438 MHz, mean 2.364, share of rung-0 MSE removed +0.067, median bias -0.932; beats 0 at 4, beats new at 1
+    new: median 2.178 MHz, mean 2.214, share of rung-0 MSE removed +0.169, median bias -0.587; beats 0 at 4, beats 1 at 3
+foF2 QD mid, seen: 37 stations scored
+      0: median 1.308 MHz, mean 1.570, share of rung-0 MSE removed +0.000, median bias -0.423; beats 2 at 5, beats 3 at 1, beats seen at 0
+      2: median 1.211 MHz, mean 1.472, share of rung-0 MSE removed +0.067, median bias -0.227; beats 0 at 32, beats 3 at 15, beats seen at 1
+      3: median 1.204 MHz, mean 1.446, share of rung-0 MSE removed +0.090, median bias -0.226; beats 0 at 36, beats 2 at 22, beats seen at 3
+   seen: median 1.054 MHz, mean 1.296, share of rung-0 MSE removed +0.311, median bias +0.051; beats 0 at 37, beats 2 at 36, beats 3 at 34
+foF2 QD mid, new: 37 stations scored
+      0: median 1.308 MHz, mean 1.570, share of rung-0 MSE removed +0.000, median bias -0.423; beats 1 at 5, beats new at 1
+      1: median 1.261 MHz, mean 1.514, share of rung-0 MSE removed +0.082, median bias -0.209; beats 0 at 32, beats new at 1
+    new: median 1.066 MHz, mean 1.324, share of rung-0 MSE removed +0.315, median bias +0.016; beats 0 at 36, beats 1 at 36
+foF2 QD high, seen: 7 stations scored
+      0: median 1.441 MHz, mean 1.382, share of rung-0 MSE removed +0.000, median bias -0.229; beats 2 at 4, beats 3 at 3, beats seen at 0
+      2: median 1.466 MHz, mean 1.437, share of rung-0 MSE removed -0.014, median bias -0.467; beats 0 at 3, beats 3 at 2, beats seen at 0
+      3: median 1.391 MHz, mean 1.422, share of rung-0 MSE removed +0.051, median bias -0.467; beats 0 at 4, beats 2 at 5, beats seen at 0
+   seen: median 1.241 MHz, mean 1.239, share of rung-0 MSE removed +0.143, median bias -0.087; beats 0 at 7, beats 2 at 7, beats 3 at 7
+foF2 QD high, new: 7 stations scored
+      0: median 1.441 MHz, mean 1.382, share of rung-0 MSE removed +0.000, median bias -0.229; beats 1 at 1, beats new at 2
+      1: median 1.390 MHz, mean 1.347, share of rung-0 MSE removed +0.029, median bias -0.010; beats 0 at 6, beats new at 2
+    new: median 1.281 MHz, mean 1.304, share of rung-0 MSE removed +0.112, median bias -0.035; beats 0 at 5, beats 1 at 5
+foF2 QD polar cap, seen: 2 stations scored
+      0: median 1.337 MHz, mean 1.337, share of rung-0 MSE removed +0.000, median bias -0.165; beats 2 at 2, beats 3 at 2, beats seen at 0
+      2: median 1.660 MHz, mean 1.660, share of rung-0 MSE removed -0.596, median bias -0.947; beats 0 at 0, beats 3 at 1, beats seen at 0
+      3: median 1.666 MHz, mean 1.666, share of rung-0 MSE removed -0.620, median bias -0.951; beats 0 at 0, beats 2 at 1, beats seen at 0
+   seen: median 1.305 MHz, mean 1.305, share of rung-0 MSE removed +0.049, median bias -0.094; beats 0 at 2, beats 2 at 2, beats 3 at 2
+foF2 QD polar cap, new: 2 stations scored
+      0: median 1.337 MHz, mean 1.337, share of rung-0 MSE removed +0.000, median bias -0.165; beats 1 at 0, beats new at 2
+      1: median 1.328 MHz, mean 1.328, share of rung-0 MSE removed +0.014, median bias +0.040; beats 0 at 2, beats new at 2
+    new: median 1.449 MHz, mean 1.449, share of rung-0 MSE removed -0.170, median bias -0.247; beats 0 at 0, beats 1 at 0
+foF2 new, under 500 km, new: 16 stations scored
+      0: median 1.414 MHz, mean 1.469, share of rung-0 MSE removed +0.000, median bias -0.640; beats 1 at 0, beats new at 1
+      1: median 1.323 MHz, mean 1.387, share of rung-0 MSE removed +0.117, median bias -0.440; beats 0 at 16, beats new at 1
+    new: median 1.036 MHz, mean 1.208, share of rung-0 MSE removed +0.406, median bias -0.122; beats 0 at 15, beats 1 at 15
+foF2 new, 500-1500 km, new: 23 stations scored
+      0: median 1.287 MHz, mean 1.597, share of rung-0 MSE removed +0.000, median bias -0.379; beats 1 at 4, beats new at 0
+      1: median 1.213 MHz, mean 1.550, share of rung-0 MSE removed +0.066, median bias -0.177; beats 0 at 19, beats new at 0
+    new: median 1.066 MHz, mean 1.377, share of rung-0 MSE removed +0.266, median bias +0.018; beats 0 at 23, beats 1 at 23
+foF2 new, over 1500 km, new: 9 stations scored
+      0: median 1.926 MHz, mean 1.922, share of rung-0 MSE removed +0.000, median bias -0.276; beats 1 at 2, beats new at 2
+      1: median 1.901 MHz, mean 1.894, share of rung-0 MSE removed +0.017, median bias -0.073; beats 0 at 7, beats new at 3
+    new: median 1.710 MHz, mean 1.774, share of rung-0 MSE removed +0.123, median bias +0.341; beats 0 at 7, beats 1 at 6
+foF2 G1, 95% interval of the median RMSE over 47 events: 0 1.535 to 1.785, 2 1.465 to 1.706, 3 1.449 to 1.680, seen 1.167 to 1.349, new 1.181 to 1.374, 1 1.464 to 1.675
+hmF2 all, seen: 46 stations scored
+      0: median 32.115 km, mean 37.144, share of rung-0 MSE removed +0.000, median bias -2.646; beats 2 at 14, beats 3 at 7, beats seen at 5
+      2: median 31.867 km, mean 36.117, share of rung-0 MSE removed +0.014, median bias -3.076; beats 0 at 32, beats 3 at 6, beats seen at 7
+      3: median 31.203 km, mean 34.951, share of rung-0 MSE removed +0.080, median bias -3.736; beats 0 at 39, beats 2 at 40, beats seen at 14
+   seen: median 29.633 km, mean 34.230, share of rung-0 MSE removed +0.158, median bias +0.208; beats 0 at 41, beats 2 at 39, beats 3 at 32
+hmF2 all, new: 46 stations scored
+      0: median 32.115 km, mean 37.144, share of rung-0 MSE removed +0.000, median bias -2.646; beats 1 at 25, beats new at 10
+      1: median 32.887 km, mean 37.339, share of rung-0 MSE removed -0.017, median bias -5.083; beats 0 at 21, beats new at 11
+    new: median 30.727 km, mean 35.438, share of rung-0 MSE removed +0.126, median bias -0.758; beats 0 at 36, beats 1 at 35
+hmF2 2023, seen: 46 stations scored
+      0: median 32.569 km, mean 36.794, share of rung-0 MSE removed +0.000, median bias -2.811; beats 2 at 14, beats 3 at 6, beats seen at 5
+      2: median 32.268 km, mean 35.894, share of rung-0 MSE removed +0.014, median bias -2.294; beats 0 at 32, beats 3 at 5, beats seen at 8
+      3: median 31.830 km, mean 34.617, share of rung-0 MSE removed +0.077, median bias -2.514; beats 0 at 40, beats 2 at 41, beats seen at 13
+   seen: median 29.096 km, mean 33.685, share of rung-0 MSE removed +0.168, median bias -0.699; beats 0 at 41, beats 2 at 38, beats 3 at 33
+hmF2 2023, new: 46 stations scored
+      0: median 32.569 km, mean 36.794, share of rung-0 MSE removed +0.000, median bias -2.811; beats 1 at 25, beats new at 8
+      1: median 32.996 km, mean 36.999, share of rung-0 MSE removed -0.018, median bias -5.258; beats 0 at 21, beats new at 10
+    new: median 30.612 km, mean 34.905, share of rung-0 MSE removed +0.144, median bias -1.622; beats 0 at 38, beats 1 at 36
+hmF2 2024, seen: 39 stations scored
+      0: median 31.519 km, mean 36.071, share of rung-0 MSE removed +0.000, median bias -3.882; beats 2 at 10, beats 3 at 10, beats seen at 17
+      2: median 31.516 km, mean 35.086, share of rung-0 MSE removed +0.031, median bias -1.090; beats 0 at 29, beats 3 at 9, beats seen at 16
+      3: median 30.668 km, mean 34.338, share of rung-0 MSE removed +0.078, median bias -1.533; beats 0 at 29, beats 2 at 30, beats seen at 20
+   seen: median 32.057 km, mean 34.628, share of rung-0 MSE removed +0.078, median bias +3.312; beats 0 at 22, beats 2 at 23, beats 3 at 19
+hmF2 2024, new: 39 stations scored
+      0: median 31.519 km, mean 36.071, share of rung-0 MSE removed +0.000, median bias -3.882; beats 1 at 24, beats new at 19
+      1: median 31.827 km, mean 36.290, share of rung-0 MSE removed -0.020, median bias -5.879; beats 0 at 15, beats new at 17
+    new: median 32.809 km, mean 35.801, share of rung-0 MSE removed +0.038, median bias +1.545; beats 0 at 20, beats 1 at 22
+hmF2 quiet, seen: 46 stations scored
+      0: median 30.721 km, mean 35.331, share of rung-0 MSE removed +0.000, median bias -3.679; beats 2 at 14, beats 3 at 7, beats seen at 8
+      2: median 30.319 km, mean 34.332, share of rung-0 MSE removed +0.020, median bias -2.973; beats 0 at 32, beats 3 at 6, beats seen at 13
+      3: median 29.751 km, mean 33.257, share of rung-0 MSE removed +0.087, median bias -3.907; beats 0 at 39, beats 2 at 40, beats seen at 16
+   seen: median 28.854 km, mean 32.975, share of rung-0 MSE removed +0.150, median bias +0.354; beats 0 at 38, beats 2 at 33, beats 3 at 30
+hmF2 quiet, new: 46 stations scored
+      0: median 30.721 km, mean 35.331, share of rung-0 MSE removed +0.000, median bias -3.679; beats 1 at 26, beats new at 12
+      1: median 31.269 km, mean 35.577, share of rung-0 MSE removed -0.022, median bias -5.904; beats 0 at 20, beats new at 13
+    new: median 30.224 km, mean 34.268, share of rung-0 MSE removed +0.097, median bias -0.797; beats 0 at 34, beats 1 at 33
+hmF2 G1, seen: 45 stations scored
+      0: median 36.373 km, mean 41.236, share of rung-0 MSE removed +0.000, median bias -0.051; beats 2 at 19, beats 3 at 8, beats seen at 0
+      2: median 36.911 km, mean 40.550, share of rung-0 MSE removed +0.008, median bias -1.934; beats 0 at 26, beats 3 at 8, beats seen at 1
+      3: median 35.418 km, mean 39.186, share of rung-0 MSE removed +0.081, median bias -1.851; beats 0 at 37, beats 2 at 37, beats seen at 8
+   seen: median 32.406 km, mean 36.878, share of rung-0 MSE removed +0.197, median bias -1.637; beats 0 at 45, beats 2 at 44, beats 3 at 37
+hmF2 G1, new: 45 stations scored
+      0: median 36.373 km, mean 41.236, share of rung-0 MSE removed +0.000, median bias -0.051; beats 1 at 25, beats new at 4
+      1: median 37.213 km, mean 41.360, share of rung-0 MSE removed -0.003, median bias -2.487; beats 0 at 20, beats new at 3
+    new: median 33.360 km, mean 37.914, share of rung-0 MSE removed +0.168, median bias -3.221; beats 0 at 41, beats 1 at 42
+hmF2 G1 before, seen: 45 stations scored
+      0: median 36.814 km, mean 40.736, share of rung-0 MSE removed +0.000, median bias +0.528; beats 2 at 18, beats 3 at 10, beats seen at 1
+      2: median 35.751 km, mean 40.045, share of rung-0 MSE removed +0.009, median bias +0.139; beats 0 at 27, beats 3 at 6, beats seen at 4
+      3: median 35.089 km, mean 38.958, share of rung-0 MSE removed +0.070, median bias -0.744; beats 0 at 35, beats 2 at 39, beats seen at 7
+   seen: median 32.301 km, mean 35.987, share of rung-0 MSE removed +0.239, median bias +2.132; beats 0 at 44, beats 2 at 41, beats 3 at 38
+hmF2 G1 before, new: 45 stations scored
+      0: median 36.814 km, mean 40.736, share of rung-0 MSE removed +0.000, median bias +0.528; beats 1 at 24, beats new at 4
+      1: median 36.496 km, mean 40.817, share of rung-0 MSE removed -0.001, median bias -1.228; beats 0 at 21, beats new at 4
+    new: median 33.057 km, mean 37.130, share of rung-0 MSE removed +0.165, median bias +1.826; beats 0 at 41, beats 1 at 41
+hmF2 G1 day1, seen: 45 stations scored
+      0: median 44.332 km, mean 49.264, share of rung-0 MSE removed +0.000, median bias +4.822; beats 2 at 20, beats 3 at 10, beats seen at 3
+      2: median 44.271 km, mean 48.557, share of rung-0 MSE removed +0.002, median bias +5.529; beats 0 at 25, beats 3 at 13, beats seen at 2
+      3: median 42.986 km, mean 47.001, share of rung-0 MSE removed +0.087, median bias +5.673; beats 0 at 35, beats 2 at 32, beats seen at 7
+   seen: median 38.542 km, mean 43.327, share of rung-0 MSE removed +0.242, median bias -2.512; beats 0 at 42, beats 2 at 43, beats 3 at 38
+hmF2 G1 day1, new: 45 stations scored
+      0: median 44.332 km, mean 49.264, share of rung-0 MSE removed +0.000, median bias +4.822; beats 1 at 17, beats new at 5
+      1: median 44.148 km, mean 49.062, share of rung-0 MSE removed +0.011, median bias +2.385; beats 0 at 28, beats new at 5
+    new: median 39.335 km, mean 44.055, share of rung-0 MSE removed +0.223, median bias -1.730; beats 0 at 40, beats 1 at 40
+hmF2 G1 recovery, seen: 45 stations scored
+      0: median 33.219 km, mean 37.156, share of rung-0 MSE removed +0.000, median bias -4.150; beats 2 at 17, beats 3 at 10, beats seen at 2
+      2: median 33.065 km, mean 36.483, share of rung-0 MSE removed +0.009, median bias -5.204; beats 0 at 28, beats 3 at 5, beats seen at 5
+      3: median 31.738 km, mean 35.084, share of rung-0 MSE removed +0.091, median bias -5.443; beats 0 at 35, beats 2 at 40, beats seen at 15
+   seen: median 29.999 km, mean 33.932, share of rung-0 MSE removed +0.162, median bias -3.669; beats 0 at 43, beats 2 at 40, beats 3 at 30
+hmF2 G1 recovery, new: 45 stations scored
+      0: median 33.219 km, mean 37.156, share of rung-0 MSE removed +0.000, median bias -4.150; beats 1 at 32, beats new at 8
+      1: median 33.782 km, mean 37.511, share of rung-0 MSE removed -0.027, median bias -6.586; beats 0 at 13, beats new at 7
+    new: median 30.044 km, mean 35.100, share of rung-0 MSE removed +0.119, median bias -4.650; beats 0 at 37, beats 1 at 38
+hmF2 event 2024-05-11, seen: 16 stations scored
+      0: median 65.838 km, mean 68.581, share of rung-0 MSE removed +0.000, median bias -24.784; beats 2 at 6, beats 3 at 4, beats seen at 6
+      2: median 65.174 km, mean 67.365, share of rung-0 MSE removed +0.029, median bias -30.338; beats 0 at 10, beats 3 at 3, beats seen at 5
+      3: median 63.882 km, mean 65.705, share of rung-0 MSE removed +0.075, median bias -28.353; beats 0 at 12, beats 2 at 13, beats seen at 8
+   seen: median 59.237 km, mean 65.073, share of rung-0 MSE removed +0.154, median bias -25.836; beats 0 at 10, beats 2 at 11, beats 3 at 8
+hmF2 event 2024-05-11, new: 16 stations scored
+      0: median 65.838 km, mean 68.581, share of rung-0 MSE removed +0.000, median bias -24.784; beats 1 at 14, beats new at 5
+      1: median 66.563 km, mean 69.632, share of rung-0 MSE removed -0.031, median bias -26.789; beats 0 at 2, beats new at 5
+    new: median 59.259 km, mean 65.330, share of rung-0 MSE removed +0.054, median bias -24.142; beats 0 at 11, beats 1 at 11
+hmF2 F10.7 < 150, seen: 45 stations scored
+      0: median 29.444 km, mean 33.744, share of rung-0 MSE removed +0.000, median bias +3.026; beats 2 at 21, beats 3 at 13, beats seen at 9
+      2: median 29.372 km, mean 33.108, share of rung-0 MSE removed +0.006, median bias +4.392; beats 0 at 24, beats 3 at 6, beats seen at 11
+      3: median 28.640 km, mean 31.836, share of rung-0 MSE removed +0.066, median bias +4.085; beats 0 at 32, beats 2 at 39, beats seen at 21
+   seen: median 28.618 km, mean 31.102, share of rung-0 MSE removed +0.144, median bias -1.504; beats 0 at 36, beats 2 at 34, beats 3 at 24
+hmF2 F10.7 < 150, new: 45 stations scored
+      0: median 29.444 km, mean 33.744, share of rung-0 MSE removed +0.000, median bias +3.026; beats 1 at 19, beats new at 12
+      1: median 28.893 km, mean 33.624, share of rung-0 MSE removed +0.009, median bias +0.589; beats 0 at 26, beats new at 11
+    new: median 28.786 km, mean 32.294, share of rung-0 MSE removed +0.112, median bias -2.566; beats 0 at 33, beats 1 at 34
+hmF2 F10.7 150-200, seen: 46 stations scored
+      0: median 32.755 km, mean 37.315, share of rung-0 MSE removed +0.000, median bias -4.961; beats 2 at 17, beats 3 at 6, beats seen at 5
+      2: median 32.818 km, mean 36.288, share of rung-0 MSE removed +0.016, median bias -5.339; beats 0 at 29, beats 3 at 8, beats seen at 8
+      3: median 32.484 km, mean 35.194, share of rung-0 MSE removed +0.083, median bias -4.753; beats 0 at 40, beats 2 at 38, beats seen at 15
+   seen: median 29.644 km, mean 34.126, share of rung-0 MSE removed +0.167, median bias -0.322; beats 0 at 41, beats 2 at 38, beats 3 at 31
+hmF2 F10.7 150-200, new: 46 stations scored
+      0: median 32.755 km, mean 37.315, share of rung-0 MSE removed +0.000, median bias -4.961; beats 1 at 29, beats new at 12
+      1: median 33.669 km, mean 37.645, share of rung-0 MSE removed -0.023, median bias -7.494; beats 0 at 17, beats new at 10
+    new: median 30.257 km, mean 35.314, share of rung-0 MSE removed +0.144, median bias -1.105; beats 0 at 34, beats 1 at 36
+hmF2 F10.7 >= 200, seen: 44 stations scored
+      0: median 37.627 km, mean 41.392, share of rung-0 MSE removed +0.000, median bias -6.307; beats 2 at 22, beats 3 at 15, beats seen at 13
+      2: median 36.781 km, mean 41.426, share of rung-0 MSE removed -0.004, median bias -11.468; beats 0 at 22, beats 3 at 7, beats seen at 9
+      3: median 36.608 km, mean 40.320, share of rung-0 MSE removed +0.050, median bias -10.854; beats 0 at 29, beats 2 at 37, beats seen at 11
+   seen: median 35.420 km, mean 38.754, share of rung-0 MSE removed +0.101, median bias +0.953; beats 0 at 31, beats 2 at 35, beats 3 at 33
+hmF2 F10.7 >= 200, new: 44 stations scored
+      0: median 37.627 km, mean 41.392, share of rung-0 MSE removed +0.000, median bias -6.307; beats 1 at 38, beats new at 22
+      1: median 38.378 km, mean 41.948, share of rung-0 MSE removed -0.031, median bias -8.992; beats 0 at 6, beats new at 20
+    new: median 36.941 km, mean 40.245, share of rung-0 MSE removed +0.004, median bias +3.267; beats 0 at 22, beats 1 at 24
+hmF2 day, seen: 45 stations scored
+      0: median 32.348 km, mean 34.733, share of rung-0 MSE removed +0.000, median bias -3.252; beats 2 at 11, beats 3 at 9, beats seen at 10
+      2: median 29.938 km, mean 33.303, share of rung-0 MSE removed +0.061, median bias -3.268; beats 0 at 34, beats 3 at 13, beats seen at 19
+      3: median 28.187 km, mean 31.622, share of rung-0 MSE removed +0.138, median bias -3.168; beats 0 at 36, beats 2 at 32, beats seen at 25
+   seen: median 29.301 km, mean 32.269, share of rung-0 MSE removed +0.124, median bias +1.702; beats 0 at 35, beats 2 at 26, beats 3 at 20
+hmF2 day, new: 45 stations scored
+      0: median 32.348 km, mean 34.733, share of rung-0 MSE removed +0.000, median bias -3.252; beats 1 at 25, beats new at 17
+      1: median 32.987 km, mean 35.119, share of rung-0 MSE removed -0.019, median bias -5.249; beats 0 at 20, beats new at 15
+    new: median 30.163 km, mean 33.739, share of rung-0 MSE removed +0.076, median bias +1.861; beats 0 at 28, beats 1 at 30
+hmF2 night, seen: 45 stations scored
+      0: median 35.100 km, mean 39.373, share of rung-0 MSE removed +0.000, median bias -2.620; beats 2 at 21, beats 3 at 16, beats seen at 4
+      2: median 35.197 km, mean 39.415, share of rung-0 MSE removed +0.002, median bias -1.226; beats 0 at 24, beats 3 at 20, beats seen at 7
+      3: median 35.687 km, mean 38.774, share of rung-0 MSE removed +0.040, median bias -2.946; beats 0 at 29, beats 2 at 25, beats seen at 7
+   seen: median 33.396 km, mean 36.287, share of rung-0 MSE removed +0.162, median bias +3.167; beats 0 at 41, beats 2 at 38, beats 3 at 38
+hmF2 night, new: 45 stations scored
+      0: median 35.100 km, mean 39.373, share of rung-0 MSE removed +0.000, median bias -2.620; beats 1 at 25, beats new at 8
+      1: median 35.410 km, mean 39.530, share of rung-0 MSE removed -0.009, median bias -4.632; beats 0 at 20, beats new at 9
+    new: median 34.003 km, mean 37.526, share of rung-0 MSE removed +0.114, median bias +1.228; beats 0 at 37, beats 1 at 36
+hmF2 QD low, seen: 3 stations scored
+      0: median 39.926 km, mean 42.039, share of rung-0 MSE removed +0.000, median bias -9.738; beats 2 at 1, beats 3 at 0, beats seen at 0
+      2: median 38.967 km, mean 40.497, share of rung-0 MSE removed +0.044, median bias -3.426; beats 0 at 2, beats 3 at 0, beats seen at 0
+      3: median 37.594 km, mean 37.979, share of rung-0 MSE removed +0.206, median bias -4.697; beats 0 at 3, beats 2 at 3, beats seen at 2
+   seen: median 38.663 km, mean 39.490, share of rung-0 MSE removed +0.067, median bias -3.151; beats 0 at 3, beats 2 at 3, beats 3 at 1
+hmF2 QD low, new: 3 stations scored
+      0: median 39.926 km, mean 42.039, share of rung-0 MSE removed +0.000, median bias -9.738; beats 1 at 3, beats new at 1
+      1: median 40.888 km, mean 42.697, share of rung-0 MSE removed -0.027, median bias -11.735; beats 0 at 0, beats new at 1
+    new: median 39.218 km, mean 45.036, share of rung-0 MSE removed +0.031, median bias -6.966; beats 0 at 2, beats 1 at 2
+hmF2 QD mid, seen: 36 stations scored
+      0: median 30.964 km, mean 33.043, share of rung-0 MSE removed +0.000, median bias -2.646; beats 2 at 12, beats 3 at 6, beats seen at 4
+      2: median 30.629 km, mean 32.865, share of rung-0 MSE removed +0.009, median bias -1.555; beats 0 at 24, beats 3 at 5, beats seen at 5
+      3: median 29.384 km, mean 31.743, share of rung-0 MSE removed +0.065, median bias -1.439; beats 0 at 30, beats 2 at 31, beats seen at 9
+   seen: median 28.763 km, mean 30.361, share of rung-0 MSE removed +0.158, median bias +0.208; beats 0 at 32, beats 2 at 31, beats 3 at 27
+hmF2 QD mid, new: 36 stations scored
+      0: median 30.964 km, mean 33.043, share of rung-0 MSE removed +0.000, median bias -2.646; beats 1 at 20, beats new at 7
+      1: median 31.218 km, mean 33.283, share of rung-0 MSE removed -0.017, median bias -5.083; beats 0 at 16, beats new at 8
+    new: median 29.237 km, mean 31.050, share of rung-0 MSE removed +0.131, median bias -0.144; beats 0 at 29, beats 1 at 28
+hmF2 QD high, seen: 7 stations scored
+      0: median 58.390 km, mean 56.135, share of rung-0 MSE removed +0.000, median bias +11.125; beats 2 at 1, beats 3 at 1, beats seen at 1
+      2: median 49.949 km, mean 50.964, share of rung-0 MSE removed +0.220, median bias -7.753; beats 0 at 6, beats 3 at 1, beats seen at 2
+      3: median 49.496 km, mean 50.155, share of rung-0 MSE removed +0.240, median bias -5.168; beats 0 at 6, beats 2 at 6, beats seen at 3
+   seen: median 50.999 km, mean 51.875, share of rung-0 MSE removed +0.193, median bias +12.688; beats 0 at 6, beats 2 at 5, beats 3 at 4
+hmF2 QD high, new: 7 stations scored
+      0: median 58.390 km, mean 56.135, share of rung-0 MSE removed +0.000, median bias +11.125; beats 1 at 2, beats new at 2
+      1: median 58.156 km, mean 55.902, share of rung-0 MSE removed +0.010, median bias +9.127; beats 0 at 5, beats new at 2
+    new: median 54.501 km, mean 53.893, share of rung-0 MSE removed +0.115, median bias +2.910; beats 0 at 5, beats 1 at 5
+hmF2 QD polar cap, seen: 2 stations scored
+      0: median 62.071 km, mean 62.071, share of rung-0 MSE removed +0.000, median bias +26.956; beats 2 at 1, beats 3 at 1, beats seen at 1
+      2: median 57.344 km, mean 57.344, share of rung-0 MSE removed +0.111, median bias -20.033; beats 0 at 1, beats 3 at 0, beats seen at 1
+      3: median 56.078 km, mean 56.078, share of rung-0 MSE removed +0.149, median bias -15.801; beats 0 at 1, beats 2 at 2, beats seen at 1
+   seen: median 62.414 km, mean 62.414, share of rung-0 MSE removed -0.012, median bias +29.313; beats 0 at 1, beats 2 at 1, beats 3 at 1
+hmF2 QD polar cap, new: 2 stations scored
+      0: median 62.071 km, mean 62.071, share of rung-0 MSE removed +0.000, median bias +26.956; beats 1 at 0, beats new at 2
+      1: median 61.080 km, mean 61.080, share of rung-0 MSE removed +0.032, median bias +24.739; beats 0 at 2, beats new at 2
+    new: median 65.482 km, mean 65.482, share of rung-0 MSE removed -0.113, median bias +17.096; beats 0 at 0, beats 1 at 0
+hmF2 new, under 500 km, new: 16 stations scored
+      0: median 31.387 km, mean 38.984, share of rung-0 MSE removed +0.000, median bias -3.258; beats 1 at 10, beats new at 3
+      1: median 32.216 km, mean 39.322, share of rung-0 MSE removed -0.022, median bias -5.374; beats 0 at 6, beats new at 3
+    new: median 31.470 km, mean 36.548, share of rung-0 MSE removed +0.145, median bias -3.593; beats 0 at 13, beats 1 at 13
+hmF2 new, 500-1500 km, new: 21 stations scored
+      0: median 31.882 km, mean 33.786, share of rung-0 MSE removed +0.000, median bias +3.466; beats 1 at 9, beats new at 4
+      1: median 31.372 km, mean 33.921, share of rung-0 MSE removed +0.007, median bias +1.469; beats 0 at 12, beats new at 5
+    new: median 29.368 km, mean 32.462, share of rung-0 MSE removed +0.112, median bias +1.124; beats 0 at 17, beats 1 at 16
+hmF2 new, over 1500 km, new: 9 stations scored
+      0: median 37.535 km, mean 41.708, share of rung-0 MSE removed +0.000, median bias -3.818; beats 1 at 6, beats new at 3
+      1: median 37.890 km, mean 41.790, share of rung-0 MSE removed -0.021, median bias -6.956; beats 0 at 3, beats new at 3
+    new: median 35.163 km, mean 40.408, share of rung-0 MSE removed +0.093, median bias +1.994; beats 0 at 6, beats 1 at 6
+hmF2 G1, 95% interval of the median RMSE over 47 events: 0 34.719 to 39.046, 2 34.683 to 39.337, 3 33.662 to 37.991, seen 30.786 to 35.875, new 31.366 to 36.316, 1 34.923 to 39.535
+HYPOTHESIS foF2 all seen: median 1.088 against rung 2 1.324, beats rung 2 at 47 of 48 (need 31) -> holds
+SECONDARY foF2 all new: median 1.108 against rung 0 1.430, beats rung 0 at 45 of 48 (need 31) -> holds
+SECONDARY foF2 G1 seen: median 1.256 against rung 2 1.578, beats rung 2 at 47 of 48 (need 31) -> holds
+SECONDARY hmF2 all seen: median 29.633 against rung 2 31.867, beats rung 2 at 39 of 46 (need 30) -> holds
+SECONDARY hmF2 all new: median 30.727 against rung 0 32.115, beats rung 0 at 36 of 46 (need 30) -> holds
+SECONDARY hmF2 G1 seen: median 32.406 against rung 2 36.911, beats rung 2 at 44 of 45 (need 29) -> holds
+wrote data/e017/per_station.csv and summary.json
