@@ -1,0 +1,1306 @@
+{
+ "summary": {
+  "foF2 all seen": {
+   "scored": 84,
+   "0": {
+    "median": 1.1248039128653589,
+    "mean": 1.2500728151528981,
+    "share_rung0": 0.0,
+    "beats_2": 20,
+    "beats_3": 7,
+    "beats_seen": 2,
+    "beats_seed0": 2,
+    "beats_seed1": 2,
+    "beats_seed2": 2,
+    "beats_seed3": 2,
+    "beats_seed4": 1
+   },
+   "2": {
+    "median": 1.0773119119118415,
+    "mean": 1.1940091164670636,
+    "share_rung0": 0.028916309193187828,
+    "beats_0": 64,
+    "beats_3": 5,
+    "beats_seen": 4,
+    "beats_seed0": 5,
+    "beats_seed1": 4,
+    "beats_seed2": 4,
+    "beats_seed3": 5,
+    "beats_seed4": 4
+   },
+   "3": {
+    "median": 1.0554802694044025,
+    "mean": 1.1610376725138185,
+    "share_rung0": 0.09587270508959972,
+    "beats_0": 77,
+    "beats_2": 79,
+    "beats_seen": 5,
+    "beats_seed0": 8,
+    "beats_seed1": 5,
+    "beats_seed2": 5,
+    "beats_seed3": 5,
+    "beats_seed4": 5
+   },
+   "seen": {
+    "median": 0.865743381758573,
+    "mean": 1.003361796406387,
+    "share_rung0": 0.38120390234703044,
+    "beats_0": 82,
+    "beats_2": 80,
+    "beats_3": 79,
+    "beats_seed0": 65,
+    "beats_seed1": 75,
+    "beats_seed2": 79,
+    "beats_seed3": 74,
+    "beats_seed4": 79
+   },
+   "seed0": {
+    "median": 0.8820507825782066,
+    "mean": 1.0110186797330978,
+    "share_rung0": 0.3757144972609171,
+    "beats_0": 82,
+    "beats_2": 79,
+    "beats_3": 76,
+    "beats_seen": 19,
+    "beats_seed1": 45,
+    "beats_seed2": 46,
+    "beats_seed3": 42,
+    "beats_seed4": 54
+   },
+   "seed1": {
+    "median": 0.8754462105795102,
+    "mean": 1.014635916103026,
+    "share_rung0": 0.3685889374111474,
+    "beats_0": 82,
+    "beats_2": 80,
+    "beats_3": 79,
+    "beats_seen": 9,
+    "beats_seed0": 39,
+    "beats_seed2": 40,
+    "beats_seed3": 37,
+    "beats_seed4": 59
+   },
+   "seed2": {
+    "median": 0.8831877251237442,
+    "mean": 1.01304600846764,
+    "share_rung0": 0.37167222987140797,
+    "beats_0": 82,
+    "beats_2": 80,
+    "beats_3": 79,
+    "beats_seen": 5,
+    "beats_seed0": 38,
+    "beats_seed1": 44,
+    "beats_seed3": 40,
+    "beats_seed4": 57
+   },
+   "seed3": {
+    "median": 0.8757100898075194,
+    "mean": 1.0136454038401983,
+    "share_rung0": 0.3683068408318696,
+    "beats_0": 82,
+    "beats_2": 79,
+    "beats_3": 79,
+    "beats_seen": 10,
+    "beats_seed0": 42,
+    "beats_seed1": 47,
+    "beats_seed2": 44,
+    "beats_seed4": 55
+   },
+   "seed4": {
+    "median": 0.8789612084234357,
+    "mean": 1.0175684449389968,
+    "share_rung0": 0.3596036802841146,
+    "beats_0": 83,
+    "beats_2": 80,
+    "beats_3": 79,
+    "beats_seen": 5,
+    "beats_seed0": 30,
+    "beats_seed1": 25,
+    "beats_seed2": 27,
+    "beats_seed3": 29
+   }
+  },
+  "foF2 all new": {
+   "scored": 84,
+   "0": {
+    "median": 1.1248039128653589,
+    "mean": 1.2500728151528981,
+    "share_rung0": 0.0,
+    "beats_1": 36,
+    "beats_new": 3
+   },
+   "1": {
+    "median": 1.1186156416871118,
+    "mean": 1.239117020796525,
+    "share_rung0": 0.014067982366797405,
+    "beats_0": 48,
+    "beats_new": 2
+   },
+   "new": {
+    "median": 0.8948804409705116,
+    "mean": 1.0433639074919088,
+    "share_rung0": 0.3443179452837872,
+    "beats_0": 81,
+    "beats_1": 82
+   }
+  },
+  "foF2 2014 seen": {
+   "scored": 74,
+   "0": {
+    "median": 1.285226193404374,
+    "mean": 1.3942997377227093,
+    "share_rung0": 0.0,
+    "beats_2": 16,
+    "beats_3": 7,
+    "beats_seen": 2,
+    "beats_seed0": 3,
+    "beats_seed1": 2,
+    "beats_seed2": 1,
+    "beats_seed3": 2,
+    "beats_seed4": 0
+   },
+   "2": {
+    "median": 1.1879923862988386,
+    "mean": 1.322049541719708,
+    "share_rung0": 0.04612358010448231,
+    "beats_0": 58,
+    "beats_3": 12,
+    "beats_seen": 4,
+    "beats_seed0": 5,
+    "beats_seed1": 4,
+    "beats_seed2": 4,
+    "beats_seed3": 4,
+    "beats_seed4": 5
+   },
+   "3": {
+    "median": 1.1706998492745333,
+    "mean": 1.2917575445514704,
+    "share_rung0": 0.0994287339703292,
+    "beats_0": 67,
+    "beats_2": 62,
+    "beats_seen": 6,
+    "beats_seed0": 8,
+    "beats_seed1": 6,
+    "beats_seed2": 5,
+    "beats_seed3": 5,
+    "beats_seed4": 5
+   },
+   "seen": {
+    "median": 0.9697358304982872,
+    "mean": 1.1106567561615925,
+    "share_rung0": 0.38018777132260223,
+    "beats_0": 72,
+    "beats_2": 70,
+    "beats_3": 68,
+    "beats_seed0": 57,
+    "beats_seed1": 66,
+    "beats_seed2": 64,
+    "beats_seed3": 54,
+    "beats_seed4": 65
+   },
+   "seed0": {
+    "median": 0.9767133621914673,
+    "mean": 1.124910479801553,
+    "share_rung0": 0.3815894355534429,
+    "beats_0": 71,
+    "beats_2": 69,
+    "beats_3": 66,
+    "beats_seen": 17,
+    "beats_seed1": 31,
+    "beats_seed2": 31,
+    "beats_seed3": 30,
+    "beats_seed4": 35
+   },
+   "seed1": {
+    "median": 0.9855050757006485,
+    "mean": 1.121663200467014,
+    "share_rung0": 0.36723001875435135,
+    "beats_0": 72,
+    "beats_2": 70,
+    "beats_3": 68,
+    "beats_seen": 8,
+    "beats_seed0": 43,
+    "beats_seed2": 37,
+    "beats_seed3": 39,
+    "beats_seed4": 49
+   },
+   "seed2": {
+    "median": 0.981838380752857,
+    "mean": 1.1197007143667612,
+    "share_rung0": 0.36721825506337574,
+    "beats_0": 73,
+    "beats_2": 70,
+    "beats_3": 69,
+    "beats_seen": 10,
+    "beats_seed0": 43,
+    "beats_seed1": 37,
+    "beats_seed3": 34,
+    "beats_seed4": 49
+   },
+   "seed3": {
+    "median": 0.9964378676794791,
+    "mean": 1.1211517551530554,
+    "share_rung0": 0.373139732334322,
+    "beats_0": 72,
+    "beats_2": 70,
+    "beats_3": 69,
+    "beats_seen": 20,
+    "beats_seed0": 44,
+    "beats_seed1": 35,
+    "beats_seed2": 40,
+    "beats_seed4": 45
+   },
+   "seed4": {
+    "median": 0.9848824444899095,
+    "mean": 1.123811915545068,
+    "share_rung0": 0.3572406986541156,
+    "beats_0": 74,
+    "beats_2": 69,
+    "beats_3": 69,
+    "beats_seen": 9,
+    "beats_seed0": 39,
+    "beats_seed1": 25,
+    "beats_seed2": 25,
+    "beats_seed3": 29
+   }
+  },
+  "foF2 2014 new": {
+   "scored": 74,
+   "0": {
+    "median": 1.285226193404374,
+    "mean": 1.3942997377227093,
+    "share_rung0": 0.0,
+    "beats_1": 22,
+    "beats_new": 3
+   },
+   "1": {
+    "median": 1.2500342008795098,
+    "mean": 1.3591128026868815,
+    "share_rung0": 0.06815325343560918,
+    "beats_0": 52,
+    "beats_new": 3
+   },
+   "new": {
+    "median": 1.0033644206073942,
+    "mean": 1.1524041406534848,
+    "share_rung0": 0.3527974488891322,
+    "beats_0": 71,
+    "beats_1": 71
+   }
+  },
+  "foF2 2017 seen": {
+   "scored": 69,
+   "0": {
+    "median": 0.91316796322882,
+    "mean": 1.0368029031169257,
+    "share_rung0": 0.0,
+    "beats_2": 31,
+    "beats_3": 14,
+    "beats_seen": 2,
+    "beats_seed0": 2,
+    "beats_seed1": 3,
+    "beats_seed2": 3,
+    "beats_seed3": 3,
+    "beats_seed4": 3
+   },
+   "2": {
+    "median": 0.8905890630051959,
+    "mean": 1.0194809903565976,
+    "share_rung0": 0.008414301035875149,
+    "beats_0": 38,
+    "beats_3": 8,
+    "beats_seen": 3,
+    "beats_seed0": 3,
+    "beats_seed1": 3,
+    "beats_seed2": 3,
+    "beats_seed3": 3,
+    "beats_seed4": 4
+   },
+   "3": {
+    "median": 0.8494573729635095,
+    "mean": 0.9833213026216002,
+    "share_rung0": 0.10063635013882455,
+    "beats_0": 55,
+    "beats_2": 61,
+    "beats_seen": 3,
+    "beats_seed0": 4,
+    "beats_seed1": 4,
+    "beats_seed2": 5,
+    "beats_seed3": 3,
+    "beats_seed4": 5
+   },
+   "seen": {
+    "median": 0.7138574689890621,
+    "mean": 0.8471713667288876,
+    "share_rung0": 0.3908354978738865,
+    "beats_0": 67,
+    "beats_2": 66,
+    "beats_3": 66,
+    "beats_seed0": 41,
+    "beats_seed1": 62,
+    "beats_seed2": 67,
+    "beats_seed3": 64,
+    "beats_seed4": 68
+   },
+   "seed0": {
+    "median": 0.7092869274218364,
+    "mean": 0.8484447596978332,
+    "share_rung0": 0.382008191716123,
+    "beats_0": 67,
+    "beats_2": 66,
+    "beats_3": 65,
+    "beats_seen": 28,
+    "beats_seed1": 56,
+    "beats_seed2": 61,
+    "beats_seed3": 55,
+    "beats_seed4": 58
+   },
+   "seed1": {
+    "median": 0.7290222372942713,
+    "mean": 0.8591574204694369,
+    "share_rung0": 0.35418780491156165,
+    "beats_0": 66,
+    "beats_2": 66,
+    "beats_3": 65,
+    "beats_seen": 7,
+    "beats_seed0": 13,
+    "beats_seed2": 31,
+    "beats_seed3": 24,
+    "beats_seed4": 44
+   },
+   "seed2": {
+    "median": 0.7283774033637327,
+    "mean": 0.8578542126105675,
+    "share_rung0": 0.3721168322907289,
+    "beats_0": 66,
+    "beats_2": 66,
+    "beats_3": 64,
+    "beats_seen": 2,
+    "beats_seed0": 8,
+    "beats_seed1": 38,
+    "beats_seed3": 23,
+    "beats_seed4": 51
+   },
+   "seed3": {
+    "median": 0.7231274047547909,
+    "mean": 0.8555502827113959,
+    "share_rung0": 0.3727161711877527,
+    "beats_0": 66,
+    "beats_2": 66,
+    "beats_3": 66,
+    "beats_seen": 5,
+    "beats_seed0": 14,
+    "beats_seed1": 45,
+    "beats_seed2": 46,
+    "beats_seed4": 54
+   },
+   "seed4": {
+    "median": 0.7423875015451351,
+    "mean": 0.8626439161398671,
+    "share_rung0": 0.34720157601388046,
+    "beats_0": 66,
+    "beats_2": 65,
+    "beats_3": 64,
+    "beats_seen": 1,
+    "beats_seed0": 11,
+    "beats_seed1": 25,
+    "beats_seed2": 18,
+    "beats_seed3": 15
+   }
+  },
+  "foF2 2017 new": {
+   "scored": 69,
+   "0": {
+    "median": 0.91316796322882,
+    "mean": 1.0368029031169257,
+    "share_rung0": 0.0,
+    "beats_1": 45,
+    "beats_new": 7
+   },
+   "1": {
+    "median": 0.9214494918712262,
+    "mean": 1.0588759691742284,
+    "share_rung0": -0.04169253850188692,
+    "beats_0": 24,
+    "beats_new": 4
+   },
+   "new": {
+    "median": 0.7281683999920474,
+    "mean": 0.8822339094658948,
+    "share_rung0": 0.34495026253089234,
+    "beats_0": 62,
+    "beats_1": 65
+   }
+  },
+  "foF2 G1 seen": {
+   "scored": 83,
+   "0": {
+    "median": 1.1749137600132882,
+    "mean": 1.3330200181236773,
+    "share_rung0": 0.0,
+    "beats_2": 21,
+    "beats_3": 13,
+    "beats_seen": 1,
+    "beats_seed0": 0,
+    "beats_seed1": 2,
+    "beats_seed2": 1,
+    "beats_seed3": 1,
+    "beats_seed4": 1
+   },
+   "2": {
+    "median": 1.1378604159627423,
+    "mean": 1.2788596031847426,
+    "share_rung0": 0.044083797551816795,
+    "beats_0": 62,
+    "beats_3": 18,
+    "beats_seen": 3,
+    "beats_seed0": 5,
+    "beats_seed1": 6,
+    "beats_seed2": 3,
+    "beats_seed3": 5,
+    "beats_seed4": 5
+   },
+   "3": {
+    "median": 1.096329536128184,
+    "mean": 1.2510634598974113,
+    "share_rung0": 0.09400539507107275,
+    "beats_0": 70,
+    "beats_2": 65,
+    "beats_seen": 5,
+    "beats_seed0": 7,
+    "beats_seed1": 7,
+    "beats_seed2": 6,
+    "beats_seed3": 6,
+    "beats_seed4": 6
+   },
+   "seen": {
+    "median": 0.9171819800560641,
+    "mean": 1.0512191837428337,
+    "share_rung0": 0.4040256285368452,
+    "beats_0": 82,
+    "beats_2": 80,
+    "beats_3": 78,
+    "beats_seed0": 59,
+    "beats_seed1": 75,
+    "beats_seed2": 78,
+    "beats_seed3": 71,
+    "beats_seed4": 68
+   },
+   "seed0": {
+    "median": 0.9247797943562575,
+    "mean": 1.0570450555527806,
+    "share_rung0": 0.3972420407892957,
+    "beats_0": 83,
+    "beats_2": 78,
+    "beats_3": 76,
+    "beats_seen": 24,
+    "beats_seed1": 57,
+    "beats_seed2": 53,
+    "beats_seed3": 53,
+    "beats_seed4": 57
+   },
+   "seed1": {
+    "median": 0.937140805906251,
+    "mean": 1.0676221966411006,
+    "share_rung0": 0.3803643251602459,
+    "beats_0": 81,
+    "beats_2": 77,
+    "beats_3": 76,
+    "beats_seen": 8,
+    "beats_seed0": 26,
+    "beats_seed2": 38,
+    "beats_seed3": 34,
+    "beats_seed4": 42
+   },
+   "seed2": {
+    "median": 0.9393280844576931,
+    "mean": 1.067157844996047,
+    "share_rung0": 0.3853285606046978,
+    "beats_0": 82,
+    "beats_2": 80,
+    "beats_3": 77,
+    "beats_seen": 5,
+    "beats_seed0": 30,
+    "beats_seed1": 45,
+    "beats_seed3": 37,
+    "beats_seed4": 47
+   },
+   "seed3": {
+    "median": 0.9405118683145314,
+    "mean": 1.0662038387149102,
+    "share_rung0": 0.38397274298508044,
+    "beats_0": 82,
+    "beats_2": 78,
+    "beats_3": 77,
+    "beats_seen": 12,
+    "beats_seed0": 30,
+    "beats_seed1": 49,
+    "beats_seed2": 46,
+    "beats_seed4": 47
+   },
+   "seed4": {
+    "median": 0.9238252103672084,
+    "mean": 1.0689585232416874,
+    "share_rung0": 0.3650858216767999,
+    "beats_0": 82,
+    "beats_2": 78,
+    "beats_3": 77,
+    "beats_seen": 15,
+    "beats_seed0": 26,
+    "beats_seed1": 41,
+    "beats_seed2": 36,
+    "beats_seed3": 36
+   }
+  },
+  "foF2 G1 new": {
+   "scored": 83,
+   "0": {
+    "median": 1.1749137600132882,
+    "mean": 1.3330200181236773,
+    "share_rung0": 0.0,
+    "beats_1": 21,
+    "beats_new": 3
+   },
+   "1": {
+    "median": 1.1701954448072744,
+    "mean": 1.3038328967860597,
+    "share_rung0": 0.06751543136814686,
+    "beats_0": 62,
+    "beats_new": 4
+   },
+   "new": {
+    "median": 0.9311406417810857,
+    "mean": 1.0874051998333665,
+    "share_rung0": 0.3754607970558398,
+    "beats_0": 80,
+    "beats_1": 79
+   }
+  },
+  "hmF2 all seen": {
+   "scored": 69,
+   "0": {
+    "median": 32.51791983885257,
+    "mean": 35.59199765598506,
+    "share_rung0": 0.0,
+    "beats_2": 20,
+    "beats_3": 7,
+    "beats_seen": 3,
+    "beats_seed0": 3,
+    "beats_seed1": 3,
+    "beats_seed2": 3,
+    "beats_seed3": 3,
+    "beats_seed4": 5
+   },
+   "2": {
+    "median": 31.728881060720006,
+    "mean": 33.866044302348584,
+    "share_rung0": 0.018587486402663722,
+    "beats_0": 49,
+    "beats_3": 6,
+    "beats_seen": 6,
+    "beats_seed0": 7,
+    "beats_seed1": 7,
+    "beats_seed2": 6,
+    "beats_seed3": 6,
+    "beats_seed4": 7
+   },
+   "3": {
+    "median": 30.309224855659142,
+    "mean": 32.68017191707352,
+    "share_rung0": 0.10383478946312064,
+    "beats_0": 62,
+    "beats_2": 63,
+    "beats_seen": 14,
+    "beats_seed0": 18,
+    "beats_seed1": 16,
+    "beats_seed2": 17,
+    "beats_seed3": 16,
+    "beats_seed4": 17
+   },
+   "seen": {
+    "median": 28.390547881282714,
+    "mean": 31.245474316492643,
+    "share_rung0": 0.1960579268727749,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 55,
+    "beats_seed0": 57,
+    "beats_seed1": 58,
+    "beats_seed2": 62,
+    "beats_seed3": 59,
+    "beats_seed4": 64
+   },
+   "seed0": {
+    "median": 28.457211342458315,
+    "mean": 31.49781293660975,
+    "share_rung0": 0.1882629879926051,
+    "beats_0": 66,
+    "beats_2": 62,
+    "beats_3": 51,
+    "beats_seen": 12,
+    "beats_seed1": 30,
+    "beats_seed2": 35,
+    "beats_seed3": 32,
+    "beats_seed4": 35
+   },
+   "seed1": {
+    "median": 28.98059565912137,
+    "mean": 31.469859292652348,
+    "share_rung0": 0.18443278744491642,
+    "beats_0": 66,
+    "beats_2": 62,
+    "beats_3": 53,
+    "beats_seen": 11,
+    "beats_seed0": 39,
+    "beats_seed2": 40,
+    "beats_seed3": 36,
+    "beats_seed4": 42
+   },
+   "seed2": {
+    "median": 28.85866343886421,
+    "mean": 31.52135316019226,
+    "share_rung0": 0.18638163617083336,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 52,
+    "beats_seen": 7,
+    "beats_seed0": 34,
+    "beats_seed1": 29,
+    "beats_seed3": 27,
+    "beats_seed4": 30
+   },
+   "seed3": {
+    "median": 28.92574367033213,
+    "mean": 31.435528260207143,
+    "share_rung0": 0.18836374199136352,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 53,
+    "beats_seen": 10,
+    "beats_seed0": 37,
+    "beats_seed1": 33,
+    "beats_seed2": 42,
+    "beats_seed4": 35
+   },
+   "seed4": {
+    "median": 28.53537799109337,
+    "mean": 31.518249442413428,
+    "share_rung0": 0.17901907987260401,
+    "beats_0": 64,
+    "beats_2": 62,
+    "beats_3": 52,
+    "beats_seen": 5,
+    "beats_seed0": 34,
+    "beats_seed1": 27,
+    "beats_seed2": 39,
+    "beats_seed3": 34
+   }
+  },
+  "hmF2 all new": {
+   "scored": 69,
+   "0": {
+    "median": 32.51791983885257,
+    "mean": 35.59199765598506,
+    "share_rung0": 0.0,
+    "beats_1": 25,
+    "beats_new": 8
+   },
+   "1": {
+    "median": 32.58485399879229,
+    "mean": 35.38483545158221,
+    "share_rung0": 0.014807457169172089,
+    "beats_0": 44,
+    "beats_new": 7
+   },
+   "new": {
+    "median": 29.026873760894656,
+    "mean": 32.404844453743735,
+    "share_rung0": 0.1450547642387866,
+    "beats_0": 61,
+    "beats_1": 62
+   }
+  },
+  "hmF2 2014 seen": {
+   "scored": 50,
+   "0": {
+    "median": 31.23504181153454,
+    "mean": 34.299039409539674,
+    "share_rung0": 0.0,
+    "beats_2": 20,
+    "beats_3": 11,
+    "beats_seen": 4,
+    "beats_seed0": 5,
+    "beats_seed1": 4,
+    "beats_seed2": 5,
+    "beats_seed3": 5,
+    "beats_seed4": 6
+   },
+   "2": {
+    "median": 30.310370415482232,
+    "mean": 33.64534424814685,
+    "share_rung0": 0.005650476171735863,
+    "beats_0": 30,
+    "beats_3": 10,
+    "beats_seen": 8,
+    "beats_seed0": 8,
+    "beats_seed1": 6,
+    "beats_seed2": 9,
+    "beats_seed3": 8,
+    "beats_seed4": 9
+   },
+   "3": {
+    "median": 29.69600881030086,
+    "mean": 32.576179431214,
+    "share_rung0": 0.05993828340550045,
+    "beats_0": 39,
+    "beats_2": 40,
+    "beats_seen": 15,
+    "beats_seed0": 17,
+    "beats_seed1": 17,
+    "beats_seed2": 18,
+    "beats_seed3": 15,
+    "beats_seed4": 16
+   },
+   "seen": {
+    "median": 27.81696227948781,
+    "mean": 31.173303177266725,
+    "share_rung0": 0.19247744681880818,
+    "beats_0": 46,
+    "beats_2": 42,
+    "beats_3": 35,
+    "beats_seed0": 40,
+    "beats_seed1": 38,
+    "beats_seed2": 41,
+    "beats_seed3": 39,
+    "beats_seed4": 43
+   },
+   "seed0": {
+    "median": 27.69141477073253,
+    "mean": 31.57107167957247,
+    "share_rung0": 0.17280661122195934,
+    "beats_0": 45,
+    "beats_2": 42,
+    "beats_3": 33,
+    "beats_seen": 10,
+    "beats_seed1": 18,
+    "beats_seed2": 23,
+    "beats_seed3": 18,
+    "beats_seed4": 21
+   },
+   "seed1": {
+    "median": 28.692460243610093,
+    "mean": 31.39807572149764,
+    "share_rung0": 0.16856313847022325,
+    "beats_0": 46,
+    "beats_2": 44,
+    "beats_3": 33,
+    "beats_seen": 12,
+    "beats_seed0": 32,
+    "beats_seed2": 27,
+    "beats_seed3": 24,
+    "beats_seed4": 33
+   },
+   "seed2": {
+    "median": 28.23395023193313,
+    "mean": 31.50600903659226,
+    "share_rung0": 0.1675467220847927,
+    "beats_0": 45,
+    "beats_2": 41,
+    "beats_3": 32,
+    "beats_seen": 9,
+    "beats_seed0": 27,
+    "beats_seed1": 23,
+    "beats_seed3": 20,
+    "beats_seed4": 26
+   },
+   "seed3": {
+    "median": 27.79512198369647,
+    "mean": 31.378866015157282,
+    "share_rung0": 0.18413156436466105,
+    "beats_0": 45,
+    "beats_2": 42,
+    "beats_3": 35,
+    "beats_seen": 11,
+    "beats_seed0": 32,
+    "beats_seed1": 26,
+    "beats_seed2": 30,
+    "beats_seed4": 29
+   },
+   "seed4": {
+    "median": 28.28025391650596,
+    "mean": 31.49664961612226,
+    "share_rung0": 0.16503059763255823,
+    "beats_0": 44,
+    "beats_2": 41,
+    "beats_3": 34,
+    "beats_seen": 7,
+    "beats_seed0": 29,
+    "beats_seed1": 17,
+    "beats_seed2": 24,
+    "beats_seed3": 21
+   }
+  },
+  "hmF2 2014 new": {
+   "scored": 50,
+   "0": {
+    "median": 31.23504181153454,
+    "mean": 34.299039409539674,
+    "share_rung0": 0.0,
+    "beats_1": 22,
+    "beats_new": 10
+   },
+   "1": {
+    "median": 30.99887596971585,
+    "mean": 34.227507174897454,
+    "share_rung0": 0.010031677918449389,
+    "beats_0": 28,
+    "beats_new": 7
+   },
+   "new": {
+    "median": 29.943732239556645,
+    "mean": 32.362755680990034,
+    "share_rung0": 0.11407249848097295,
+    "beats_0": 40,
+    "beats_1": 43
+   }
+  },
+  "hmF2 2017 seen": {
+   "scored": 56,
+   "0": {
+    "median": 30.055296724601284,
+    "mean": 33.93866091440457,
+    "share_rung0": 0.0,
+    "beats_2": 19,
+    "beats_3": 4,
+    "beats_seen": 3,
+    "beats_seed0": 3,
+    "beats_seed1": 3,
+    "beats_seed2": 3,
+    "beats_seed3": 3,
+    "beats_seed4": 3
+   },
+   "2": {
+    "median": 29.396314455245964,
+    "mean": 32.029109445233395,
+    "share_rung0": 0.016294952231265925,
+    "beats_0": 37,
+    "beats_3": 3,
+    "beats_seen": 3,
+    "beats_seed0": 3,
+    "beats_seed1": 4,
+    "beats_seed2": 3,
+    "beats_seed3": 3,
+    "beats_seed4": 3
+   },
+   "3": {
+    "median": 28.132858815442432,
+    "mean": 30.690524905818084,
+    "share_rung0": 0.12361689990646368,
+    "beats_0": 52,
+    "beats_2": 53,
+    "beats_seen": 9,
+    "beats_seed0": 11,
+    "beats_seed1": 11,
+    "beats_seed2": 11,
+    "beats_seed3": 10,
+    "beats_seed4": 12
+   },
+   "seen": {
+    "median": 26.96560811840929,
+    "mean": 28.98456286890413,
+    "share_rung0": 0.2076040462184498,
+    "beats_0": 53,
+    "beats_2": 53,
+    "beats_3": 47,
+    "beats_seed0": 44,
+    "beats_seed1": 50,
+    "beats_seed2": 52,
+    "beats_seed3": 52,
+    "beats_seed4": 55
+   },
+   "seed0": {
+    "median": 26.818516393835303,
+    "mean": 29.10651849841638,
+    "share_rung0": 0.20370668427547028,
+    "beats_0": 53,
+    "beats_2": 53,
+    "beats_3": 45,
+    "beats_seen": 12,
+    "beats_seed1": 30,
+    "beats_seed2": 37,
+    "beats_seed3": 34,
+    "beats_seed4": 34
+   },
+   "seed1": {
+    "median": 27.103266727118516,
+    "mean": 29.20159178571122,
+    "share_rung0": 0.1975979678837766,
+    "beats_0": 53,
+    "beats_2": 52,
+    "beats_3": 45,
+    "beats_seen": 6,
+    "beats_seed0": 26,
+    "beats_seed2": 32,
+    "beats_seed3": 30,
+    "beats_seed4": 28
+   },
+   "seed2": {
+    "median": 27.095196698432353,
+    "mean": 29.255457393293256,
+    "share_rung0": 0.197098337924434,
+    "beats_0": 53,
+    "beats_2": 53,
+    "beats_3": 45,
+    "beats_seen": 4,
+    "beats_seed0": 19,
+    "beats_seed1": 24,
+    "beats_seed3": 24,
+    "beats_seed4": 18
+   },
+   "seed3": {
+    "median": 27.185852677586613,
+    "mean": 29.196593571802026,
+    "share_rung0": 0.20242368102391445,
+    "beats_0": 53,
+    "beats_2": 53,
+    "beats_3": 46,
+    "beats_seen": 4,
+    "beats_seed0": 22,
+    "beats_seed1": 26,
+    "beats_seed2": 32,
+    "beats_seed4": 24
+   },
+   "seed4": {
+    "median": 27.10203179055373,
+    "mean": 29.18758845862222,
+    "share_rung0": 0.19862220051977886,
+    "beats_0": 53,
+    "beats_2": 53,
+    "beats_3": 44,
+    "beats_seen": 1,
+    "beats_seed0": 22,
+    "beats_seed1": 28,
+    "beats_seed2": 38,
+    "beats_seed3": 32
+   }
+  },
+  "hmF2 2017 new": {
+   "scored": 56,
+   "0": {
+    "median": 30.055296724601284,
+    "mean": 33.93866091440457,
+    "share_rung0": 0.0,
+    "beats_1": 21,
+    "beats_new": 6
+   },
+   "1": {
+    "median": 29.780357235851127,
+    "mean": 33.74203625999798,
+    "share_rung0": 0.009750340434284854,
+    "beats_0": 35,
+    "beats_new": 5
+   },
+   "new": {
+    "median": 27.291188163574446,
+    "mean": 30.178737887663807,
+    "share_rung0": 0.1572352706527484,
+    "beats_0": 50,
+    "beats_1": 51
+   }
+  },
+  "hmF2 G1 seen": {
+   "scored": 67,
+   "0": {
+    "median": 34.591684894493824,
+    "mean": 37.99165866857595,
+    "share_rung0": 0.0,
+    "beats_2": 23,
+    "beats_3": 9,
+    "beats_seen": 1,
+    "beats_seed0": 1,
+    "beats_seed1": 1,
+    "beats_seed2": 1,
+    "beats_seed3": 1,
+    "beats_seed4": 1
+   },
+   "2": {
+    "median": 33.112541947225566,
+    "mean": 36.25320872262493,
+    "share_rung0": 0.021726110493321182,
+    "beats_0": 44,
+    "beats_3": 7,
+    "beats_seen": 4,
+    "beats_seed0": 3,
+    "beats_seed1": 5,
+    "beats_seed2": 4,
+    "beats_seed3": 4,
+    "beats_seed4": 4
+   },
+   "3": {
+    "median": 32.082449756115636,
+    "mean": 35.12634537632531,
+    "share_rung0": 0.10818371159613027,
+    "beats_0": 58,
+    "beats_2": 60,
+    "beats_seen": 8,
+    "beats_seed0": 9,
+    "beats_seed1": 9,
+    "beats_seed2": 9,
+    "beats_seed3": 9,
+    "beats_seed4": 10
+   },
+   "seen": {
+    "median": 29.259072069448326,
+    "mean": 32.00048501657243,
+    "share_rung0": 0.2811847230391209,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 59,
+    "beats_seed0": 56,
+    "beats_seed1": 61,
+    "beats_seed2": 63,
+    "beats_seed3": 62,
+    "beats_seed4": 58
+   },
+   "seed0": {
+    "median": 29.36958273094575,
+    "mean": 32.303438170548894,
+    "share_rung0": 0.2638265604198432,
+    "beats_0": 66,
+    "beats_2": 64,
+    "beats_3": 58,
+    "beats_seen": 11,
+    "beats_seed1": 32,
+    "beats_seed2": 43,
+    "beats_seed3": 31,
+    "beats_seed4": 32
+   },
+   "seed1": {
+    "median": 29.496421158648637,
+    "mean": 32.330114908780345,
+    "share_rung0": 0.2678322227556831,
+    "beats_0": 66,
+    "beats_2": 62,
+    "beats_3": 58,
+    "beats_seen": 6,
+    "beats_seed0": 35,
+    "beats_seed2": 37,
+    "beats_seed3": 29,
+    "beats_seed4": 28
+   },
+   "seed2": {
+    "median": 29.923520267151197,
+    "mean": 32.38147084291937,
+    "share_rung0": 0.2593135717076771,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 58,
+    "beats_seen": 4,
+    "beats_seed0": 24,
+    "beats_seed1": 30,
+    "beats_seed3": 24,
+    "beats_seed4": 28
+   },
+   "seed3": {
+    "median": 29.46313109894808,
+    "mean": 32.26635988021239,
+    "share_rung0": 0.2595616282665455,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 58,
+    "beats_seen": 5,
+    "beats_seed0": 36,
+    "beats_seed1": 38,
+    "beats_seed2": 43,
+    "beats_seed4": 34
+   },
+   "seed4": {
+    "median": 29.807794942283547,
+    "mean": 32.34274499916146,
+    "share_rung0": 0.25605312171200634,
+    "beats_0": 66,
+    "beats_2": 63,
+    "beats_3": 57,
+    "beats_seen": 9,
+    "beats_seed0": 35,
+    "beats_seed1": 39,
+    "beats_seed2": 39,
+    "beats_seed3": 33
+   }
+  },
+  "hmF2 G1 new": {
+   "scored": 67,
+   "0": {
+    "median": 34.591684894493824,
+    "mean": 37.99165866857595,
+    "share_rung0": 0.0,
+    "beats_1": 15,
+    "beats_new": 6
+   },
+   "1": {
+    "median": 34.03273778540021,
+    "mean": 37.665520154938804,
+    "share_rung0": 0.01969918914486346,
+    "beats_0": 52,
+    "beats_new": 3
+   },
+   "new": {
+    "median": 30.145756135706566,
+    "mean": 33.251560978625314,
+    "share_rung0": 0.23140451712408538,
+    "beats_0": 61,
+    "beats_1": 64
+   }
+  }
+ },
+ "verdict": {
+  "foF2 seen": "holds",
+  "foF2 new": "holds",
+  "hmF2 seen": "holds",
+  "hmF2 new": "holds"
+ },
+ "training": {
+  "seen 0": {
+   "best_epoch": 6,
+   "epochs_run": 26,
+   "best_val": 1.500723123550415,
+   "minutes": 1.4488164186477661
+  },
+  "seen 1": {
+   "best_epoch": 6,
+   "epochs_run": 26,
+   "best_val": 1.5015652179718018,
+   "minutes": 1.3500099023183187
+  },
+  "seen 2": {
+   "best_epoch": 4,
+   "epochs_run": 24,
+   "best_val": 1.5036734342575073,
+   "minutes": 1.1581005652745564
+  },
+  "seen 3": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.4981884956359863,
+   "minutes": 1.3411512533823648
+  },
+  "seen 4": {
+   "best_epoch": 5,
+   "epochs_run": 25,
+   "best_val": 1.5081764459609985,
+   "minutes": 1.228199831644694
+  },
+  "fold1 0": {
+   "best_epoch": 3,
+   "epochs_run": 23,
+   "best_val": 1.5236454010009766,
+   "minutes": 1.1002580523490906
+  },
+  "fold1 1": {
+   "best_epoch": 4,
+   "epochs_run": 24,
+   "best_val": 1.5218286514282227,
+   "minutes": 1.2198434988657634
+  },
+  "fold1 2": {
+   "best_epoch": 4,
+   "epochs_run": 24,
+   "best_val": 1.5170314311981201,
+   "minutes": 1.224466602007548
+  },
+  "fold2 0": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.5008296966552734,
+   "minutes": 1.2771500150362651
+  },
+  "fold2 1": {
+   "best_epoch": 10,
+   "epochs_run": 30,
+   "best_val": 1.4994661808013916,
+   "minutes": 1.423563532034556
+  },
+  "fold2 2": {
+   "best_epoch": 8,
+   "epochs_run": 28,
+   "best_val": 1.503813624382019,
+   "minutes": 1.3253021319707234
+  },
+  "fold3 0": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.5189745426177979,
+   "minutes": 1.4088514963785808
+  },
+  "fold3 1": {
+   "best_epoch": 9,
+   "epochs_run": 29,
+   "best_val": 1.515274167060852,
+   "minutes": 1.5194339990615844
+  },
+  "fold3 2": {
+   "best_epoch": 5,
+   "epochs_run": 25,
+   "best_val": 1.5147302150726318,
+   "minutes": 1.2954012195269267
+  },
+  "fold4 0": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.5140810012817383,
+   "minutes": 1.3113536675771078
+  },
+  "fold4 1": {
+   "best_epoch": 8,
+   "epochs_run": 28,
+   "best_val": 1.5083863735198975,
+   "minutes": 1.2987971862157186
+  },
+  "fold4 2": {
+   "best_epoch": 5,
+   "epochs_run": 25,
+   "best_val": 1.5152257680892944,
+   "minutes": 1.2130007028579712
+  },
+  "fold5 0": {
+   "best_epoch": 7,
+   "epochs_run": 27,
+   "best_val": 1.4332828521728516,
+   "minutes": 1.2045761823654175
+  },
+  "fold5 1": {
+   "best_epoch": 4,
+   "epochs_run": 24,
+   "best_val": 1.4266350269317627,
+   "minutes": 1.095673966407776
+  },
+  "fold5 2": {
+   "best_epoch": 5,
+   "epochs_run": 25,
+   "best_val": 1.4303100109100342,
+   "minutes": 13.346954298019408
+  }
+ },
+ "input_stats": {
+  "f107": [
+   97.11708789261506,
+   26.90809063899519
+  ],
+  "f107_81": [
+   96.66314022495192,
+   23.866249524233076
+  ],
+  "kp": [
+   1.5802110098347584,
+   1.2381157023922462
+  ],
+  "dst": [
+   -10.304913502857396,
+   15.903865683318049
+  ],
+  "log1p_ae": [
+   4.543733750142676,
+   1.0188010552138436
+  ]
+ }
+}

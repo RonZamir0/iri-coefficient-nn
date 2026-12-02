@@ -54,20 +54,20 @@ RUNGS = (0, 1, 2, 3)
 # ----------------------------------------------------------------- data
 
 
-def load_all_with_basis(labels, codes, lat, lon, drivers):
+def load_all_with_basis(labels, codes, lat, lon, drivers, years=YEARS):
     """E004's loader, also keeping each month's own SH basis at lmax 8.
 
     Returns hours, obs and pyiri (param, hour, station), and fsh
     (month index, UT, station, mode) float32 with month index
-    (year - 2010) * 12 + month - 1.
+    (year - years[0]) * 12 + month - 1.
     """
-    hours = pd.date_range(f"{YEARS[0]}-01-01", f"{YEARS[-1]}-12-31 23:00", freq="h")
+    hours = pd.date_range(f"{years[0]}-01-01", f"{years[-1]}-12-31 23:00", freq="h")
     obs = np.full((len(g.PARAMS), hours.size, len(codes)), np.nan)
     pyiri = np.full_like(obs, np.nan)
-    fsh = np.empty((len(YEARS) * 12, 24, len(codes), N_MODES), dtype=np.float32)
+    fsh = np.empty((len(years) * 12, 24, len(codes), N_MODES), dtype=np.float32)
     drv = pd.read_parquet(drivers).set_index("datetime").reindex(hours)
     off = 0
-    for year in YEARS:
+    for year in years:
         n = int(((hours >= f"{year}-01-01") & (hours < f"{year + 1}-01-01")).sum())
         cols = [i for i, c in enumerate(codes)
                 if os.path.exists(os.path.join(labels, f"{c}_{year}.parquet"))]
@@ -79,7 +79,7 @@ def load_all_with_basis(labels, codes, lat, lon, drivers):
         p, F, _ = g.pyiri_shipped(year, lat, lon, f107)
         pyiri[:, off:off + n] = p
         for (y, m), F_SH in F.items():
-            fsh[(y - YEARS[0]) * 12 + m - 1] = F_SH[:N_MODES].transpose(1, 2, 0)
+            fsh[(y - years[0]) * 12 + m - 1] = F_SH[:N_MODES].transpose(1, 2, 0)
         off += n
         print(f"  loaded {year}", flush=True)
     return hours, obs, pyiri, fsh

@@ -58,6 +58,25 @@ trap 5). E011 swept the driver window
 on the G1 storm split: 3 days does not reliably beat 1 day during storms,
 even in recovery, so D12's window stands. Every trained network writes
 loss curves to `brain/experiments/training/`.
+
+The final model's data (D17, D18): `data/labels_full` (refetched with a
+fixed fetcher, 98.5% of NOAA's listed days) and `splits/v4.json`, 103
+stations, 2010 to 2024, test 2023 and 2024 locked, validation 2014 and
+2017. Read it through `scripts/final_data.py`, which applies D19's label
+screen and blanks test-year labels unless asked not to. Daily files barely
+exist before 2010, so 2000 to 2009 is out. E015 re-baselined on it, on validation years only:
+rung 2 beats rung 0 at 64 of 84 stations, and its medians are the pins
+the final model's script must reproduce. E016 trained the final model (D20: the E005
+network, D12 inputs, 5 seeds averaged, plus one network per fold), and
+E017 scored it once on the locked test years: it beats rung 2 at 47 of
+48 stations on foF2, removing 0.30 of PyIRI's error (0.27 at stations it
+never saw, 0.61 in the May 2024 storm). hmF2 in 2024 and the polar cap
+are its weak spots. Do not rerun E017 for this model version. The research release
+(D21) ships E016's model with a fallback to PyIRI's hmF2 above a trailing
+81-day F10.7 of 157 sfu. Its weights and manifest are in `models/v1/`,
+`MODEL_CARD.md` describes it, and `src/iricoeff/model.py` predicts at any
+location (also `python -m iricoeff.model`). `notes/release_plan.md` holds
+the release steps, the E018 follow-up and the operational plan.
 `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and
@@ -68,7 +87,7 @@ experiment records in `brain/experiments/`. Do not record status in
 
 ```bash
 PYTHONPATH=src python3 -m iricoeff.basis          # verify operator, do this first
-PYTHONPATH=src python3 -m pytest tests/ -q        # 14 tests
+PYTHONPATH=src python3 -m pytest tests/ -q        # 23 tests
 PYTHONPATH=src python3 -m iricoeff.stations --out data/stations.json --spread 20
 PYTHONPATH=src python3 -m iricoeff.fetch_ionosonde --years 2015 --stations BC840 --days 70-80 --out data/labels
 PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2009-2021 --out data/drivers.parquet

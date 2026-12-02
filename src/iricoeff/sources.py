@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 
 NOAA = ("https://data.ngdc.noaa.gov/instruments/remote-sensing/active"
         "/profilers-sounders/ionosonde/data")
@@ -34,14 +35,23 @@ _CURL = ["curl", "-sS", "--fail", "--retry", "3", "--retry-delay", "2",
          "--max-time", "120", "-A", "IRIsurrogate/0.1 (academic)"]
 
 
+RETRY_PAUSES = (15, 30, 60, 120, 240, 480)   # seconds, after HTTP 429, 5xx or no reply
+
+
 def get(url: str) -> bytes:
-    """GET one URL. Returns b'' if the server said 404 (a missing day)."""
-    p = subprocess.run([*_CURL, url], capture_output=True)
-    if p.returncode != 0:
+    """GET one URL. Returns b'' if the server said 404 (a missing day).
+
+    A 429 or 5xx is retried with growing pauses rather than raised, since
+    NOAA throttles bursts and GIRO's host returns 504s that clear."""
+    for pause in (*RETRY_PAUSES, None):
+        p = subprocess.run([*_CURL, url], capture_output=True)
+        if p.returncode == 0:
+            return p.stdout
         if b"404" in p.stderr:
             return b""
-        raise RuntimeError(f"{url}: {p.stderr.decode()[:200]}")
-    return p.stdout
+        if pause is None:
+            raise RuntimeError(f"{url}: {p.stderr.decode()[:200]}")
+        time.sleep(pause)
 
 
 def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
@@ -49,20 +59,40 @@ def get_many(jobs: dict[str, str], parallel: int = 16) -> dict[str, bool]:
 
     Missing days 404 and are reported as False rather than raising -- coverage
     in this archive is patchy by station and year, so that is the normal case,
-    not an error.
+    not an error. Anything else that fails (HTTP 429, 5xx, no reply) is
+    retried with growing pauses, and if it still fails a RuntimeError is
+    raised, so a throttled day is never mistaken for a missing one. Before
+    2026-11-30 every failure counted as missing, which dropped about 17% of
+    the days in data/labels (notes/data_sources.md, trap 5).
     """
     for path in jobs.values():
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", suffix=".curl", delete=False) as fh:
-        for url, path in jobs.items():
-            fh.write(f'url = "{url}"\noutput = "{path}"\n')
-        cfg = fh.name
-    try:
-        subprocess.run([*_CURL, "--parallel", "--parallel-max", str(parallel),
-                        "--config", cfg], capture_output=True)
-    finally:
-        os.unlink(cfg)
-    # curl leaves a zero-length file where it got a 404, so trust the filesystem
+    todo = dict(jobs)
+    for pause in (*RETRY_PAUSES, None):
+        with tempfile.NamedTemporaryFile("w", suffix=".curl", delete=False) as fh:
+            for url, path in todo.items():
+                fh.write(f'url = "{url}"\noutput = "{path}"\n')
+            cfg = fh.name
+        try:
+            p = subprocess.run([*_CURL, "--parallel", "--parallel-max", str(parallel),
+                                "--write-out", r"%{http_code} %{url_effective}\n",
+                                "--config", cfg], capture_output=True, text=True)
+        finally:
+            os.unlink(cfg)
+        code = dict(reversed(line.split(" ", 1)) for line in p.stdout.splitlines()
+                    if " " in line)
+        todo = {u: path for u, path in todo.items()
+                if code.get(u) not in ("200", "404")}
+        if not todo:
+            break
+        for path in todo.values():
+            if os.path.exists(path):
+                os.remove(path)
+        if pause is None:
+            raise RuntimeError(f"{len(todo)} downloads still failing after retries, "
+                               f"e.g. {next(iter(todo))} (HTTP {code.get(next(iter(todo)))})")
+        time.sleep(pause)
+    # a 404 leaves no file or a zero-length one, so trust the filesystem
     return {url: os.path.exists(p) and os.path.getsize(p) > 0
             for url, p in jobs.items()}
 

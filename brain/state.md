@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-11-30 17:05 MST.
+Updated 2026-12-02 00:06 MST.
 
 ## Baseline
 
@@ -24,7 +24,8 @@ its bar is rung 0 there (D7, D15).
 | E010 network, station held out | 0.900, 29.695 | not read out | not measured |
 
 The forward operator check passes on 2026-11-30: foF2 3.32e-15, worst of six
-parameters 4.20e-15 on B1, against a limit of 1e-10. All 14 tests pass. Two
+parameters 4.20e-15 on B1, against a limit of 1e-10. On 2026-12-01 the
+check gave 1.60e-15 at worst and all 23 tests pass. Two
 machines have run this project. One runs Python 3.11.18 and torch 2.14.1 and
 ran E005 to E007; it holds their models. The other runs 3.13.5 and torch
 2.14.0, without the conda environment, and ran E008 to E010 and the E005
@@ -34,6 +35,25 @@ On the G1 storm split (D13), E009's network has median 0.945 MHz and
 28.70 km against PyIRI's 1.190 and 33.95 on the 58 held-out G1 storms.
 
 ## Last result
+
+Report figures, 2026-12-02, by the user's request. `scripts/report_figures.py`
+writes four plain-language figures to `report/figures/` from saved results,
+training nothing: E011's history sweep, E013's index ablation, E017's
+scorecard, and a station map. The map replaces E010's for the report: E010's
+map is accurate for E010 (positions match v4, 43 of 49 reproduces) but E014
+and E017 superseded its high-latitude reading, so the new one shows E017's
+held-out foF2 share at the 48 test stations (45 beat PyIRI; losers Jang
+Bogo, Lualualei and Casey), shaded 1,500 km around the 103 training
+stations, E017's pre-set band edge: left out, 38 of 39 stations within
+it beat PyIRI, 7 of 9 beyond. Every number shown reproduces the records.
+Two more were added the same day: `report_network.png` (structure, from
+the release manifest) and `report_dataset.png` (v4 after D19's screen:
+4,705,239 foF2 hours in training, validation and test, 3.5 million
+hmF2, 260 storms).
+Also `report_distance.png`, the report version of E010's distance
+figure from E017's data: held-out foF2 share by distance band, the reason
+for the map's 1,500 km shading.
+The brain's record figures are unchanged.
 
 E014, run 2026-11-30: transfer to high latitudes once nearby high-latitude
 stations train, on D16's `splits/v2.json` (59 stations). The hypothesis
@@ -196,13 +216,125 @@ instruments kept together (D10 addendum). A second storm split,
 
 ## Next action
 
-Not committed: E012 (latitude regime), E013 (index ablation), D16 with
-`splits/v2.json`, `scripts/place_from_sao.py`, `scripts/make_splits_v2.py`,
-`snapshot/data-v2.tar.gz`, E014's record and script, and the notes on the
-rate-limit trap. E014's outputs in `data/e014` are also uncommitted.
+Research release v1, 2026-12-01 (`notes/release_plan.md`): steps 1 to 6
+are done and uncommitted. `models/v1/` holds E016's 5 seen networks
+unchanged with `manifest.json` (`scripts/package_release.py`);
+`model.load` checks the hashes and `predict` applies the manifest's hmF2
+fallback by default; `python -m iricoeff.model` predicts from the shell;
+`MODEL_CARD.md` and a README section describe it. Training reached a
+trailing F10.7 of 157.3 sfu and a daily F10.7 of 257 (test days to 413).
+Committed in 4448962 and ee2c5ab. The snapshot is already on GitHub
+(release `data-v4`, sha256 matches the local file). Left: a local tag
+`v1.0`, and pushing, only when the user says so. No license is needed while the repository stays private (the
+user, 2026-12-01).
+
+E018 follow-up, same night: step 1, the source check
+(`scripts/compare_giro_noaa.py`, cut points in its docstring, PQ052,
+MHJ45, GA762, IC437, EA653 in March and May 2024), is written and
+dry-run on NOAA data, which gives exactly 0 difference. Its real run
+stalled on GIRO guest access, which answered every query from 23:38 MST
+with "STATUS: ERROR (Database connection error)"; cancelled at 23:53 MST
+with no data fetched. The plan's earlier
+picks JR055, EB040 and AT138 have no 2024 NOAA labels. E018's record now
+has a GIRO data section and a power floor (5 stations with 100 hmF2
+hours above 157 sfu), written before any 2025 label was fetched.
+`fetch_giro` now keeps each month as it arrives, so a stopped fetch
+resumes, and has 3 offline parser tests. The 2025 and 2026 fetch (about
+850 requests) is not started: on guest access it is unlikely to finish,
+so a GIRO account (Ivan_Galkin@uml.edu) is the practical route. The user
+is not requesting one for now (2026-12-01), so E018 waits on guest access.
+
+Next: the source check once GIRO answers, then E018 steps 2 to 5.
+
+Earlier entries follow.
 
 The user's plan for the final model, recorded 2026-11-30. Each step needs
 its own go-ahead and, where marked, a decision in `decisions.md`.
+
+Progress, 2026-12-01: D17 settles steps 1 and 2's choices (test 2023
+and 2024, validation 2017 and 2001, stations by data volume, snapshot as a
+GitHub release attachment). The fetch layer is fixed (429s retried).
+`data/drivers_full.parquet` covers 2000 to 2024 with AE throughout.
+
+- Labels: `data/labels_full/` holds 1,058 station-years at 114 stations,
+  534 MB, fetched 2026-11-30 to 12-01 with no failed downloads. Of the
+  1,653 listed station-years, the rest have no daily data on the mirror.
+  It holds 250,555 of the 254,290 day directories NOAA lists (98.5%).
+  `scripts/check_label_days.py` flagged 44 short station-years; of 186
+  sampled missing days, 183 are files with headers and no soundings and 3
+  (MZ152 2012) repeat another day's records. So nothing needs refetching.
+  The check's probe now counts data lines, not file size.
+- Headers: SL051, OS768 and SN437 have no daily files, so the two header
+  mismatches never enter the data. BD840 is a second Boulder instrument
+  6 km from BC840 (foF2 r 0.96 to 0.99, mean difference 0.2 to 0.6 MHz),
+  kept as its own station in BC840's fold. TMJ20 and TZJ2J share a
+  position and have disjoint years; TZJ2J has 54 training hours and is
+  left out.
+- Splits: `splits/v3.json` (`scripts/make_splits_v3.py`) admits 103
+  stations, folds of 19, 22, 17, 19 and 26 (v2's folds kept, 44 stations
+  added by D16's farthest-nearest rule, co-located ones with their twin).
+  11 are left out under 500 training hours. foF2 hours: train 3,919,055,
+  validation 364,475, test 448,431. 490 G1 events over 2000 to 2024
+  (train 394, val 49, test 47). Fold 5 is the largest, since the rule
+  sends isolated new sites to the fold with the most room.
+
+- D18, 2026-12-01: NOAA's daily files barely exist before 2010 (31 of 532
+  listed station-years in 2000 to 2009), so the final dataset is 2010 to
+  2024 and validation is 2014 and 2017. `splits/v4.json` keeps v3's 103
+  stations and folds: foF2 hours train 3,487,360, validation 783,657,
+  test 448,431; 260 G1 events (train 181, val 32, test 47). v3 is unused.
+- E015 re-baselined on v4, scored on validation only, with D19's screen:
+  rung 2 beats rung 0 at 64 of 84 stations on foF2 (hypothesis holds).
+  Bars: rung 2 1.077 MHz and 31.73 km, rung 0 1.125 MHz on the held-out
+  folds. Pins: rung 0 and 2 validation medians 1.125 and 1.077 MHz,
+  32.518 and 31.729 km.
+  `scripts/final_data.py` loads the final dataset with test labels blanked
+  and caches it in `data/final/`.
+- D19 screens station-years with more than 20% of daytime foF2 below
+  2 MHz; it drops AS237 2014 and 2015, KB548 2014 and TK356 2014, none in
+  the test years.
+
+- D20 sets the final model; E016 trained it (5 seeds) and its 5 fold
+  networks (3 seeds each) in 39 min. On validation it beats rung 2 at 80
+  of 84 stations on foF2, median 0.866 MHz against 1.077, removing 0.38
+  of PyIRI's MSE; a never-seen station keeps 0.34. Every secondary holds.
+  These are validation numbers and somewhat optimistic.
+- E017, the scorecard, is written and smoke-tested on the validation
+  years. It has not read the test years.
+
+- E017 scored the final model once on the test years 2023 and 2024. It
+  beats rung 2 at 47 of 48 stations on foF2, median 1.088 MHz against
+  1.324 (PyIRI 1.430), removing 0.30 of PyIRI's MSE; never-seen stations
+  keep 0.27. Storms 0.37, the May 2024 storm 0.61, F10.7 of 200 or more
+  0.53. Weak spots: hmF2 in 2024 (worse than PyIRI at the median station;
+  PyIRI is 3.9 km too high and the model lowers it to 3.3 km too low,
+  likely extrapolation beyond the training flux range, E017 exploratory) and the polar cap (2 stations, the never-seen network
+  worse than PyIRI).
+
+- After E017 (2026-12-01): the user chose a research release only. D21:
+  ship E016's model with a fallback to PyIRI's hmF2 above a trailing
+  81-day F10.7 of 157 sfu. `src/iricoeff/model.py` (prediction at any
+  location, tested against the training scripts) and
+  `notes/release_plan.md` are committed (9ac2ed2). The data snapshot
+  `data/release/data-v4.tar.gz` is built (local, not uploaded). The NOAA
+  mirror stops in late 2024; a probe found GIRO's `fastchar/getbest`
+  serves 2025 and 2026 at 39 stations (`notes/data_sources.md`). E018,
+  retraining through 2024 and testing on that data, is parked as a
+  follow-up.
+
+Next: research release v1, steps 1 to 7 of `notes/release_plan.md`:
+package `models/v1` with a manifest and the fallback as default, a
+command-line entry point, `MODEL_CARD.md`, the README, bookkeeping, then
+the user's snapshot upload and a local tag. Then, only if the user asks,
+E018 per the plan's follow-up section.
+
+Uncommitted at the handover (2026-12-01): D21 rewritten in
+`brain/decisions.md`; `notes/release_plan.md` and `notes/data_sources.md`
+updated; this file; the parked E018 drafts
+(`brain/experiments/E018_release_model.md`,
+`scripts/e018_release_model.py`, `--version 5` in
+`scripts/make_splits_v3.py`); `src/iricoeff/fetch_giro.py` (untested).
+`data/drivers_v5.parquet` (OMNI2 to 2026) is local, as is all of `data/`.
 
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read
@@ -246,8 +378,8 @@ its own go-ahead and, where marked, a decision in `decisions.md`.
    E013 (Dst needed at exactly 31 of 49 in one seed).
 5. Score the final model once on the locked test set: median per-station
    RMSE and share of PyIRI's MSE removed, foF2 and hmF2, with bias;
-   against PyIRI, the best offset rung and IRTAM where it did not
-   assimilate the station; by quiet and storm, storm phase, solar
+   against PyIRI and the best offset rung (the user dropped the IRTAM
+   comparison on 2026-11-30); by quiet and storm, storm phase, solar
    activity, latitude band, day and night, seen stations and new sites
    (leave-station-out). Versions compared by paired station counts and
    bootstrap intervals over storms, 3 or more seeds. A second score with
@@ -296,9 +428,16 @@ Queued, no order set:
    is the G1 one, with 2,865 validation hours from 30 events and 58 test
    events, which answers this for later records. Why a station's own offset
    does worse than the global one during Dst storms is still open.
-4. Where can coordinates for the 45 unplaced stations come from? GIRO's list was
-   reachable on 2026-11-02 and placed none of them, so re-running the inventory
-   will not help.
+4. Coordinates for the unplaced stations: answered 2026-11-30 from SAO
+   file headers (`scripts/probe_unplaced.py`, output
+   `data/sao_coords_unplaced.json`). 44 of 55 codes with data since 2000
+   placed, 11 had no readable SAO file. Polar cap: Casey (CW46O, QD -81,
+   21 years), Scott Base (SQ67Q, QD -80, 19 years, about 360 km from Jang
+   Bogo), Longyearbyen (LG178, QD 75, 6 years), Davis (1 year). Also
+   Mawson, Dikson, and long Russian, Japanese, Chinese and Australian
+   records. Not yet checked: SL051's header names RL052 and OS768's names
+   SN437; BD840 sits with BC840 and TMJ20 with TZJ2J (co-located); Russian
+   headers give whole degrees.
 5. What does the literature still change? Alford-Lago et al. 2025, arXiv
    2502.15093, reportedly forecasts foF2 24 h ahead with a transformer against
    PyIRI, at 0.60 MHz against PyIRI's 1.34. That PyIRI figure equals E002's
@@ -328,6 +467,9 @@ Queued, no order set:
    real-time Dst or AE covers 2010 to 2020. OMNI2's AE for 1990 to 2020 is
    itself provisional, not final, so every training year of AE is
    provisional; Dst is final through 2020.
+10. Answered by D19 on 2026-12-01: station-years with more than 20% of
+   daytime foF2 below 2 MHz are dropped (4 of 827; trap 7 in
+   `notes/data_sources.md`).
 
 Open questions 1, 2, 3 and 5 in `notes/method.md` also stand. Its question 4,
 geomagnetic against solar, has a first answer in E001, and its question 5,

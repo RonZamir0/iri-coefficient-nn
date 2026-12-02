@@ -36,6 +36,62 @@ PYTHONPATH=src python3 -m iricoeff.basis
 
 Expected: max relative error ~1e-15 on all six parameters.
 
+## Use the released model
+
+Research release v1 corrects PyIRI's foF2 and hmF2 at any location and any
+past hour from 2010 on, from archived space-weather indices. It is not a
+live nowcast. What it was trained on, how it scored and where it is weak
+are in [MODEL_CARD.md](MODEL_CARD.md); the weights and their manifest are
+in `models/v1/`.
+
+It needs an hourly OMNI2 driver table starting 120 days before the first
+hour you predict. The command line and the example below read
+`data/drivers_full.parquet` from the v4 snapshot (2000 to 2024). Or fetch
+the years you need (seconds), starting the year before, and pass the file
+with `--drivers`:
+
+```bash
+PYTHONPATH=src python3 -m iricoeff.fetch_drivers --years 2022-2024 --out data/drivers_2022_2024.parquet
+```
+
+From the shell, hourly at one or more locations (geographic degrees, east
+longitude -180 to 180):
+
+```bash
+PYTHONPATH=src python3 -m iricoeff.model --time 2024-05-11T00 --end 2024-05-11T23 \
+    --lat 40 50 --lon -105.3 14.6 [--csv out.csv]
+```
+
+From Python:
+
+```python
+import pandas as pd
+from iricoeff import model
+
+ens = model.load("models/v1")          # checks the weights against the manifest
+drivers = model.read_drivers("data/drivers_full.parquet")
+out = model.predict(ens, pd.date_range("2024-05-11", periods=24, freq="h"),
+                    lat=[40.0, 50.0], lon=[-105.3, 14.6], drivers=drivers)
+# columns: time, lat, lon, foF2_pyiri, foF2, hmF2_pyiri, hmF2, hmF2_corrected
+```
+
+`foF2` and `hmF2` are the corrected values; the `_pyiri` columns are PyIRI
+0.1.7 as shipped. Where the trailing 81-day F10.7 exceeds 157 sfu, `hmF2`
+is PyIRI's and `hmF2_corrected` is False, because the hmF2 correction does
+not extrapolate past its training range (D21). Pass
+`hmf2_max_f107_81=None`, or `--no-hmf2-fallback`, to turn that off. An
+hour with a missing index gets NaN in the corrected columns.
+
+The final dataset (103 stations, 2010 to 2024, `splits/v4.json`) is a
+447 MB archive attached to the GitHub release `data-v4`, not stored in the
+repository. From the repository root:
+
+```bash
+gh release download data-v4 --repo RonZamir0/iri-coefficient-nn
+shasum -a 256 -c data-v4.tar.gz.sha256   # 173db8e1aff55105bc5baa25f4e612e33f1d067fa50226d6aaf93b46d5e9f113
+tar -xzf data-v4.tar.gz                  # data/labels_full, drivers_full, positions_full
+```
+
 ## Get the data
 
 ```bash
@@ -122,6 +178,8 @@ pred = pyiri + torch.einsum('tk,ktl->tl', net(drivers), F_SH)
 
 ```
 CLAUDE.md                  orientation for agents: state, rules, gotchas
+MODEL_CARD.md              the released model: use, data, scores, limits
+models/v1/                 research release v1 weights and manifest.json
 brain/brain_info.md        map of the brain, commands, experiment record template
 brain/objective.md         the project, its experiments, how success is judged
 brain/state.md             baseline, next action, open questions
@@ -133,7 +191,8 @@ notes/prior_art.md         positioning against Ji et al. and IRTAM
 notes/pyiri_source_map.md  file and line references into PyIRI 0.1.7
 src/iricoeff/basis.py      frozen forward operator (start here)
 src/iricoeff/stations.py   inventory, spread selection, void measurement
-src/iricoeff/fetch_*.py    the three data sources
+src/iricoeff/fetch_*.py    the data sources (NOAA labels, OMNI2, IRTAM, GIRO)
+src/iricoeff/model.py      the released model: load, predict, command line
 scripts/                   experiment entry points, one per record
 ```
 

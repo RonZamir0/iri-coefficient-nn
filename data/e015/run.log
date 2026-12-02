@@ -1,0 +1,59 @@
+check loader, data/labels 2015 rung 0 foF2 at 46 stations: n 271942, rmse 1.344 against E002 n 271942, rmse 1.344 -> match
+check loader, data/labels 2015 rung 0 hmF2 at 46 stations: n 192290, rmse 32.299 against E002 n 192290, rmse 32.299 -> match
+D19 screen: dropped AS237 2014, daytime foF2 below 2 MHz in 61% of hours
+D19 screen: dropped KB548 2014, daytime foF2 below 2 MHz in 28% of hours
+D19 screen: dropped TK356 2014, daytime foF2 below 2 MHz in 21% of hours
+D19 screen: dropped AS237 2015, daytime foF2 below 2 MHz in 30% of hours
+stations 103, hours 131496, days without PyIRI 4; test-year labels blanked: 17544 hours
+data version, data/labels_full 2015 rung 0 foF2 at the same 46 stations: n 277840 (+2.2% against E002), rmse 1.340
+data version, data/labels_full 2015 rung 0 hmF2 at the same 46 stations: n 198177 (+3.1% against E002), rmse 32.185
+validation foF2: 84 stations scored
+  rung 0: median 1.125 MHz, mean 1.250, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 84
+  rung 1: median 1.116 MHz, mean 1.239, median share of rung-0 MSE removed +0.013, beats rung 0 at 48 of 84
+  rung 2: median 1.077 MHz, mean 1.194, median share of rung-0 MSE removed +0.029, beats rung 0 at 64 of 84
+  rung 3: median 1.055 MHz, mean 1.161, median share of rung-0 MSE removed +0.096, beats rung 0 at 77 of 84
+2014 foF2: 74 stations scored
+  rung 0: median 1.285 MHz, mean 1.394, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 74
+  rung 1: median 1.249 MHz, mean 1.359, median share of rung-0 MSE removed +0.069, beats rung 0 at 52 of 74
+  rung 2: median 1.188 MHz, mean 1.322, median share of rung-0 MSE removed +0.046, beats rung 0 at 58 of 74
+  rung 3: median 1.171 MHz, mean 1.292, median share of rung-0 MSE removed +0.099, beats rung 0 at 67 of 74
+2017 foF2: 69 stations scored
+  rung 0: median 0.913 MHz, mean 1.037, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 69
+  rung 1: median 0.925 MHz, mean 1.059, median share of rung-0 MSE removed -0.044, beats rung 0 at 24 of 69
+  rung 2: median 0.891 MHz, mean 1.019, median share of rung-0 MSE removed +0.008, beats rung 0 at 38 of 69
+  rung 3: median 0.849 MHz, mean 0.983, median share of rung-0 MSE removed +0.101, beats rung 0 at 55 of 69
+G1 events foF2: 83 stations scored
+  rung 0: median 1.175 MHz, mean 1.333, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 83, median 95% 1.029 to 1.337
+  rung 1: median 1.168 MHz, mean 1.304, median share of rung-0 MSE removed +0.068, beats rung 0 at 62 of 83, median 95% 1.043 to 1.282
+  rung 2: median 1.138 MHz, mean 1.279, median share of rung-0 MSE removed +0.044, beats rung 0 at 62 of 83, median 95% 1.002 to 1.312
+  rung 3: median 1.096 MHz, mean 1.251, median share of rung-0 MSE removed +0.094, beats rung 0 at 70 of 83, median 95% 0.988 to 1.284
+validation hmF2: 69 stations scored
+  rung 0: median 32.518 km, mean 35.592, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 69
+  rung 1: median 32.659 km, mean 35.361, median share of rung-0 MSE removed +0.015, beats rung 0 at 45 of 69
+  rung 2: median 31.729 km, mean 33.866, median share of rung-0 MSE removed +0.019, beats rung 0 at 49 of 69
+  rung 3: median 30.309 km, mean 32.680, median share of rung-0 MSE removed +0.104, beats rung 0 at 62 of 69
+2014 hmF2: 50 stations scored
+  rung 0: median 31.235 km, mean 34.299, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 50
+  rung 1: median 31.000 km, mean 34.208, median share of rung-0 MSE removed +0.010, beats rung 0 at 30 of 50
+  rung 2: median 30.310 km, mean 33.645, median share of rung-0 MSE removed +0.006, beats rung 0 at 30 of 50
+  rung 3: median 29.696 km, mean 32.576, median share of rung-0 MSE removed +0.060, beats rung 0 at 39 of 50
+2017 hmF2: 56 stations scored
+  rung 0: median 30.055 km, mean 33.939, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 56
+  rung 1: median 29.784 km, mean 33.717, median share of rung-0 MSE removed +0.010, beats rung 0 at 37 of 56
+  rung 2: median 29.396 km, mean 32.029, median share of rung-0 MSE removed +0.016, beats rung 0 at 37 of 56
+  rung 3: median 28.133 km, mean 30.691, median share of rung-0 MSE removed +0.124, beats rung 0 at 52 of 56
+G1 events hmF2: 67 stations scored
+  rung 0: median 34.592 km, mean 37.992, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 67, median 95% 33.145 to 36.167
+  rung 1: median 33.971 km, mean 37.648, median share of rung-0 MSE removed +0.020, beats rung 0 at 52 of 67, median 95% 32.802 to 35.760
+  rung 2: median 33.113 km, mean 36.253, median share of rung-0 MSE removed +0.022, beats rung 0 at 44 of 67, median 95% 32.099 to 34.869
+  rung 3: median 32.082 km, mean 35.126, median share of rung-0 MSE removed +0.108, beats rung 0 at 58 of 67, median 95% 30.669 to 33.691
+station, held-out fold foF2: 84 stations scored
+  rung 0: median 1.125 MHz, mean 1.250, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 84
+  rung 1: median 1.119 MHz, mean 1.239, median share of rung-0 MSE removed +0.014, beats rung 0 at 48 of 84
+station, held-out fold hmF2: 69 stations scored
+  rung 0: median 32.518 km, mean 35.592, median share of rung-0 MSE removed +0.000, beats rung 0 at 0 of 69
+  rung 1: median 32.585 km, mean 35.385, median share of rung-0 MSE removed +0.015, beats rung 0 at 44 of 69
+HYPOTHESIS: validation foF2, rung 2 beats rung 0 at 64 of 84 -> holds
+FLAG: rung 3 removes 0.096 of rung-0 foF2 MSE at the median station on the validation years vs 0.8 -> not raised
+PINS for the final model's check, validation medians: {'foF2': {0: 1.125, 2: 1.077}, 'hmF2': {0: 32.518, 2: 31.729}}
+wrote data/e015/per_station.csv and summary.json

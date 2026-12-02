@@ -352,3 +352,146 @@ degrees (69.0, 33.0), so its position is good to about 50 km. The fetch
 dropped days under NOAA rate limits (`notes/data_sources.md`); the added
 files were refetched until their day counts matched NOAA's listings, except
 4 station-years whose listed days hold no file.
+
+## D17: the final dataset and its locked test set
+
+Decision: the final model uses a complete dataset for 2000 to 2024, with a
+test set locked before any of it is fetched.
+
+- Test: 2023 and 2024 at every admitted station, cycle 25's maximum and
+  the May 2024 storm. Scored once per final model version and never used
+  for any choice, including inputs, architecture, seeds or stopping.
+- Validation: 2017, as in every record so far, and 2001, a cycle 23
+  maximum year, so early stopping sees high solar activity. Training: the
+  other years of 2000 to 2022. D10's 72 h gap applies around validation
+  and test hours.
+- Labels: refetched from scratch into `data/labels_full/` with the fixed
+  fetch layer (a 429, 5xx or no reply is retried and never read as a
+  missing day), and every station-year checked against the day
+  directories NOAA lists.
+- Stations: every station placed by the inventory or by its own SAO header
+  (`data/sao_coords.json`, `data/sao_coords_unplaced.json`), admitted if
+  it has at least 500 hours with a valid foF2 label in the training years,
+  as D16. Stations within 20 km fold into one site (D10). Headers that
+  name another station (SL051 names RL052, OS768 names SN437) are resolved
+  before admission. The admitted set and its station folds go into a new
+  splits file written after the fetch, from label counts and positions
+  only.
+- Drivers: OMNI2 extended to 2000 to 2024. If AE is missing for part of
+  that range, a separate decision chooses between dropping those hours and
+  E013's Kp and Dst fallback.
+- Snapshot: a GitHub release attachment holding the labels, with the
+  checksum and download command in the repository; uploaded only when the
+  user says to.
+
+Evidence: decided by the user on 2026-11-30. 2014 and 2019 are no longer a
+clean test: every record read them and D12 was chosen after E007's test
+numbers. The current labels miss about 17% of NOAA's days (trap 5) and
+stop at 2020, so the network has never trained at solar maximum. The
+mirror holds about 1,650 station-years at about 136 placed stations for
+2000 to 2024, against 530 today. The user dropped the IRTAM comparison.
+
+Scope: the final model and records built on the complete dataset. Records
+E001 to E014 stay as run on data-v1 and v2. Storm readouts use D14's G1
+events, recomputed from Kp over 2000 to 2024.
+
+## D18: the final dataset is 2010 to 2024, validation 2014 and 2017
+
+Decision: the final dataset covers 2010 to 2024, not 2000 to 2024, and the
+second validation year is 2014 in place of 2001. Test stays 2023 and 2024.
+The splits are `splits/v4.json`: the same 103 stations and five folds as
+v3, training on 2010 to 2022 less 2014 and 2017, with D10's 72 h gap.
+Everything else in D17 stands.
+
+Evidence: decided by the user on 2026-12-01, after the full fetch. NOAA's
+daily files, the labels' source, barely exist before 2010: 31 of the 532
+station-years NOAA lists for 2000 to 2009 have them, one of them in 2001,
+against 1,027 of about 1,120 for 2010 to 2024. The earlier years are held
+only as one SAO file per sounding, about 3.8 million files at hourly
+cadence, a week of throttled fetching with a new parser and data unit. E015's
+first run on v3 scored no station in 2001. 2014 is cycle 24's maximum
+(annual F10.7 about 146) with 80 stations, so early stopping still sees high
+solar activity; it is no longer a test year. The cost is that training
+loses its highest-activity year; 2012, 2013, 2015 and 2022 remain.
+
+Scope: the final model and every record built on the final dataset from
+E015 on. `splits/v3.json` stays committed as D17 wrote it and is not used.
+Storm readouts use v4's 260 G1 events (train 181, validation 32, test 47).
+
+## D19: screen station-years whose daytime foF2 is not physical
+
+Decision: in the final dataset, a station-year is dropped, both foF2 and
+hmF2, when more than 20% of its daytime foF2 hours (10 to 14 local time,
+local time being UT plus longitude / 15 h) are below 2 MHz, among
+station-years with at least 50 such hours. The rule reads labels only, is
+applied by `scripts/final_data.py` to every year including the test years,
+and was set before any network was trained on the final dataset.
+
+Evidence: decided by the user on 2026-12-01, after E015. Over 2010 to
+2022, 6 of 827 station-years have more than 5% of daytime foF2 below 2 MHz
+and 4 more than 20%: AS237 2014 (61%) and 2015 (30%), KB548 2014 (28%) and
+TK356 2014 (21%), all SAO-placed stations. AS237's rung 0 RMSE is 6.9 MHz
+in 2014 against a validation median of 1.15. Daytime foF2 below 2 MHz is
+not physical outside polar night, and no high-latitude station-year passes
+5%. The E001 bounds (1 to 20 MHz) let these labels through, and under a
+squared loss a few such years pull on training. The 20% cut drops the
+four clear cases and keeps the two marginal ones (5.8% and 5.4%).
+
+Scope: the final model and every record on the final dataset. E015 is
+rerun with the screen, and its pins are the screened ones.
+
+## D20: the final model
+
+Decision: the final model is E005's network, variant D, with D12's
+inputs: 61 causal drivers (1 day of history), an MLP 61 to 64 to 64 to
+162 with GELU and a zero head, a correction to PyIRI's coefficients at
+lmax 8 through the frozen basis, D6's loss, AdamW at 1e-3, batch 256, up
+to 200 epochs with patience 20. It trains on `splits/v4.json`'s train
+hours with D19's screen and stops early on the validation years 2014 and
+2017.
+
+- Seeds: 5, and the model is their mean correction. Averaging is steadier
+  than picking a seed and does not spend validation on the pick.
+- New sites: one network per v4 fold, trained without that fold's
+  stations, 3 seeds averaged, as E010 (D15). A station's new-site score
+  comes from the network that never saw it.
+- Loss curves: train and validation loss by epoch only. The test years
+  are read once, by the scorecard, after training is final. This is an
+  exception to the standing request to log test loss, so that the locked
+  test set (D17) is not looked at during development.
+- No high-latitude fallback inside the model. The scorecard reports the
+  polar cap and sites far from any training station separately (E014).
+- The CNN and storm-stage experiment is not run first. If it is run later
+  and wins, it makes a new model version, scored once on the same test set.
+
+Evidence: decided by the user on 2026-12-01. E007 and E011 settle the
+1-day window, E013 keeps Kp, Dst and AE, E010 and E014 the leave-station-
+out readout, E015 the bars and pins on the final dataset.
+
+Scope: the final model, version 1, recorded as E016, and its scorecard.
+
+## D21: the research release ships E016's model with an hmF2 fallback
+
+Decision: research release v1 ships E016's seen ensemble (5 seeds), the
+networks E017 scored, unchanged. Where the trailing 81-day F10.7 exceeds
+157 sfu, E016's training maximum, the release returns PyIRI's hmF2 instead
+of the corrected one and flags those hours; foF2 is corrected everywhere.
+Only the research release is in scope; the operational release stays a
+plan in `notes/release_plan.md`. Retraining through 2024 and testing it on
+fresh 2025 and 2026 data (E018) is a follow-up that, if it confirms the
+hmF2 fix, makes a v1.1.
+
+Evidence: decided by the user on 2026-12-01. E017 (exploratory) found
+E016's hmF2 correction misbehaves above 157 sfu: in 2024 the model is worse
+than PyIRI on hmF2 at the median station. The NOAA mirror stops in late
+2024, and the only route found to 2025 and 2026 labels, GIRO's
+`fastchar/getbest`, covers 39 of the 103 stations, throttles guest access,
+returns "best" values (manual where they exist) that may differ from the
+NOAA labels, and is licensed CC-BY-NC-SA. Verifying a retrained model would
+take hours and decisions; the fallback is fully measured (it is PyIRI, whose
+error E017 reports). The 157 sfu rule was set after seeing E017's test
+results, and the model card says so.
+
+Scope: research release v1. E016 and E017 stand as run. E018 is parked;
+its draft record assumed NOAA data for 2025 and 2026, which does not exist,
+and must be rewritten for GIRO before it runs.

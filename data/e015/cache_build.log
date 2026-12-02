@@ -1,0 +1,30 @@
+building the final-data cache data/final/39d0a21494dd786a (103 stations, 2000 to 2024)
+  loaded 2000
+  loaded 2001
+  loaded 2002
+  loaded 2003
+  loaded 2004
+  loaded 2005
+  loaded 2006
+  loaded 2007
+  loaded 2008
+  loaded 2009
+  loaded 2010
+  loaded 2011
+  loaded 2012
+  loaded 2013
+  loaded 2014
+  loaded 2015
+  loaded 2016
+  loaded 2017
+  loaded 2018
+  loaded 2019
+  loaded 2020
+  loaded 2021
+  loaded 2022
+  loaded 2023
+  loaded 2024
+built in 3.8 min
+foF2: station-hours outside the test years 4288323, per station min 1135 median 46420
+hmF2: station-hours outside the test years 3148875, per station min 0 median 31189
+stations 103, hours 219168, hours without PyIRI 264, hours with a missing input 432, inputs 61, fsh (300, 24, 103, 81)
