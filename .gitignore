@@ -54,3 +54,5 @@ env/
 # out. These lines come last so they override *.pt and /data/*.
 !/data/e[0-9][0-9][0-9]*/
 !/data/e[0-9][0-9][0-9]*/*.pt
+# Released weights (models/vN/, D21) are small and kept in git.
+!/models/v*/*.pt

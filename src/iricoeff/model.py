@@ -8,7 +8,7 @@ longitude, with or without an ionosonde. The corrected value is PyIRI as
 shipped plus the correction.
 
     from iricoeff import model
-    ens = model.load("data/e016")                  # a folder of model_seen_seed*.pt
+    ens = model.load("models/v1")                  # research release v1 (D21)
     drivers = model.read_drivers("data/drivers_full.parquet")
     out = model.predict(ens, pd.date_range("2024-05-11", periods=24, freq="h"),
                         lat=[40.0], lon=[-105.3], drivers=drivers)
@@ -17,11 +17,17 @@ shipped plus the correction.
 (nT) and ae (nT), as written by ``iricoeff.fetch_drivers`` from OMNI2. It
 must start at least 120 days before the first prediction time. Times are
 whole UT hours. This module reproduces the training scripts' inputs and
-corrections exactly; ``tests/test_model.py`` checks that.
+corrections exactly; ``tests/test_model.py`` checks that. From the shell:
+
+    PYTHONPATH=src python3 -m iricoeff.model --time 2024-05-11T00 \
+        --end 2024-05-11T23 --lat 40 --lon -105.3
 """
 from __future__ import annotations
 
+import argparse
 import glob
+import hashlib
+import json
 import os
 import re
 
@@ -30,6 +36,9 @@ import pandas as pd
 
 from . import basis
 
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEFAULT_WEIGHTS = os.path.join(ROOT, "models", "v1")
+DEFAULT_DRIVERS = os.path.join(ROOT, "data", "drivers_full.parquet")
 PARAMS = ("foF2", "hmF2")
 LMAX, N_MODES, HIDDEN = 8, 81, 64
 F107_SWITCH_UT = 21          # the day's F10.7 is used from this UT hour on
@@ -101,15 +110,30 @@ def _net(n_in: int, scale):
     return Net()
 
 
-def load(folder: str, name: str = "seen") -> dict:
+def load(folder: str = DEFAULT_WEIGHTS, name: str = "seen") -> dict:
     """The ensemble ``model_<name>_seed*.pt`` in ``folder``: its networks,
-    input statistics and the station list it trained on."""
+    input statistics and the station list it trained on.
+
+    A released folder (``models/v1``) also holds ``manifest.json``; its file
+    hashes are checked and its hmF2 fallback becomes ``predict``'s default.
+    """
     import torch
 
     paths = sorted(glob.glob(os.path.join(folder, f"model_{name}_seed*.pt")),
                    key=lambda p: int(re.search(r"seed(\d+)", p).group(1)))
     if not paths:
         raise FileNotFoundError(f"no model_{name}_seed*.pt in {folder}")
+    manifest = None
+    if os.path.exists(os.path.join(folder, "manifest.json")):
+        with open(os.path.join(folder, "manifest.json")) as fh:
+            manifest = json.load(fh)
+        files = manifest["ensemble"]["files"]
+        if sorted(files) != sorted(os.path.basename(p) for p in paths):
+            raise ValueError(f"{folder}: networks differ from the manifest's list")
+        for p in paths:
+            with open(p, "rb") as fh:
+                if hashlib.sha256(fh.read()).hexdigest() != files[os.path.basename(p)]:
+                    raise ValueError(f"{p}: sha256 differs from the manifest")
     nets, stats = [], None
     for p in paths:
         ck = torch.load(p, weights_only=False)
@@ -121,7 +145,7 @@ def load(folder: str, name: str = "seen") -> dict:
             raise ValueError(f"{p}: input statistics differ within the ensemble")
         stats, groups, codes = ck["input_stats"], ck["groups"], ck["codes"]
     return {"nets": nets, "input_stats": stats, "groups": np.array(groups),
-            "codes": codes, "paths": paths}
+            "codes": codes, "paths": paths, "manifest": manifest}
 
 
 def standardize(X: np.ndarray, groups: np.ndarray, stats: dict) -> np.ndarray:
@@ -144,7 +168,7 @@ def coefficient_correction(ens: dict, X_raw: np.ndarray, groups) -> np.ndarray:
 
 
 def predict(ens: dict, times, lat, lon, drivers: pd.DataFrame,
-            hmf2_max_f107_81: float | None = None) -> pd.DataFrame:
+            hmf2_max_f107_81: float | None | str = "manifest") -> pd.DataFrame:
     """PyIRI as shipped and the corrected foF2 (MHz) and hmF2 (km).
 
     Every time (whole UT hours) at every location (geographic degrees, lon
@@ -153,7 +177,12 @@ def predict(ens: dict, times, lat, lon, drivers: pd.DataFrame,
     trailing 81-day F10.7 exceeds it return PyIRI's hmF2 unchanged, since
     the hmF2 correction does not extrapolate beyond the training range
     (E017); the column ``hmF2_corrected`` says which hours were corrected.
+    The default, "manifest", takes the limit from a released folder's
+    manifest (157 sfu for v1, D21) and means no limit without one; None
+    turns the fallback off.
     """
+    if hmf2_max_f107_81 == "manifest":
+        hmf2_max_f107_81 = (ens["manifest"] or {}).get("hmf2_max_f107_81")
     hours = pd.DatetimeIndex(times)
     if (hours != hours.floor("h")).any():
         raise ValueError("times must be whole UT hours")
@@ -197,3 +226,42 @@ def predict(ens: dict, times, lat, lon, drivers: pd.DataFrame,
         df["hmF2_corrected"] = hm_ok & np.isfinite(corr[0, :, j])
         out.append(df)
     return pd.concat(out, ignore_index=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(
+        description="PyIRI as shipped and the corrected foF2 and hmF2, hourly, at "
+                    "given locations, from archived OMNI2 indices.")
+    ap.add_argument("--time", required=True, help="first UT hour, e.g. 2024-05-11T00")
+    ap.add_argument("--end", help="last UT hour, inclusive (default: --time only)")
+    ap.add_argument("--lat", type=float, nargs="+", required=True, help="geographic degrees")
+    ap.add_argument("--lon", type=float, nargs="+", required=True,
+                    help="geographic degrees east, -180 to 180, one per --lat")
+    ap.add_argument("--drivers", default=DEFAULT_DRIVERS,
+                    help="OMNI2 parquet from iricoeff.fetch_drivers, from 120 days "
+                         "before --time")
+    ap.add_argument("--weights", default=DEFAULT_WEIGHTS, help="a released model folder")
+    ap.add_argument("--no-hmf2-fallback", action="store_true",
+                    help="correct hmF2 at every flux level (E017: unreliable above "
+                         "157 sfu)")
+    ap.add_argument("--csv", help="write the table here instead of printing it")
+    args = ap.parse_args()
+    if len(args.lat) != len(args.lon):
+        ap.error("give one --lon per --lat")
+    times = pd.date_range(args.time, args.end or args.time, freq="h")
+    ens = load(args.weights)
+    out = predict(ens, times, args.lat, args.lon, read_drivers(args.drivers),
+                  hmf2_max_f107_81=None if args.no_hmf2_fallback else "manifest")
+    version = (ens["manifest"] or {}).get("model_version", args.weights)
+    if args.csv:
+        out.to_csv(args.csv, index=False)
+        print(f"wrote {len(out)} rows to {args.csv} (model {version})")
+        return
+    with pd.option_context("display.max_rows", None, "display.width", 120):
+        print(f"model {version}; foF2 in MHz, hmF2 in km; *_pyiri is PyIRI 0.1.7 "
+              f"as shipped")
+        print(out.to_string(index=False, float_format=lambda v: f"{v:.3f}"))
+
+
+if __name__ == "__main__":
+    main()

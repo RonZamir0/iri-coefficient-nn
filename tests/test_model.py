@@ -95,3 +95,49 @@ def test_hmf2_fallback_returns_pyiri_above_the_limit():
     assert not out.hmF2_corrected.any()
     np.testing.assert_array_equal(out.hmF2, out.hmF2_pyiri)
     assert (out.foF2 != out.foF2_pyiri).all()
+
+
+RELEASE = os.path.join(ROOT, "models", "v1")
+needs_release = pytest.mark.skipif(
+    not (os.path.exists(os.path.join(RELEASE, "manifest.json")) and os.path.exists(DRIVERS)),
+    reason="models/v1 or drivers not present")
+
+
+@needs_release
+@needs_data
+def test_release_is_e016_with_the_fallback_on():
+    rel, e16 = model.load(RELEASE), model.load(WEIGHTS)
+    assert rel["manifest"]["hmf2_max_f107_81"] == 157.0 and e16["manifest"] is None
+    drivers = model.read_drivers(DRIVERS)
+    quiet = pd.date_range("2019-03-01", periods=6, freq="h")       # 81-day F10.7 near 70
+    for hours in (quiet, HOURS):
+        a = model.predict(rel, hours, LAT, LON, drivers, hmf2_max_f107_81=None)
+        b = model.predict(e16, hours, LAT, LON, drivers)
+        pd.testing.assert_frame_equal(a, b)
+    on = model.predict(rel, HOURS, LAT, LON, drivers)               # the manifest's default
+    assert not on.hmF2_corrected.any()
+    np.testing.assert_array_equal(on.hmF2, on.hmF2_pyiri)
+    np.testing.assert_array_equal(on.foF2, b.foF2)
+    low = model.predict(rel, quiet, LAT, LON, drivers)
+    assert low.hmF2_corrected.all()
+    pd.testing.assert_frame_equal(low, model.predict(rel, quiet, LAT, LON, drivers,
+                                                     hmf2_max_f107_81=None))
+
+
+@needs_release
+def test_manifest_matches_inputs_and_refuses_changed_weights(tmp_path):
+    import json
+    import shutil
+
+    man = json.load(open(os.path.join(RELEASE, "manifest.json")))
+    d = pd.DataFrame({"f107": 100.0, "kp": 1.0, "dst": 0.0, "ae": 50.0},
+                     index=pd.date_range("2024-01-01", periods=24 * 130, freq="h"))
+    _, groups = model.features(d, pd.DatetimeIndex(["2024-05-01 12:00"]))
+    assert man["inputs"]["groups"] == list(groups) and man["inputs"]["count"] == 61
+    shutil.copytree(RELEASE, tmp_path / "v1")
+    p = tmp_path / "v1" / "model_seen_seed2.pt"
+    b = bytearray(p.read_bytes())
+    b[-100] ^= 1
+    p.write_bytes(bytes(b))
+    with pytest.raises(ValueError, match="sha256"):
+        model.load(str(tmp_path / "v1"))
