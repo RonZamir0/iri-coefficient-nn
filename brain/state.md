@@ -1,6 +1,6 @@
 # State
 
-Updated 2026-12-01 22:17 MST.
+Updated 2026-12-01 23:28 MST.
 
 ## Baseline
 
@@ -259,11 +259,30 @@ GitHub release attachment). The fetch layer is fixed (429s retried).
   likely extrapolation beyond the training flux range, E017 exploratory) and the polar cap (2 stations, the never-seen network
   worse than PyIRI).
 
-Next: none ordered. The final model, version 1, is trained and scored.
-Open threads: why hmF2 degrades in 2024, the polar cap, the snapshot of
-`data/labels_full` as a GitHub release asset (only when the user says),
-and the CNN experiment (a version 2 would need a new test set or a
-decision to reuse 2023 and 2024).
+- After E017 (2026-12-01): the user chose a research release only. D21:
+  ship E016's model with a fallback to PyIRI's hmF2 above a trailing
+  81-day F10.7 of 157 sfu. `src/iricoeff/model.py` (prediction at any
+  location, tested against the training scripts) and
+  `notes/release_plan.md` are committed (9ac2ed2). The data snapshot
+  `data/release/data-v4.tar.gz` is built (local, not uploaded). The NOAA
+  mirror stops in late 2024; a probe found GIRO's `fastchar/getbest`
+  serves 2025 and 2026 at 39 stations (`notes/data_sources.md`). E018,
+  retraining through 2024 and testing on that data, is parked as a
+  follow-up.
+
+Next: research release v1, steps 1 to 7 of `notes/release_plan.md`:
+package `models/v1` with a manifest and the fallback as default, a
+command-line entry point, `MODEL_CARD.md`, the README, bookkeeping, then
+the user's snapshot upload and a local tag. Then, only if the user asks,
+E018 per the plan's follow-up section.
+
+Uncommitted at the handover (2026-12-01): D21 rewritten in
+`brain/decisions.md`; `notes/release_plan.md` and `notes/data_sources.md`
+updated; this file; the parked E018 drafts
+(`brain/experiments/E018_release_model.md`,
+`scripts/e018_release_model.py`, `--version 5` in
+`scripts/make_splits_v3.py`); `src/iricoeff/fetch_giro.py` (untested).
+`data/drivers_v5.parquet` (OMNI2 to 2026) is local, as is all of `data/`.
 
 1. Lock a final test set first, before any new data is fetched or looked
    at (decision, like D10). 2014 and 2019 are used up: every record read

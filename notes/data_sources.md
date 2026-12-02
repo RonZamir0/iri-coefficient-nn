@@ -125,7 +125,7 @@ Station codes can end in an underscore (NI63_, Norfolk Island). Until
 2026-11-10 the parsers dropped such codes, which left NI63_ out of the
 inventory and out of GAMBIT's assimilated list.
 
-## Data hygiene: seven traps, all measured
+## Data hygiene: eight traps, all measured
 
 1. **Missing values are not NaN.** Daily files write `0.000`, SAO files
    `9999.000`. `foF1` is absent from most night-time records (249 of 288 in a
@@ -177,6 +177,51 @@ inventory and out of GAMBIT's assimilated list.
    AS237 2014 has 61% of daytime (10 to 14 LT) foF2 below 2 MHz, KB548 and
    TK356 2014 about 20 to 30%. The E001 bounds (1 to 20 MHz) let these
    through. Screened 2026-12-01 over 827 station-years: 6 above 5%.
+
+8. **The NOAA mirror stops in late 2024.** No station has a 2025 or 2026
+   year folder; most 2024 files end in August or November 2024 (checked
+   2026-12-01). Newer data are only at GIRO itself (below).
+
+## GIRO direct: `fastchar/getbest` (probed 2026-12-01, not yet used)
+
+GIRO's old `DIDBGetValues` still returns 404, but the DIDBase web form
+(`POST https://giro.uml.edu/didbase/scaled.php`) redirects to a working
+service:
+
+```
+https://lgdc.uml.edu/fastchar/getbest?ursiCode=JR055&charName=foF2,hmF2&DMUF=3000&fromDate=2025%2F03%2F01+00%3A00%3A00&toDate=2025%2F03%2F02+00%3A00%3A00
+```
+
+- Plain text, one row per sounding (5, 7.5, 10 or 15 min): time (UT, ISO
+  with Z), CS (ARTIST confidence 0 to 100, 999 manual, -1 unknown), foF2,
+  a QD flag, hmF2, a QD flag; missing is `---`. Multi-day ranges work
+  (10 days of JR055 is 2,870 rows, 141 KB, 1.4 s).
+- "Best" values: a manual scaling where one exists, else the autoscaled
+  one. Whether this equals the NOAA files' values is untested; compare
+  before mixing sources.
+- The IPS-5A stations (CB53N, DW41K, HO54K, NI63_, PE43K, ND61R, BR52P,
+  CS31K) report CS -1, a different autoscaler, and miss more hmF2.
+- Guest access fails under load with HTTP 200 and `# STATUS: ERROR
+  (Database connection error ...)` in the header; after about 90 queries
+  at 2.5 s spacing every query failed, still failing after 2 min. Parse the
+  status line. A free account: Ivan_Galkin@uml.edu.
+- `https://lgdc.uml.edu/common/DIDBYearListForStation?ursiCode=XXX` lists
+  a station's years cheaply and never throttled over 103 calls.
+- Coverage of the 103 v4 stations in two 2-day windows (Jun 2025, Sep
+  2026): data in both for AL945 AS00Q AT138 CAJ2M CB53N DB049 DW41K EA036
+  EA653 EB040 EG931 EI764 FF051 GA762 GM037 GR13L HE13N HO54K IF843 JI91J
+  JR055 LL721 LM42B MHJ45 ND61R NI135 NI63_ PA836 PE43K PQ052 (30); 2025
+  only BR52P CS31K IC437 JJ433 BLJ03; 2026 only BVJ03 GU513 RO041 MZ152
+  (no hmF2). Unverified (errors): SAA0K TR169 TV51R VT139, and AU930 LV12P
+  FZA0M were empty. Not in GIRO for 2025-26: BC840, RL052, TR170, WP937
+  (stop at 2024); LM42J, TO536, WK546, YG431, OK426 (no DIDBase code).
+- License CC-BY-NC-SA 4.0, GIRO Rules of the Road, acknowledge each
+  station's provider.
+- NICT Japan has TO536, WK546, YG431 and OK426 for 2025 and 2026 at
+  `https://wdc.nict.go.jp/Ionosphere/archive/observation-history/factor-auto-{CODE}-{YYYY}.sjis.txt`
+  (15 min, autoscaled, JST, foF2 in 0.01 MHz, no hmF2).
+- `pynasonde` has no scaled-value downloader (its DIDBase module needs SQL
+  credentials and returns raw ionograms).
 
 ## Two non-scientific traps
 

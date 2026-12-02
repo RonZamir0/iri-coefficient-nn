@@ -1,8 +1,11 @@
-"""Freeze splits/v3.json, and with --v4 splits/v4.json: the final dataset's splits.
+"""Freeze splits/v3.json, v4.json or v5.json: the final dataset's splits.
 
 v3 (D17): years 2000 to 2024, validation 2001 and 2017. v4 (D18): years 2010
 to 2024, validation 2014 and 2017, since NOAA's daily files barely exist
 before 2010. Both: test 2023 and 2024, training the rest, with D10's 72 h gap.
+v5 (D21): years 2010 to 2026, test 2025 and 2026, validation 2014 and 2017,
+and v4's 103 stations and folds unchanged, so the release model trains on
+the same stations as E016's; only hours are counted for them.
 Label files outside the years are ignored. The storms are D14's Kp G1 events over the
 whole range, found as splits/g1_v1.json found them; each takes the label of
 the year of its peak, so the year axis never cuts a storm, and they are
@@ -20,6 +23,7 @@ committed.
 
     PYTHONPATH=src python3 scripts/make_splits_v3.py --out splits/v3.json
     PYTHONPATH=src python3 scripts/make_splits_v3.py --v4 --out splits/v4.json
+    PYTHONPATH=src python3 scripts/make_splits_v3.py --version 5 --drivers data/drivers_v5.parquet --out splits/v5.json
 """
 from __future__ import annotations
 
@@ -39,7 +43,8 @@ from iricoeff import splits as sp                        # noqa: E402
 from iricoeff.stations import great_circle               # noqa: E402
 
 VERSIONS = {3: ((2000, 2024), {"val": [2001, 2017], "test": [2023, 2024]}, "D17"),
-            4: ((2010, 2024), {"val": [2014, 2017], "test": [2023, 2024]}, "D18")}
+            4: ((2010, 2024), {"val": [2014, 2017], "test": [2023, 2024]}, "D18"),
+            5: ((2010, 2026), {"val": [2014, 2017], "test": [2025, 2026]}, "D21")}
 GAP_HOURS = 72
 STORM_WINDOW = (-24, 72)
 MIN_TRAIN_HOURS = 500
@@ -55,8 +60,14 @@ def main() -> None:
     ap.add_argument("--labels", default="data/labels_full")
     ap.add_argument("--out", default="splits/v3.json")
     ap.add_argument("--v4", action="store_true")
+    ap.add_argument("--version", type=int, choices=(3, 4, 5))
+    ap.add_argument("--v4-file", default="splits/v4.json")
     args = ap.parse_args()
-    version = 4 if args.v4 else 3
+    version = args.version or (4 if args.v4 else 3)
+    keep = None
+    if version == 5:
+        v4 = sp.load(args.v4_file)
+        keep = {c for c, s in v4["station"]["stations"].items() if s["admitted"]}
     YEARS, YEAR_SPLIT, decision = VERSIONS[version]
 
     hours = pd.date_range(f"{YEARS[0]}-01-01", f"{YEARS[1]}-12-31 23:00", freq="h")
@@ -86,7 +97,7 @@ def main() -> None:
     for f in sorted(os.listdir(args.labels)):
         if f.endswith(".parquet"):
             c, y = f[:-8].rsplit("_", 1)
-            if YEARS[0] <= int(y) <= YEARS[1]:
+            if YEARS[0] <= int(y) <= YEARS[1] and (keep is None or c in keep):
                 files.setdefault(c, []).append(int(y))
     stations = {}
     for c, ys in sorted(files.items()):
@@ -100,9 +111,9 @@ def main() -> None:
         p = pos_all[c]
         stations[c] = {"lat": p["lat"], "lon": p["lon"], "coords": p["coords"],
                        "years": ys, "foF2_hours": n,
-                       "admitted": n[sp.TRAIN] >= MIN_TRAIN_HOURS}
+                       "admitted": n[sp.TRAIN] >= MIN_TRAIN_HOURS or keep is not None}
 
-    v2 = sp.load(args.v2)
+    v2 = sp.load(args.v2) if keep is None else v4
     folds = [[c for c in f] for f in v2["station"]["folds"]]
     dropped = [c for f in folds for c in f if not stations[c]["admitted"]]
     assert not dropped, f"v2 stations below {MIN_TRAIN_HOURS} training hours: {dropped}"

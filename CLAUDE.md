@@ -71,7 +71,11 @@ network, D12 inputs, 5 seeds averaged, plus one network per fold), and
 E017 scored it once on the locked test years: it beats rung 2 at 47 of
 48 stations on foF2, removing 0.30 of PyIRI's error (0.27 at stations it
 never saw, 0.61 in the May 2024 storm). hmF2 in 2024 and the polar cap
-are its weak spots. Do not rerun E017 for this model version.
+are its weak spots. Do not rerun E017 for this model version. The research release
+(D21) ships E016's model with a fallback to PyIRI's hmF2 above a trailing
+81-day F10.7 of 157 sfu; `src/iricoeff/model.py` predicts at any location,
+and `notes/release_plan.md` holds the release steps, the parked E018
+follow-up and the operational plan.
 `brain/state.md` has the current state and next action.
 
 Progress lives in `brain/state.md`, decisions in `brain/decisions.md` and

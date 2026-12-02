@@ -469,3 +469,29 @@ Evidence: decided by the user on 2026-12-01. E007 and E011 settle the
 out readout, E015 the bars and pins on the final dataset.
 
 Scope: the final model, version 1, recorded as E016, and its scorecard.
+
+## D21: the research release ships E016's model with an hmF2 fallback
+
+Decision: research release v1 ships E016's seen ensemble (5 seeds), the
+networks E017 scored, unchanged. Where the trailing 81-day F10.7 exceeds
+157 sfu, E016's training maximum, the release returns PyIRI's hmF2 instead
+of the corrected one and flags those hours; foF2 is corrected everywhere.
+Only the research release is in scope; the operational release stays a
+plan in `notes/release_plan.md`. Retraining through 2024 and testing it on
+fresh 2025 and 2026 data (E018) is a follow-up that, if it confirms the
+hmF2 fix, makes a v1.1.
+
+Evidence: decided by the user on 2026-12-01. E017 (exploratory) found
+E016's hmF2 correction misbehaves above 157 sfu: in 2024 the model is worse
+than PyIRI on hmF2 at the median station. The NOAA mirror stops in late
+2024, and the only route found to 2025 and 2026 labels, GIRO's
+`fastchar/getbest`, covers 39 of the 103 stations, throttles guest access,
+returns "best" values (manual where they exist) that may differ from the
+NOAA labels, and is licensed CC-BY-NC-SA. Verifying a retrained model would
+take hours and decisions; the fallback is fully measured (it is PyIRI, whose
+error E017 reports). The 157 sfu rule was set after seeing E017's test
+results, and the model card says so.
+
+Scope: research release v1. E016 and E017 stand as run. E018 is parked;
+its draft record assumed NOAA data for 2025 and 2026, which does not exist,
+and must be rewritten for GIRO before it runs.
