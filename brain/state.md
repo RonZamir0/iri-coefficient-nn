@@ -46,6 +46,13 @@ held-out foF2 share at the 48 test stations (45 beat PyIRI; losers Jang
 Bogo, Lualualei and Casey), shaded 1,500 km around the 103 training
 stations, E017's pre-set band edge: left out, 38 of 39 stations within
 it beat PyIRI, 7 of 9 beyond. Every number shown reproduces the records.
+Two more were added the same day: `report_network.png` (structure, from
+the release manifest) and `report_dataset.png` (v4 after D19's screen:
+4,705,239 foF2 hours in training, validation and test, 3.5 million
+hmF2, 260 storms).
+Also `report_distance.png`, the report version of E010's distance
+figure from E017's data: held-out foF2 share by distance band, the reason
+for the map's 1,500 km shading.
 The brain's record figures are unchanged.
 
 E014, run 2026-11-30: transfer to high latitudes once nearby high-latitude
